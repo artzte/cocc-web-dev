@@ -118,8 +118,16 @@ Requests.
 
 ## Step 3: Clone Your Repository
 
-Clone your new repository to a clean folder on your computer using VS Code's terminal (HTTPS signs
-in through your browser—no SSH key setup required):
+Open Visual Studio Code first. If VS Code shows a **"Sign in to use GitHub Copilot"** popup or
+banner, close or ignore it—you do not need Copilot in your editor for this class, and cloning your
+repository will prompt VS Code for a Git-only GitHub sign-in on its own. _(If you already use
+Copilot in VS Code for other projects, you do not need to sign out: this repository's
+[`.vscode/settings.json`](.vscode/settings.json) disables Copilot Chat and inline AI suggestions
+automatically while you are working in your course folder.)_
+
+Open **VS Code's integrated terminal** (**Terminal -> New Terminal**)—use VS Code's terminal rather
+than macOS Terminal or a standalone Linux shell so HTTPS sign-in opens cleanly in your browser
+without SSH keys or personal access tokens:
 
 ```bash
 # Configure your name and COCC email for Git commits (one-time setup)
@@ -130,9 +138,11 @@ git config --global user.email "your-cocc-email@cocc.edu"
 git clone https://github.com/<your-gh-handle>/lastname-cocc-web-dev.git
 ```
 
-Then open the cloned folder in Visual Studio Code. _(If you prefer a GUI client on Windows or macOS,
-you can clone the same repository with VS Code's Source Control panel or
-[GitHub Desktop](https://desktop.github.com/download/).)_
+Then open the cloned folder in Visual Studio Code (**File -> Open Folder...**) and click **Yes, I
+trust the authors** when VS Code asks whether you trust the folder so the workspace settings take
+effect. _(If you prefer a GUI client, you can also clone with **Clone Git Repository...** on VS
+Code's Welcome screen / Source Control panel, or with
+[GitHub Desktop](https://desktop.github.com/download/) on Windows or macOS.)_
 
 ## Step 4: Install Node.js (LTS)
 
