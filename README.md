@@ -80,7 +80,31 @@ assignment, reach out to me for help rather than turning to AI.
 # Getting Started
 
 You do **not** need prior Git, command-line, or JavaScript experience for this class. Follow the
-steps below in Week 1 to get your environment running.
+steps below in Week 1 to get your environment running. You may be a confident Git, command-line, and 
+JS user already; if so you can just follow the steps listed immedately below. Most folks will wnat
+to skip to the next section, [Tools You'll Need](https://github.com/artzte/cocc-web-dev#tools-youll-need), and go through the setup steps. 
+
+> [!TIP]
+> **Already comfortable with Git, SSH, and Node?** Here's the short version of the setup below:
+>
+> - **GitHub Education:** Add your COCC email to your GitHub account and apply for GitHub Education
+>   benefits early (unlocks free Copilot PR reviews and Codespaces).
+> - **Private repo from template:** Create a **private** repo named `lastname-cocc-web-dev` from the
+>   `artzte/cocc-web-dev` template, then add `artzte` as a collaborator.
+> - **Clone & identity:** Clone however you prefer (SSH or HTTPS) and set your Git author email to
+>   your COCC address (globally or just for this repo).
+> - **Toolchain & AI guardrails:** Have Node.js LTS, Chrome, and one other browser installed. In VS
+>   Code, trust the workspace on open so `.vscode/settings.json` disables Copilot and inline AI in
+>   this folder; in any other editor, disable AI completions and agents for coursework.
+> - **Smoke-test the starter kit:** Install dependencies inside `starter` and verify the dev server,
+>   watch-mode tests, and full check script all run cleanly.
+> - **Track course updates:** Add the course template repo as a second remote (keeping `origin` as
+>   your default checkout remote) so you can pull future weekly materials without touching
+>   `projects/`.
+> - **Weekly workflow:** Branch from an up-to-date `main`, scaffold each assignment using the repo's
+>   project generator (rather than copying `starter` manually), pass the format/lint/test/build
+>   checks, push, open a PR targeting `main` with `artzte` as reviewer, and submit the PR URL on
+>   Canvas.
 
 ## Tools You'll Need
 
