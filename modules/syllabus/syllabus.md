@@ -1,6 +1,6 @@
 # Syllabus: CIS 295 Web Development II
 
-This is an online class. Here is a [link to this syllabus in PDF format](./syllabus.pdf).
+This is an online class.
 
 ## Instructor
 

@@ -238,7 +238,7 @@ Follow the same repo layout and authoring conventions established in `cocc-js`:
 Each week has a `modules/weekN/` folder with an overview, module lecture page(s), a quiz, and an
 assignment. Matching lecture guides go in `lectures/`, starter fixtures and DevTools examples go in
 `examples/`, and reading summaries go in `weekly-readings/week-NN.md`. Do not commit generated
-`.html`, `.pdf`, or `.qti.zip` build outputs from Kerplunk (except `modules/syllabus/syllabus.pdf`).
+`.html`, `.pdf`, or `.qti.zip` build outputs from Kerplunk.
 
 ### Quizzes
 
