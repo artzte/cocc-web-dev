@@ -40,8 +40,26 @@ To use a roster at another path, pass `--roster <path>` or set `STUDENT_ROSTER`.
 
 CloudFront adds `X-Robots-Tag: noindex, nofollow` to every response, and the directory page includes
 `<meta name="robots" content="noindex, nofollow">`. There is no root `robots.txt` on purpose so
-crawlers always see the `noindex` header, while students can still create per-project `robots.txt`
-and `sitemap.xml` files inside `/<slug>/<project>/` for Week 8 SEO practice.
+crawlers always see the `noindex` header.
+
+Students still write per-project `robots.txt` and `sitemap.xml` files for Week 8 SEO practice, but a
+`robots.txt` inside `/<slug>/<project>/` has no effect on the live site:
+[crawlers only read it at the root of the domain](https://developers.google.com/search/docs/crawling-indexing/robots/create-robots-txt).
+
+The `noindex` header also caps the Lighthouse SEO score at about 60 on every live URL, so students
+measure their 90+ on the local production build. To confirm a score, check out the student's PR
+branch and run:
+
+```bash
+cd projects/week8
+npm ci
+npm run build
+npm run preview   # serves at http://localhost:4173
+```
+
+Open that URL in an incognito window and run Lighthouse from DevTools. Performance can vary by a few
+points between computers. Students also commit their scores as
+`projects/week8/lighthouse-screenshot.png`.
 
 ## Initial setup
 
@@ -60,8 +78,10 @@ live URL in their workflow summaries.
 
 ## Adding students
 
-1. Add entries to `infra/students.local.json`.
-2. Issue tokens and push secrets to student repos:
+1. Accept each student's collaborator invitation on GitHub. Invitations expire after seven days, and
+   `roster-sync.sh --provision` stops at the first repo it can't open.
+2. Add entries to `infra/students.local.json`.
+3. Issue tokens and push secrets to student repos:
 
    ```bash
    ./infra/scripts/issue-student-token.sh --slug jdoe --dry-run
@@ -75,7 +95,7 @@ live URL in their workflow summaries.
    ./infra/scripts/roster-sync.sh --provision
    ```
 
-3. Refresh the class directory page and upload the shared `/404.html` ("Not found — coming soon")
+4. Refresh the class directory page and upload the shared `/404.html` ("Not found — coming soon")
    page:
 
    ```bash

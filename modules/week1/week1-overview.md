@@ -52,6 +52,9 @@ By the end of this module you will be able to:
    - Follow the [Getting Started guide](../../README.md#getting-started) in the repository README to
      set up your GitHub account, GitHub Education benefits, personal course repo (`artzte` added as
      collaborator), Git, VS Code, and Node.js (LTS).
+   - **Assignment 1a — Create Your Course Repository**: Do Steps 1 and 2 first, then submit your
+     repository link on Canvas for [Week 1 Assignment 1a](week1-assignment-1a-create-repo.md). Due
+     **Wednesday, January 6, 2027 at 11:59 PM**.
 2. **Reading Assignment**:
    - [web.dev Learn HTML: Document Structure](https://web.dev/learn/html/document-structure)
    - [web.dev Learn HTML: Semantic HTML](https://web.dev/learn/html/semantic-html)
@@ -65,11 +68,11 @@ By the end of this module you will be able to:
      ([`div-soup.html`](../../examples/week1/div-soup.html) and
      [`div-soup.css`](../../examples/week1/div-soup.css)).
 5. **Assessment — Quiz 1**:
-   - Complete [Week 1 Quiz](week1-quiz.md) on Canvas. Due **Monday, January 11, 2027 at 11:59 PM**.
-6. **Assignment 1 — Setup & Semantic Refactor**:
-   - Complete [Week 1 Assignment: Semantic Refactor](week1-assignment-semantic-refactor.md), verify
-     with `npm run check`, and submit your GitHub PR URL on Canvas (tagging **artzte** as reviewer).
-     Due **Monday, January 11, 2027 at 11:59 PM**.
+   - Complete [Week 1 Quiz](week1-quiz.md) on Canvas. Due **Friday, January 8, 2027 at 11:59 PM**.
+6. **Assignment 1b — Setup & Semantic Refactor**:
+   - Complete [Week 1 Assignment 1b: Semantic Refactor](week1-assignment-semantic-refactor.md),
+     verify with `npm run check`, and submit your GitHub PR URL on Canvas (tagging **artzte** as
+     reviewer). Due **Friday, January 8, 2027 at 11:59 PM**.
 
 ---
 

@@ -83,4 +83,5 @@ rest of the term.
   - [MDN: The `<main>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main)
 - **Fixture & Assignment**:
   - [Week 1 "Div Soup" Fixture](../../examples/week1/README.md)
-  - [Week 1 Assignment: Semantic Refactor](week1-assignment-semantic-refactor.md)
+  - [Week 1 Assignment 1a: Create Your Course Repository](week1-assignment-1a-create-repo.md)
+  - [Week 1 Assignment 1b: Semantic Refactor](week1-assignment-semantic-refactor.md)

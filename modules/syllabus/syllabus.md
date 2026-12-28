@@ -49,6 +49,7 @@ Email is the preferred communication channel for anything that cannot be handled
 Request comments. Find me at [eartzt2@cocc.edu](mailto:eartzt2@cocc.edu).
 
 - I will answer emails within 24 hours on weekdays.
+- I will publish each new week's module by 11:59 PM on the Friday before that week starts.
 - I will review and grade assignments within three business days of submission.
 
 ## Class Materials
@@ -56,8 +57,9 @@ Request comments. Find me at [eartzt2@cocc.edu](mailto:eartzt2@cocc.edu).
 - **Primary Readings:** Google's free [web.dev Learn](https://web.dev/learn) series (_Learn HTML_,
   _Learn CSS_, _Learn Responsive Design_, _Learn Accessibility_, _Learn Forms_, and _Learn
   Performance_), supplemented by [MDN Web Docs](https://developer.mozilla.org/),
-  [Tailwind CSS Docs](https://tailwindcss.com/docs), and the
-  [Google Search Central SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide).
+  [Tailwind CSS Docs](https://tailwindcss.com/docs), the
+  [Google Search Central SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide),
+  and one Nielsen Norman Group article on usability.
 - **Cost:** Free online; no textbook purchase required.
 - **Course Template Repository:**
   [https://github.com/artzte/cocc-web-dev](https://github.com/artzte/cocc-web-dev)
@@ -98,44 +100,51 @@ Additionally, you will need:
 
 ## Class Topics and Schedule (Winter 2027)
 
-- **Week 1 (Jan 4–10) — Modern Dev Workflow & Semantic Foundations** — Semantic HTML5 landmarks,
-  DevTools basics, Git/GitHub PR workflow, Vite starter kit, automated CloudFront deployment
-- **Week 2 (Jan 11–17) — Modern CSS Architecture & Extension Tools** — `@layer`, CSS custom
-  properties (design tokens), native nesting, `clamp()`, logical properties, Sass/PostCSS context
-  _(due Tuesday, Jan 19 due to MLK Day)_
-- **Week 3 (Jan 18–24) — Responsive Layout Systems** — Flexbox, CSS Grid, Subgrid, Container
-  Queries, responsive `<picture>` media; _Final Project Milestone 1 (Proposal) due Mon, Jan 25_
-- **Week 4 (Jan 25–31) — Usability, UX & Web Accessibility** — WCAG 2.2 AA, keyboard navigation,
-  focus states, color contrast, `prefers-reduced-motion`, DevTools Accessibility Tree & axe audits
-- **Week 5 (Feb 1–7) — Large-Scale Navigation, Browser History & Native UI Primitives** —
+- **Week 1 (Jan 4–8) — Modern Dev Workflow & Semantic Foundations** — Semantic HTML5 landmarks,
+  DevTools basics, Git/GitHub PR workflow, Vite starter kit, automated CloudFront deployment;
+  _Assignment 1a (repository link) due Wed, Jan 6_
+- **Week 2 (Jan 11–15) — Modern CSS Architecture & Extension Tools** — `@layer`, CSS custom
+  properties (design tokens), native nesting, `clamp()`, logical properties, PostCSS and Sass
+  concepts
+- **Week 3 (Jan 19–22) — Responsive Layout Systems** — Flexbox, CSS Grid, Subgrid, media queries,
+  Container Queries, responsive `<picture>` media _(four-day week: COCC is closed Monday, Jan 18 for
+  MLK Day)_
+- **Week 4 (Jan 25–29) — Usability, UX & Web Accessibility** — Usability principles, a quick
+  usability test with a real person, WCAG 2.2 AA, keyboard navigation, focus states, color contrast,
+  `prefers-reduced-motion`, DevTools Accessibility Tree & axe audits; _Final Project Milestone 1
+  (Proposal) due Fri, Jan 29_
+- **Week 5 (Feb 1–5) — Large-Scale Navigation, Browser History & Native UI Primitives** —
   Multi-level nav, breadcrumbs, footer sitemaps, browser history/URLs/query params & bookmarks,
   `<dialog>`, Popover API, `<details name="...">`, minimal progressive JS
-- **Week 6 (Feb 8–14) — Designing Accessible Web Forms** — Semantic labels/fieldsets, mobile
+- **Week 6 (Feb 8–12) — Designing Accessible Web Forms** — Semantic labels/fieldsets, mobile
   `inputmode`/`autocomplete`, native validation (`:user-valid`/`:user-invalid`), accessible error
-  states; _Final Project Milestone 2 (Design Document) due Mon, Feb 15_
-- **Week 7 (Feb 15–21) — CSS Frameworks: Tailwind CSS & Multi-Page Reuse** — Tailwind CSS v4 with
+  states, usability-testing your form; _Final Project Milestone 2 (Design Document) due Fri, Feb 12_
+- **Week 7 (Feb 15–19) — CSS Frameworks: Tailwind CSS & Multi-Page Reuse** — Tailwind CSS v4 with
   `@theme` in Vite, framework tradeoffs, avoiding header/footer copy-paste drift across multi-page
   sites
-- **Week 8 (Feb 22–28) — SEO, Performance & Site Management** — Metadata, Open Graph, JSON-LD
+- **Week 8 (Feb 22–26) — SEO, Performance & Site Management** — Metadata, Open Graph, JSON-LD
   (`Schema.org`), `robots.txt`/`sitemap.xml`, Core Web Vitals (LCP/CLS), Lighthouse audits; _Final
-  Project Milestone 3 (Initial Structure & Test Deploy) due Mon, Mar 1_
-- **Week 9 (Mar 1–7) — Production Launch, CI/CD & Pre-Launch Auditing (Bye / Catch-Up Week)** —
+  Project Milestone 3 (Initial Structure & Test Deploy) due Fri, Feb 26_
+- **Week 9 (Mar 1–5) — Production Launch, CI/CD & Pre-Launch Auditing (Bye / Catch-Up Week)** —
   Short conceptual lecture on CI/CD pipelines, cloud-agnostic static hosting & IaC
   (AWS/GCP/Azure/managed hosts), DNS/HTTPS, and pre-launch QA plus Quiz 9; **no weekly assignment**
   so you can catch up on missing work and advance your Final Project
-- **Week 10 (Mar 8–14) — Developer Portfolio & Final Launch Prep** — Personal web developer
+- **Week 10 (Mar 8–12) — Developer Portfolio & Final Launch Prep** — Personal web developer
   portfolio with technical case studies linking your live Final Project and course work
 - **Week 11 (Mar 15–19, Finals Week) — Final Project Review & Approval** — _Final Project Milestone
   4: Initial PR Mon Mar 15 -> review comments Wed Mar 17 -> PR approval Fri Mar 19_
 
 ### Due Dates for Major Graded Work
 
-- Weekly quizzes and assignments are due at 11:59 PM on the Monday following each instructional week
-  (Week 2 is due **Tuesday, January 19** because Monday, January 18 is Martin Luther King Jr. Day).
+- Weekly quizzes and assignments are due **Friday at 11:59 PM** of their own week.
+- **One exception in Week 1:** Assignment 1a (create your course repository and submit its link) is
+  due **Wednesday, January 6 at 11:59 PM**, so I can set up your site hosting. It is
+  complete/incomplete and worth zero points. Missing it doesn't cost you any points, but your live
+  site may not be ready by Friday.
 - Final Project milestones:
-  - **Week 3 (Mon, Jan 25):** Proposal (`projects/final/README.md`)
-  - **Week 6 (Mon, Feb 15):** Design Document (wireframes, tokens, contrast audit, nav & form plan)
-  - **Week 8 (Mon, Mar 1):** Initial Structure & Test Deployment (live CloudFront URL)
+  - **Week 4 (Fri, Jan 29):** Proposal (`projects/final/README.md`)
+  - **Week 6 (Fri, Feb 12):** Design Document (wireframes, tokens, contrast audit, nav & form plan)
+  - **Week 8 (Fri, Feb 26):** Initial Structure & Test Deployment (live CloudFront URL)
   - **Week 11 (Finals Week):** Initial PR Mon, Mar 15; review comments Wed, Mar 17; final approval
     Fri, Mar 19
 
@@ -157,13 +166,14 @@ Sunday, March 14 (before Finals Week)—though getting behind makes catching up 
   40%
 - **Final project (4 equal milestones):** 40%
 
-**Bye week & assignment skip policy:**
+**Bye week and dropped grades:**
 
 - **Class catch-up week (Week 9):** The third week from the end of the term has a lecture and quiz
   only—no weekly assignment—so everyone has built-in time to catch up and work on the Final Project.
-- **Individual assignment skip:** In addition, you may email me to **request** to skip **one**
-  weekly assignment during the term and receive **full credit** on it. This applies to weekly
-  assignments only—all quizzes and Final Project milestones are required.
+- **Dropped grades:** I will drop your lowest quiz grade and your lowest weekly assignment grade at
+  the end of the term. You don't need to ask. Work you never turn in counts as a zero, and that zero
+  can be the grade that gets dropped. All four Final Project milestones are required, and none are
+  dropped.
 
 ### Help on Assignments
 

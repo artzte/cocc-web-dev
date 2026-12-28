@@ -1,5 +1,7 @@
 # CIS 295 Alignment Doc
 
+This is the only place that records how the course lines up with the COCC catalog.
+
 ## Course Catalog
 
 https://catalog.cocc.edu/course-outlines/cis-295/
@@ -15,6 +17,20 @@ and mobile users.
 | CO2       | Plan, construct, and style webpage layouts for multiple devices and users.                                  |
 | CO3       | Construct website features commonly found on large website projects.                                        |
 | CO4       | Integrate site management concepts such as SEO and accessibility into a website’s plan, layout, and design. |
+
+## Catalog Content Outline Topics
+
+| Content Outline Topic                     | Weeks                                                       |
+| ----------------------------------------- | ----------------------------------------------------------- |
+| Usability and user experience             | 4, 6, 10, Final                                             |
+| Mobile web design                         | 3, 5, 6, Final                                              |
+| Advanced HTML elements and CSS properties | 1, 2, 3, 5, 6                                               |
+| Efficient HTML/CSS syntax                 | 1, 2, 7                                                     |
+| CSS extension languages                   | 2 (PostCSS and Sass concepts), 7 (Tailwind CSS v4 practice) |
+| Large-scale navigation menus              | 5, Final                                                    |
+| Search Engine Optimization (SEO)          | 8, 9, Final                                                 |
+| Designing web forms                       | 6, Final                                                    |
+| Web developer’s portfolio                 | 10, 11 (Final showcase)                                     |
 
 ---
 
@@ -34,7 +50,8 @@ By the end of this module you will be able to:
 ## Assessments
 
 - Quiz 1: Semantic HTML, Git/PR workflow, push-to-deploy vs. FTP, and linting
-- Assignment 1: Repository setup + semantic refactor of a "div soup" business homepage fixture,
+- Assignment 1a: Create the course repository and submit its link (complete/incomplete, zero points)
+- Assignment 1b: Environment setup + semantic refactor of a "div soup" business homepage fixture,
   submitted via PR with live CloudFront deployment
 
 ## Activities
@@ -67,18 +84,20 @@ By the end of this module you will be able to:
 2. Define reusable design tokens (color, spacing, typography) using CSS custom properties
 3. Write cleaner stylesheets using native CSS nesting, logical properties, and fluid sizing
    functions (`clamp()`, `min()`, `max()`)
-4. Explain the role of CSS extension languages (Sass, PostCSS) and how modern native CSS compares
+4. Explain what PostCSS does and why teams use it, how it differs from a preprocessor like Sass, and
+   which of those jobs native CSS now handles
 
 ## Assessments
 
-- Quiz 2: Cascade layers, custom properties, native nesting, fluid sizing, and CSS preprocessors
+- Quiz 2: Cascade layers, PostCSS and Sass today, native nesting, fluid sizing, and logical
+  properties
 - Assignment 2: Refactor a multi-section stylesheet with `@layer`, design tokens, native nesting,
   fluid typography, and light/dark theming
 
 ## Activities
 
 - Video: Cascade layers, custom properties, and building a lightweight design-token system
-- Video: Native CSS nesting vs. Sass/PostCSS in production codebases
+- Video: What PostCSS does, how Sass differs, and what native CSS now handles
 
 ## Learning Materials
 
@@ -88,6 +107,7 @@ By the end of this module you will be able to:
 - [web.dev Learn CSS: Nesting](https://web.dev/learn/css/nesting)
 - [web.dev Learn CSS: Functions](https://web.dev/learn/css/functions)
 - [web.dev Learn CSS: Logical Properties](https://web.dev/learn/css/logical-properties)
+- [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility)
 
 ## Course Outcomes Supported
 
@@ -105,28 +125,29 @@ By the end of this module you will be able to:
 
 1. Combine CSS Grid (macro page layout) and Flexbox (micro component alignment) in a mobile-first
    design
-2. Build component-driven responsive layouts using Container Queries (`@container`) and `subgrid`
-3. Deliver responsive images using `<picture>`, `srcset`, `sizes`, and modern image formats
-4. Define the scope, audience, and site map for a multi-page business or organization website
+2. Write mobile-first `@media` width queries with breakpoints chosen by content, and explain when to
+   use `@media` vs. `@container`
+3. Build component-driven responsive layouts using Container Queries (`@container`) and `subgrid`
+4. Deliver responsive images using `<picture>`, `srcset`, `sizes`, and modern image formats
 
 ## Assessments
 
 - Quiz 3: Grid vs. Flexbox, `auto-fit`/`auto-fill`, Container Queries vs. Media Queries, responsive
   images
-- Assignment 3: Responsive multi-band showcase with Grid, Flexbox, a container-queried card
-  component, and responsive `<picture>` imagery
-- Final Project Milestone 1: Proposal (`projects/final/README.md`)
+- Assignment 3: Responsive multi-band showcase with Grid, one `@media` layout breakpoint, Flexbox, a
+  container-queried card component, and responsive `<picture>` imagery
 
 ## Activities
 
 - Video: Macro vs. micro layouts with CSS Grid, Subgrid, and DevTools layout overlays
-- Video: Writing Container Queries and responsive `<picture>` markup
+- Video: Media queries vs. Container Queries, and responsive `<picture>` markup
 
 ## Learning Materials
 
 - [web.dev Learn CSS: Flexbox](https://web.dev/learn/css/flexbox)
 - [web.dev Learn CSS: Grid](https://web.dev/learn/css/grid)
 - [web.dev Learn CSS: Container Queries](https://web.dev/learn/css/container-queries)
+- [web.dev Learn Responsive Design: Media Queries](https://web.dev/learn/design/media-queries)
 - [web.dev Learn Responsive Design: Macro Layouts](https://web.dev/learn/design/macro-layouts)
 - [web.dev Learn Responsive Design: Micro Layouts](https://web.dev/learn/design/micro-layouts)
 - [web.dev Learn Responsive Design: Responsive Images](https://web.dev/learn/design/responsive-images)
@@ -152,29 +173,35 @@ By the end of this module you will be able to:
 3. Apply the first rule of ARIA by preferring native semantic HTML elements
 4. Audit a webpage using the DevTools Accessibility Tree, Lighthouse, axe DevTools, and manual
    keyboard testing
+5. Explain how usability differs from accessibility, and run a short usability test with a real
+   person
+6. Define the scope, audience, and site map for a multi-page business or organization website
 
 ## Assessments
 
-- Quiz 4: ARIA first rule, focus states, alt text strategy, reduced motion, and manual vs. automated
-  testing
-- Assignment 4: Audit and remediate an intentionally inaccessible starter site and document the
-  fixes in the PR description
+- Quiz 4: ARIA first rule, accessible vs. usable pages, alt text strategy, reduced motion, and
+  manual vs. automated testing
+- Assignment 4: Audit and remediate an intentionally inaccessible and hard-to-use starter site, run
+  a 10-minute usability test with one person, and document the fixes and test results in the PR
+  description
+- Final Project Milestone 1: Proposal (`projects/final/README.md`)
 
 ## Activities
 
 - Video: Keyboard-only walkthrough and auditing a page with DevTools and axe DevTools
-- Video: Fixing real accessibility defects (landmarks, contrast, focus, motion)
+- Video: Fixing real accessibility defects (landmarks, contrast, focus, reduced motion)
+- Video: Scannable pages, predictable interaction, and running a quick usability test
 
 ## Learning Materials
 
-- [web.dev Learn Accessibility: Why Accessibility](https://web.dev/learn/accessibility/why)
+- [Nielsen Norman Group: Usability 101: Introduction to Usability](https://www.nngroup.com/articles/usability-101-introduction-to-usability/)
 - [web.dev Learn Accessibility: Content Structure](https://web.dev/learn/accessibility/structure)
 - [web.dev Learn Accessibility: ARIA and HTML](https://web.dev/learn/accessibility/aria-html)
 - [web.dev Learn Accessibility: Focus](https://web.dev/learn/accessibility/focus)
 - [web.dev Learn Accessibility: Color and Contrast](https://web.dev/learn/accessibility/color-contrast)
-- [web.dev Learn Accessibility: Animation and Motion](https://web.dev/learn/accessibility/motion)
 - [web.dev Learn Accessibility: Automated Testing](https://web.dev/learn/accessibility/test-automated)
 - [web.dev Learn Accessibility: Manual Testing](https://web.dev/learn/accessibility/test-manual)
+- [web.dev Learn Forms: How to Test Forms for Usability](https://web.dev/learn/forms/usability-testing)
 
 ## Course Outcomes Supported
 
@@ -243,15 +270,17 @@ By the end of this module you will be able to:
 2. Optimize mobile form usability using `inputmode`, `autocomplete`, and clear microcopy
 3. Implement native HTML constraint validation and style validation states with `:user-valid` and
    `:user-invalid`
-4. Produce a complete design specification (wireframes, tokens, contrast checks, nav and form plans)
+4. Test a form's submission with a real person and check which field names and values it sends
+5. Produce a complete design specification (wireframes, tokens, contrast checks, nav and form plans)
    for a multi-page business site
 
 ## Assessments
 
 - Quiz 6: Form labeling, fieldsets, `:user-invalid` vs. `:invalid`, mobile ergonomics, and
   `aria-describedby`
-- Assignment 6: Multi-section accessible business booking/quote form with native validation and
-  responsive layout
+- Assignment 6: Multi-section accessible business booking/quote form with native validation,
+  responsive layout, a thank-you `<dialog>` that lists the submitted fields (script provided), and a
+  short usability test
 - Final Project Milestone 2: Design Document (`projects/final/README.md`)
 
 ## Activities
@@ -336,7 +365,7 @@ By the end of this module you will be able to:
 - Quiz 8: Core Web Vitals (LCP/CLS), hero image loading strategy, JSON-LD, `robots.txt` vs.
   `sitemap.xml`, and semantic SEO
 - Assignment 8: SEO and performance remediation of a starter business site to Lighthouse 90+ across
-  all categories
+  all categories, measured on the local production build, with `lighthouse-screenshot.png` in the PR
 - Final Project Milestone 3: Initial Structure & Test Deployment (live CloudFront URL)
 
 ## Activities
@@ -374,7 +403,7 @@ By the end of this module you will be able to:
    CDN/HTTPS, edge routing, DNS, and Infrastructure as Code across AWS, Google Cloud, Azure, and
    managed hosts) and verify AI-assisted CI/CD or hosting configs for common mistakes
 3. Execute a complete pre-launch QA pass covering HTML/CSS validation, keyboard accessibility, axe
-   DevTools, Lighthouse, and cross-browser verification
+   DevTools, Lighthouse on the local production build, and cross-browser verification
 4. Review a Pull Request diff (including evaluating adversarial AI code review feedback) before
    shipping
 
@@ -419,8 +448,8 @@ By the end of this module you will be able to:
 
 - Quiz 10: Technical case studies, documenting accessibility/performance decisions, and final launch
   verification
-- Assignment 9: Personal Web Developer Portfolio deployed to CloudFront and linking live course
-  projects (including the Final Project)
+- Assignment 9: Personal Web Developer Portfolio deployed to CloudFront, linking live course
+  projects (including the Final Project), with Lighthouse 90+ on the local production build
 
 ## Activities
 

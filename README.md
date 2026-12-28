@@ -1,6 +1,8 @@
 # CIS 295 — Web Development II
 
-Course materials for CIS 295 at Central Oregon Community College (Winter 2027).
+Course materials for CIS 295 at Central Oregon Community College (Winter 2027). See the
+[COCC catalog page](https://catalog.cocc.edu/course-outlines/cis-295/) for the official course
+description and the [course outline](course-outline.md) for the week-by-week plan.
 
 ## Credits and Acknowledgments
 
@@ -80,17 +82,21 @@ assignment, reach out to me for help rather than turning to AI.
 # Getting Started
 
 You do **not** need prior Git, command-line, or JavaScript experience for this class. Follow the
-steps below in Week 1 to get your environment running. You may be a confident Git, command-line, and 
-JS user already; if so you can just follow the steps listed immedately below. Most folks will wnat
-to skip to the next section, [Tools You'll Need](https://github.com/artzte/cocc-web-dev#tools-youll-need), and go through the setup steps. 
+steps below in Week 1 to get your environment running. You may be a confident Git, command-line, and
+JS user already; if so you can just follow the steps listed immediately below. Most folks will want
+to skip to the next section,
+[Tools You'll Need](https://github.com/artzte/cocc-web-dev#tools-youll-need), and go through the
+setup steps.
 
 > [!TIP]
+>
 > **Already comfortable with Git, SSH, and Node?** Here's the short version of the setup below:
 >
 > - **GitHub Education:** Add your COCC email to your GitHub account and apply for GitHub Education
 >   benefits early (unlocks free Copilot PR reviews and Codespaces).
 > - **Private repo from template:** Create a **private** repo named `lastname-cocc-web-dev` from the
->   `artzte/cocc-web-dev` template, then add `artzte` as a collaborator.
+>   `artzte/cocc-web-dev` template, add `artzte` as a collaborator, and submit the repository link
+>   on Canvas by Wednesday of Week 1.
 > - **Clone & identity:** Clone however you prefer (SSH or HTTPS) and set your Git author email to
 >   your COCC address (globally or just for this repo).
 > - **Toolchain & AI guardrails:** Have Node.js LTS, Chrome, and one other browser installed. In VS
@@ -139,6 +145,8 @@ Requests.
 4. Choose **Private** visibility, then click **Create repository**.
 5. Open **Settings -> Collaborators** in your new repository and add me (`artzte`) as a
    collaborator.
+6. Submit the link to your repository on Canvas. This is
+   [Assignment 1a](modules/week1/week1-assignment-1a-create-repo.md), due Wednesday of Week 1.
 
 ## Step 3: Clone Your Repository
 
@@ -241,9 +249,10 @@ there—just always use `npm run weekly:create <week>` (not manual folder copies
 project folder.
 
 Once pushed, open a Pull Request on GitHub targeting `main`, optionally run an adversarial AI code
-review on your PR first, tag **`artzte`** as reviewer, and submit the PR URL on Canvas. For details
-on how your projects deploy automatically to CloudFront, see
-[Student Project Hosting and Deployment](infra/README.md).
+review on your PR first, tag **`artzte`** as reviewer, and submit the PR URL on Canvas. Your
+projects deploy to a live CloudFront URL only after I've added AWS credentials to your repository,
+which I do once you've submitted your repository link. Until then, the checks still run but nothing
+is published. For details, see [Student Project Hosting and Deployment](infra/README.md).
 
 ## Receiving Course Updates
 

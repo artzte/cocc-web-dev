@@ -6,7 +6,8 @@ Course materials for CIS 295 (Web Development II) at Central Oregon Community Co
 (January 4 – March 19, 2027; 11 weeks including Finals Week).
 
 See `course-outline.md` for the full 11-week outline and `alignment-doc.md` for the week-by-week
-outcome alignment map.
+outcome alignment map. Alignment is recorded only in `alignment-doc.md`: don't add outcome or topic
+mapping tables to the outline. The outcome lists in the weekly overview pages are copied from it.
 
 ## Course Catalog Description
 
@@ -125,6 +126,7 @@ examples, docs):
 - [web.dev Learn Forms: Design Basics](https://web.dev/learn/forms/design-basics)
 - [web.dev Learn Forms: Accessibility](https://web.dev/learn/forms/accessibility)
 - [web.dev Learn Forms: Styling Form Controls](https://web.dev/learn/forms/styling-form-controls)
+- [web.dev Learn Forms: How to Test Forms for Usability](https://web.dev/learn/forms/usability-testing)
 
 #### web.dev Learn Performance
 
@@ -133,6 +135,11 @@ examples, docs):
 - [web.dev Learn Performance: Image Performance](https://web.dev/learn/performance/image-performance)
 - [web.dev Learn Performance: Optimize Web Fonts](https://web.dev/learn/performance/optimize-web-fonts)
 - [web.dev Learn Performance: Lazy-Load Images and Iframes](https://web.dev/learn/performance/lazy-load-images-and-iframe-elements)
+
+#### Other Approved Readings
+
+- [Nielsen Norman Group: Usability 101: Introduction to Usability](https://www.nngroup.com/articles/usability-101-introduction-to-usability/)
+- [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility)
 
 ## Key Decisions
 
@@ -146,10 +153,11 @@ examples, docs):
   only recommends CIS 195. Keep JavaScript minimal and strictly progressive-enhancement (for
   example, calling `dialog.showModal()` or toggling a mobile drawer when needed), never assuming
   prior programming coursework.
-- **Modern CSS extension languages & frameworks.** Explain Sass and PostCSS conceptually in Week 2
-  so students recognize them in existing codebases and understand what native CSS has absorbed. Give
-  students one hands-on week with **Tailwind CSS v4** in Week 7 alongside shared multi-page layout
-  patterns.
+- **Modern CSS extension languages & frameworks.** In Week 2, focus on PostCSS (what it does and why
+  teams use it), with Sass mentioned briefly as the classic preprocessor example. Keep it to
+  concepts, with no separate exercise. Give students one hands-on week with **Tailwind CSS v4** in
+  Week 7 alongside shared multi-page layout patterns. The Final Project uses native browser CSS
+  only: no Tailwind or other CSS frameworks.
 - **Version control and automated deployment replace FTP.** Git/GitHub PR workflows and automated
   deploys to CloudFront via GitHub Actions start in Week 1. Mention SFTP briefly as legacy shared
   hosting context only.
@@ -169,6 +177,9 @@ examples, docs):
   SSH keys, WSL, or `nodenv` required) and standard cross-platform Node LTS, with VS Code Source
   Control and GitHub Desktop mentioned as optional GUIs (don't prescribe specific GitHub Desktop
   menu clicks, since the instructor runs Ubuntu Linux).
+- **Week 1 has two parts.** Assignment 1a (create the repo, add `artzte`, submit the link; browser
+  only, zero points) is due Wednesday, January 6 so the instructor can set up credentials.
+  Assignment 1b (tool setup and semantic refactor) is the graded one.
 - Keep the Git loop small and consistent every week: `pull main` -> `branch` ->
   `npm run weekly:create weekN` -> `commit` -> `push` -> `open PR` (with `artzte` as reviewer).
 
@@ -187,12 +198,14 @@ examples, docs):
 
 - **Grading weights:** Weekly Quizzes 20% (10 short-essay quizzes), Weekly Assignments 40% (9 weekly
   assignments across the term), Final Project 40% (4 equal milestones). No midterm or final exam.
+- **Due dates:** Quizzes and weekly assignments are due Friday at 11:59 PM of their own week (the
+  only exception is Assignment 1a). The instructor publishes each new week's module by 11:59 PM the
+  Friday before.
 - **Built-in catch-up / bye week (Week 9):** The third week from the end of the term has a lecture
   and quiz only—no weekly assignment—so students can catch up on prior work and build out the Final
   Project.
-- **Individual assignment skip policy:** Students may also request to skip one weekly assignment
-  during the term and receive full credit on it (weekly assignments only; does not apply to quizzes
-  or Final Project milestones).
+- **Dropped grades:** Each student's lowest quiz grade and lowest weekly assignment grade are
+  dropped automatically. All four Final Project milestones are required and never dropped.
 - **Late work:** Accepted without penalty through Week 10 (before Finals Week).
 - **Student AI policy:** Students may not use GenAI to produce assignments, quizzes, or the final
   project. Two explicit exceptions: (1) troubleshooting local IT/environment setup issues (Git,
@@ -206,10 +219,10 @@ examples, docs):
 - **Final Project (40% of grade, 4 milestones):** A complete, responsive, accessible, SEO-ready
   **multi-page business or organization website** (at least 4 distinct pages), deployed to
   CloudFront.
-  - Milestone 1 (Week 3, due Mon Jan 25): Proposal (`projects/final/README.md`)
-  - Milestone 2 (Week 6, due Mon Feb 15): Design Document (site map, wireframes, design tokens,
+  - Milestone 1 (Week 4, due Fri Jan 29): Proposal (`projects/final/README.md`)
+  - Milestone 2 (Week 6, due Fri Feb 12): Design Document (site map, wireframes, design tokens,
     contrast audit, form spec)
-  - Milestone 3 (Week 8, due Mon Mar 1): Initial Structure & Test Deployment (live CloudFront URL)
+  - Milestone 3 (Week 8, due Fri Feb 26): Initial Structure & Test Deployment (live CloudFront URL)
   - Milestone 4 (Week 11, Finals Week): Initial PR Mon Mar 15 -> comments Wed Mar 17 -> approval Fri
     Mar 19
 - **Developer Portfolio (Week 10):** Built and deployed as the student's personal showcase linking
@@ -245,6 +258,11 @@ assignment. Matching lecture guides go in `lectures/`, starter fixtures and DevT
   paragraphs.
 - **Accept more than one valid implementation** where appropriate (e.g., CSS Grid track sizing
   choices, semantic structure variations that still pass accessibility checks).
+- **Provide the tests.** Print a complete test file and tell students to replace the contents of
+  `test/starter.test.js` with it, unedited. The tests must not reject correct work, and the
+  instructions should say that passing is the minimum, not the grade. Week 7 needs its own tests
+  because a Tailwind stylesheet fails the starter's `@layer` check. The Final Project is not graded
+  with tests, but students keep the starter test in place because deployment runs it.
 - **Write requirements as nested bullet lists**, not dense paragraphs.
 - Standard submission loop: switch to `main` and pull latest (so prior merged PRs are included),
   create a branch, scaffold via `npm run weekly:create weekN` (preferred; never tell students to

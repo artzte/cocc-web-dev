@@ -1,8 +1,9 @@
-## Week 1 Assignment: Environment Setup & Semantic Refactor
+## Week 1 Assignment 1b: Environment Setup & Semantic Refactor
 
-In this assignment, you will set up your personal course repository and refactor a visually styled
-"div soup" business homepage—**Deschutes Trail Coffee**—into clean, valid semantic HTML5 without
-breaking its visual layout.
+In this assignment, you will set up your tools, clone the course repository you created in
+[Assignment 1a](week1-assignment-1a-create-repo.md), and refactor a visually styled "div soup"
+business homepage—**Deschutes Trail Coffee**—into clean, valid semantic HTML5 without breaking its
+visual layout.
 
 Before editing anything, open the starting fixture in Chrome DevTools and look at the Accessibility
 Tree. You will see that even though the page looks tidy, it has zero landmarks, zero headings, and
@@ -40,13 +41,14 @@ Copy the starting markup and styles from [`examples/week1/`](../../examples/week
 
 ### Requirements
 
-1. **Repository, Portfolio & Tooling Setup**:
-   - Create your private course repository from the `artzte/cocc-web-dev` template and add `artzte`
-     as a collaborator (see [README Getting Started](../../README.md#getting-started)).
+1. **Tooling, Repository & Portfolio Setup**:
+   - Install Git, VS Code, and Node.js (LTS) from
+     [Tools You'll Need](../../README.md#tools-youll-need), then clone your course repository and
+     try the starter kit (Steps 3–5 of [README Getting Started](../../README.md#getting-started)).
    - Scaffold your plain HTML portfolio landing page once with `npm run weekly:create portfolio`,
      replace "Your Name" in `projects/portfolio/index.html` with your own name, and run
      `npm install` + `npm run check` inside `projects/portfolio` so `/<your-slug>` redirects to your
-     live portfolio index right away.
+     live portfolio index as soon as your hosting is set up.
    - Scaffold `projects/week1` using `npm run weekly:create week1`.
 2. **Page-Level Landmarks**:
    - Replace the top bar with a `<header>` containing a `<nav aria-label="Primary">` (or similarly
@@ -77,15 +79,17 @@ Copy the starting markup and styles from [`examples/week1/`](../../examples/week
    - `npm run check` passes cleanly (`html-validate`, `stylelint`, `prettier --check`, Vitest, and
      `vite build`).
 6. **Starter Tests (`test/starter.test.js`)**:
-   - Update `test/starter.test.js` so it verifies your semantic landmarks, heading hierarchy, lists,
-     `<article>` count, `<time>` elements, and `<address>` element.
+   - Replace the contents of `test/starter.test.js` with the tests below. You don't need to edit
+     them.
+   - Passing these tests is the minimum, not the grade. They read your HTML, but they can't judge
+     whether you picked the right element for each piece of content or whether the page still looks
+     clean.
 
 ---
 
-### Suggested Example Tests
+### Tests to Copy
 
-**Note:** These are starter tests from my own attempt at this assignment. You may need to adjust
-them slightly if you used a `<dl>` for hours or slightly different `aria-label` wording.
+Replace everything in `projects/week1/test/starter.test.js` with this:
 
 ```javascript
 import { describe, it, expect, beforeEach } from 'vitest'
@@ -128,7 +132,10 @@ describe('Week 1 semantic refactor', () => {
   })
 
   it('uses articles, lists, time, and address elements', () => {
-    expect(document.querySelectorAll('article').length, '3 roasts + 2 events').toBe(5)
+    expect(
+      document.querySelectorAll('article').length,
+      '3 roasts + 2 events',
+    ).toBeGreaterThanOrEqual(5)
     expect(
       document.querySelectorAll('nav ul li a').length,
       'nav links live in lists',
@@ -136,7 +143,7 @@ describe('Week 1 semantic refactor', () => {
     expect(
       document.querySelectorAll('time[datetime]').length,
       'event dates use <time datetime>',
-    ).toBe(2)
+    ).toBeGreaterThanOrEqual(2)
     expect(document.querySelector('address'), 'contact info uses <address>').not.toBeNull()
   })
 })
@@ -166,7 +173,8 @@ npm install
 npm run check
 cd ../..
 
-# 5. Copy examples/week1/div-soup.html -> projects/week1/index.html
+# 5. Paste the tests above into projects/week1/test/starter.test.js.
+#    Copy examples/week1/div-soup.html -> projects/week1/index.html
 #    and examples/week1/div-soup.css -> projects/week1/src/styles/main.css,
 #    then install dependencies and start Vite
 cd projects/week1
@@ -191,4 +199,8 @@ PR first (see the suggested prompt in the
 [syllabus](../syllabus/syllabus.md#artificial-intelligence-policy)), tag **artzte** as reviewer, and
 submit the PR URL on Canvas.
 
-**Deadline:** Monday, January 11, 2027 at 11:59 PM.
+You can start before I've added your deployment credentials. If you push before they're in place,
+your checks still run but nothing is published. Once I've set them up, go to **Actions -> Deploy
+Student Projects -> Run workflow** in your repository on GitHub to publish your work.
+
+**Deadline:** Friday, January 8, 2027 at 11:59 PM.
