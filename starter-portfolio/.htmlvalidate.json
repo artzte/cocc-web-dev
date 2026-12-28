@@ -1,8 +1,11 @@
 {
   "extends": ["html-validate:recommended"],
+  "plugins": ["./html-validate-phone-links.mjs"],
   "rules": {
     "doctype-style": "off",
     "no-trailing-whitespace": "off",
-    "void-style": "off"
+    "void-style": "off",
+    "tel-non-breaking": "off",
+    "phone-links/format": "error"
   }
 }
