@@ -42,7 +42,8 @@ By the end of this module you will be able to:
   Browser DevTools.
 - Set up the course template repository, create a branch, commit changes, and open a Pull Request on
   GitHub.
-- Run the Vite starter kit, live Vitest tests, Prettier formatter, and HTML/CSS linters.
+- Run the Vite starter kit, live Vitest tests, Prettier formatter, and HTML/CSS linters, and verify
+  an automated CloudFront deployment.
 
 ---
 

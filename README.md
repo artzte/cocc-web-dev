@@ -11,7 +11,7 @@ CSS_, _Learn Responsive Design_, _Learn Accessibility_, _Learn Forms_, and _Lear
 its primary reading backbone, supplemented by [MDN Web Docs](https://developer.mozilla.org/), the
 [Tailwind CSS Documentation](https://tailwindcss.com/docs), the
 [Google Search Central SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide),
-and the [Nielsen Norman Group](https://www.nngroup.com/).
+the [PostCSS site](https://postcss.org/), and the [Nielsen Norman Group](https://www.nngroup.com/).
 
 This repository does not reproduce those readings. The outlines, lecture notes, exercises, and
 examples here were built for this course in partnership with AI coding agents (see
@@ -20,10 +20,15 @@ the relevant online readings.
 
 ### Additional Readings
 
-These are assigned in addition to the web.dev modules listed for each week in the
-[course outline](course-outline.md):
+Most assigned readings are web.dev modules, listed by week in the
+[course outline](course-outline.md). These are the readings from other sources, plus one web.dev
+page used outside its usual topic:
 
+- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) (Week 2)
 - [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility) (Week 2)
+- [PostCSS: Official Site](https://postcss.org/) (Week 2)
+- [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
+  (Week 2)
 - [Nielsen Norman Group: Usability 101: Introduction to Usability](https://www.nngroup.com/articles/usability-101-introduction-to-usability/)
   (Week 4)
 - [web.dev Learn Forms: How to Test Forms for Usability](https://web.dev/learn/forms/usability-testing)
@@ -48,7 +53,8 @@ The Week 1 and 2 lectures also link to these MDN reference pages:
 - [MDN Glossary: Semantics](https://developer.mozilla.org/en-US/docs/Glossary/Semantics) (Week 1)
 - [MDN: The `<main>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main)
   (Week 1)
-- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) (Week 2)
+- [MDN: The `<time>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time)
+  (Week 1)
 - [MDN: Using CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
   (Week 2)
 - [MDN: Using CSS Nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting/Using_CSS_nesting)

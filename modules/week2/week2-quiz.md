@@ -19,8 +19,10 @@ Based on [web.dev Learn CSS: The Cascade](https://web.dev/learn/css/the-cascade)
 
 As discussed in
 [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility), modern CSS
-handles nesting and variables without a preprocessor. In your own words, explain one reason a team
-might still use a tool like PostCSS or Sass.
+handles nesting and variables without a preprocessor. Using what you read in
+[PostCSS: Official Site](https://postcss.org/) or
+[MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor),
+explain in your own words one reason a team might still use a tool like PostCSS or Sass.
 
 ---
 

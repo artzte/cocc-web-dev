@@ -8,7 +8,10 @@
 - [web.dev Learn CSS: Nesting](https://web.dev/learn/css/nesting)
 - [web.dev Learn CSS: Functions](https://web.dev/learn/css/functions)
 - [web.dev Learn CSS: Logical Properties](https://web.dev/learn/css/logical-properties)
+- [web.dev Learn Responsive Design: Theming](https://web.dev/learn/design/theming)
 - [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility)
+- [PostCSS: Official Site](https://postcss.org/)
+- [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
 - [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
 
 ---

@@ -146,7 +146,11 @@ the PR link (and live CloudFront preview URL once deployed) on Canvas.
 
 The final project is not graded with tests. Leave the starter kit's `test/starter.test.js` in place,
 though: the deploy workflow runs it as a basic check that the page isn't broken, and deleting it
-blocks deployment.
+blocks deployment. For it to pass, `index.html` needs to:
+
+- have a `<header>`, `<main>`, `<footer>`, and one `<h1>`
+- link its main stylesheet exactly as `./src/styles/main.css`, with your `@layer` order declared in
+  that file (you can add more stylesheets alongside it)
 
 ---
 
@@ -205,7 +209,11 @@ push-to-deploy vs. FTP, and what a linter checks.
 - [web.dev Learn CSS: Nesting](https://web.dev/learn/css/nesting)
 - [web.dev Learn CSS: Functions](https://web.dev/learn/css/functions)
 - [web.dev Learn CSS: Logical Properties](https://web.dev/learn/css/logical-properties)
+- [web.dev Learn Responsive Design: Theming](https://web.dev/learn/design/theming)
+- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
 - [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility)
+- [PostCSS: Official Site](https://postcss.org/)
+- [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
 
 **Topics:**
 
@@ -282,6 +290,7 @@ Queries, `subgrid` use cases, and how `srcset`/`sizes` helps mobile users.
 - [web.dev Learn Accessibility: ARIA and HTML](https://web.dev/learn/accessibility/aria-html)
 - [web.dev Learn Accessibility: Focus](https://web.dev/learn/accessibility/focus)
 - [web.dev Learn Accessibility: Color and Contrast](https://web.dev/learn/accessibility/color-contrast)
+- [web.dev Learn Accessibility: Animation and Motion](https://web.dev/learn/accessibility/motion)
 - [web.dev Learn Accessibility: Automated Testing](https://web.dev/learn/accessibility/test-automated)
 - [web.dev Learn Accessibility: Manual Testing](https://web.dev/learn/accessibility/test-manual)
 - [web.dev Learn Forms: How to Test Forms for Usability](https://web.dev/learn/forms/usability-testing)

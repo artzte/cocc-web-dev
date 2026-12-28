@@ -61,7 +61,11 @@ By the end of this module you will be able to:
    - [web.dev Learn CSS: Nesting](https://web.dev/learn/css/nesting)
    - [web.dev Learn CSS: Functions](https://web.dev/learn/css/functions)
    - [web.dev Learn CSS: Logical Properties](https://web.dev/learn/css/logical-properties)
+   - [web.dev Learn Responsive Design: Theming](https://web.dev/learn/design/theming)
+   - [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
    - [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility)
+   - [PostCSS: Official Site](https://postcss.org/)
+   - [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
    - Review the [Week 2 Reading Summary](../../weekly-readings/week-02.md).
 2. **Concept Lecture**:
    - [Week 2 Lecture: Modern CSS Architecture & Extension Tools](week2-lecture-modern-css.md)

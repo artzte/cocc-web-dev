@@ -81,6 +81,7 @@ rest of the term.
 - **MDN References**:
   - [MDN Glossary: Semantics](https://developer.mozilla.org/en-US/docs/Glossary/Semantics)
   - [MDN: The `<main>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main)
+  - [MDN: The `<time>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time)
 - **Fixture & Assignment**:
   - [Week 1 "Div Soup" Fixture](../../examples/week1/README.md)
   - [Week 1 Assignment 1a: Create Your Course Repository](week1-assignment-1a-create-repo.md)

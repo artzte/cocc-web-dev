@@ -68,7 +68,8 @@ Copy the starting markup and styles from [`examples/week1/`](../../examples/week
 4. **Lists, Dates, and Contact Semantics**:
    - Convert both navigation link groups and the weekly hours rows into `<ul>` / `<li>` lists (a
      `<dl>` is also acceptable for the weekly hours).
-   - Wrap the event dates in `<time datetime="...">` elements (e.g., `datetime="2027-01-17"`).
+   - Wrap the event dates in `<time datetime="...">` elements (e.g., `datetime="2027-01-17"`). See
+     [MDN: The `<time>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time).
    - Wrap the cafe street address, phone, and email in an `<address>` element, with `tel:` and
      `mailto:` links for the phone and email. Write the phone link as
      `<a href="tel:+15415550148">(541) 555-0148</a>` (`tel:+1-541-555-0148` is fine too); the linter
@@ -130,7 +131,15 @@ describe('Week 1 semantic refactor', () => {
       document.querySelectorAll('h3').length,
       'card, event, and sub-section <h3>s',
     ).toBeGreaterThanOrEqual(7)
-    expect(document.querySelectorAll('h4, h5, h6').length, 'no skipped heading levels').toBe(0)
+    const levels = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].map((h) =>
+      Number(h.tagName[1]),
+    )
+    for (let i = 1; i < levels.length; i++) {
+      expect(
+        levels[i] - levels[i - 1],
+        `<h${levels[i - 1]}> then <h${levels[i]}> skips a level`,
+      ).toBeLessThanOrEqual(1)
+    }
   })
 
   it('uses articles, lists, time, and address elements', () => {
@@ -203,6 +212,8 @@ submit the PR URL on Canvas.
 
 You can start before I've added your deployment credentials. If you push before they're in place,
 your checks still run but nothing is published. Once I've set them up, go to **Actions -> Deploy
-Student Projects -> Run workflow** in your repository on GitHub to publish your work.
+Student Projects -> Run workflow** in your repository on GitHub. If your PR isn't merged yet, choose
+your `week1` branch under **Use workflow from**; the default, `main`, doesn't have your project
+until the merge.
 
 **Deadline:** Friday, January 8, 2027 at 11:59 PM.

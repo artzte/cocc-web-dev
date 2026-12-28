@@ -13,7 +13,8 @@ This folder holds the starting files for the Week 6 form assignment:
 2. Copy `examples/week6/index.html` into `projects/week6/index.html`.
 3. Copy `examples/week6/form-confirmation.js` into `projects/week6/src/scripts/form-confirmation.js`
    (create the `scripts` folder).
-4. Build your form in `projects/week6/quote.html`, inside `<main>`. Give every field a `name`.
+4. Build your form in `projects/week6/quote.html`, inside `<main>`. Give every field a `name`. (The
+   list of fields the form needs will be added to this folder with the Week 6 assignment.)
 5. Add this script tag inside the `<head>` of `quote.html`:
 
    ```html

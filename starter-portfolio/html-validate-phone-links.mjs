@@ -6,7 +6,20 @@
 import { Rule } from 'html-validate'
 
 const HREF_FORMAT = /^tel:\+1(\d{10}|-\d{3}-\d{3}-\d{4})$/
-const TEXT_FORMAT = /\(\d{3}\) \d{3}-\d{4}/
+// A correctly written number, not preceded by "+1"
+const TEXT_FORMAT = /(?<!\+1[\s.-]*)\(\d{3}\) \d{3}-\d{4}(?!\d)/g
+// Anything else that looks like a phone number: seven or more digits in a row,
+// allowing for spaces and punctuation between them
+const OTHER_NUMBER = /\d(?:[\s().-]*\d){6,}/
+
+// The linter sees raw entities, so treat non-breaking spaces and hyphens as plain ones
+function normalize(text) {
+  return text
+    .replace(/&nbsp;|&#160;|&#xa0;/gi, ' ')
+    .replace(/&#8209;|&#x2011;|\u2011/gi, '-')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
 
 class PhoneLinkFormat extends Rule {
   setup() {
@@ -21,12 +34,12 @@ class PhoneLinkFormat extends Rule {
         )
       }
 
-      // Words around the number are fine, but the number itself must match
-      const text = target.textContent.replace(/\s+/g, ' ')
-      if (/\d/.test(text.replace(TEXT_FORMAT, ''))) {
+      // Other words and digits ("Call 24/7", "ext. 2") are fine around the number
+      const text = normalize(target.textContent)
+      if (OTHER_NUMBER.test(text.replace(TEXT_FORMAT, ''))) {
         this.report(
           target,
-          `Phone number "${text.trim()}" should be written like "(555) 555-1234"`,
+          `Phone number "${text}" should be written like "(555) 555-1234"`,
         )
       }
     })

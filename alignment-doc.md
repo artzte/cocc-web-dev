@@ -41,11 +41,12 @@ and mobile users.
 By the end of this module you will be able to:
 
 1. Structure a business webpage using semantic HTML5 landmarks and a valid heading hierarchy
-2. Inspect HTML structure, computed styles, and mobile viewports using Browser DevTools
+2. Inspect HTML structure, computed styles, mobile viewports, and the Accessibility Tree using
+   Browser DevTools
 3. Set up the course template repository, create a branch, commit changes, and open a Pull Request
    on GitHub
-4. Run the Vite starter kit, Prettier formatter, and HTML/CSS linters, and verify an automated
-   CloudFront deployment
+4. Run the Vite starter kit, live Vitest tests, Prettier formatter, and HTML/CSS linters, and verify
+   an automated CloudFront deployment
 
 ## Assessments
 
@@ -84,7 +85,8 @@ By the end of this module you will be able to:
 2. Define reusable design tokens (color, spacing, typography) using CSS custom properties
 3. Write cleaner stylesheets using native CSS nesting, logical properties, and fluid sizing
    functions (`clamp()`, `min()`, `max()`)
-4. Explain what PostCSS does and why teams use it, how it differs from a preprocessor like Sass, and
+4. Implement automatic light and dark theming using system color preferences
+5. Explain what PostCSS does and why teams use it, how it differs from a preprocessor like Sass, and
    which of those jobs native CSS now handles
 
 ## Assessments
@@ -107,7 +109,11 @@ By the end of this module you will be able to:
 - [web.dev Learn CSS: Nesting](https://web.dev/learn/css/nesting)
 - [web.dev Learn CSS: Functions](https://web.dev/learn/css/functions)
 - [web.dev Learn CSS: Logical Properties](https://web.dev/learn/css/logical-properties)
+- [web.dev Learn Responsive Design: Theming](https://web.dev/learn/design/theming)
+- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
 - [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility)
+- [PostCSS: Official Site](https://postcss.org/)
+- [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
 
 ## Course Outcomes Supported
 
@@ -199,6 +205,7 @@ By the end of this module you will be able to:
 - [web.dev Learn Accessibility: ARIA and HTML](https://web.dev/learn/accessibility/aria-html)
 - [web.dev Learn Accessibility: Focus](https://web.dev/learn/accessibility/focus)
 - [web.dev Learn Accessibility: Color and Contrast](https://web.dev/learn/accessibility/color-contrast)
+- [web.dev Learn Accessibility: Animation and Motion](https://web.dev/learn/accessibility/motion)
 - [web.dev Learn Accessibility: Automated Testing](https://web.dev/learn/accessibility/test-automated)
 - [web.dev Learn Accessibility: Manual Testing](https://web.dev/learn/accessibility/test-manual)
 - [web.dev Learn Forms: How to Test Forms for Usability](https://web.dev/learn/forms/usability-testing)

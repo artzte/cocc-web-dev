@@ -64,8 +64,9 @@ Once I push your scoped AWS deployment secrets (`AWS_ACCESS_KEY_ID`, `AWS_SECRET
 - **Automatically on push:** Any push that changes files inside `projects/<name>/` checks, builds,
   and deploys only the modified project folder(s).
 - **Manually from GitHub:** Open your repo on GitHub, go to **Actions -> Deploy Student Projects ->
-  Run workflow**, optionally enter a specific project folder (like `final` or `portfolio`), and
-  click **Run workflow**.
+  Run workflow**, choose your branch under **Use workflow from** if your work isn't merged to `main`
+  yet, optionally enter a specific project folder (like `final` or `portfolio`), and click **Run
+  workflow**.
 
 Open the completed workflow run's **Summary** tab to copy your live CloudFront URL.
 

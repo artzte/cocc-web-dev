@@ -3,7 +3,7 @@
 // You don't need to edit this file. See README.md in examples/week6/ for the
 // <dialog> markup it expects. Nothing you submit leaves the browser.
 
-const form = document.querySelector('main form:not([method="dialog"])')
+const form = document.querySelector('main form:not([method="dialog" i])')
 const dialog = document.querySelector('dialog#form-confirmation')
 const fieldList = document.querySelector('#submitted-fields')
 
@@ -26,6 +26,13 @@ if (!form || !dialog || !fieldList) {
       details.textContent =
         (value instanceof File ? value.name : value) || '(empty)'
       fieldList.append(term, details)
+    }
+
+    if (!fieldList.hasChildNodes()) {
+      const details = document.createElement('dd')
+      details.textContent =
+        'Nothing was sent. Check that each field has a name attribute.'
+      fieldList.append(details)
     }
 
     dialog.showModal()
