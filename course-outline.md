@@ -94,9 +94,8 @@ and run `npm install`.
 - **Class catch-up / bye week (Week 9):** The third week from the end of the term has a lecture and
   quiz only—no weekly assignment—so students can catch up on prior work and advance the Final
   Project.
-- **Individual assignment skip request:** In addition, you may request to skip **one** weekly
-  assignment of your choice during the term and receive **full credit** on it (email me to request
-  your skip; applies to weekly assignments only, not quizzes or Final Project milestones).
+- **Your lowest quiz and weekly assignment grades will be dropped.** All four final project
+  deliverables, however, are required.
 - Late work is accepted without penalty through Sunday, March 14 (before Finals Week).
 
 ## Final Project
