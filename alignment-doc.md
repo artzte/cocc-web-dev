@@ -278,8 +278,6 @@ By the end of this module you will be able to:
 3. Implement native HTML constraint validation and style validation states with `:user-valid` and
    `:user-invalid`
 4. Test a form's submission with a real person and check which field names and values it sends
-5. Produce a complete design specification (wireframes, tokens, contrast checks, nav and form plans)
-   for a multi-page business site
 
 ## Assessments
 
@@ -288,7 +286,6 @@ By the end of this module you will be able to:
 - Assignment 6: Multi-section accessible business booking/quote form with native validation,
   responsive layout, a thank-you `<dialog>` that lists the submitted fields (script provided), and a
   short usability test
-- Final Project Milestone 2: Design Document (`projects/final/README.md`)
 
 ## Activities
 
@@ -326,6 +323,8 @@ By the end of this module you will be able to:
 3. Style a responsive, accessible multi-section webpage using Tailwind utility classes and state
    variants
 4. Explain strategies for reusing shared headers and footers across multi-page websites
+5. Produce a complete design specification (wireframes, tokens, contrast checks, nav and form plans)
+   for a multi-page business site
 
 ## Assessments
 
@@ -333,6 +332,7 @@ By the end of this module you will be able to:
   choosing when to use a framework
 - Assignment 7: Responsive business pricing and services page built with Tailwind CSS v4 and custom
   `@theme` tokens
+- Final Project Milestone 2: Design Document (`projects/final/README.md`)
 
 ## Activities
 
@@ -350,6 +350,7 @@ By the end of this module you will be able to:
 
 - **CO1:** Utilize the most recent HTML elements and CSS properties to create and style webpage
   content.
+- **CO2:** Plan, construct, and style webpage layouts for multiple devices and users.
 - **CO3:** Construct website features commonly found on large website projects.
 
 ---
@@ -365,7 +366,6 @@ By the end of this module you will be able to:
 2. Author valid JSON-LD structured data (`Schema.org`) plus `robots.txt` and `sitemap.xml`
 3. Diagnose and improve Core Web Vitals (LCP and CLS) by optimizing images, lazy loading, and web
    fonts
-4. Scaffold and deploy the initial multi-page structure of the Final Project to CloudFront
 
 ## Assessments
 
@@ -373,7 +373,6 @@ By the end of this module you will be able to:
   `sitemap.xml`, and semantic SEO
 - Assignment 8: SEO and performance remediation of a starter business site to Lighthouse 90+ across
   all categories, measured on the local production build, with `lighthouse-screenshot.png` in the PR
-- Final Project Milestone 3: Initial Structure & Test Deployment (live CloudFront URL)
 
 ## Activities
 
@@ -413,11 +412,13 @@ By the end of this module you will be able to:
    DevTools, Lighthouse on the local production build, and cross-browser verification
 4. Review a Pull Request diff (including evaluating adversarial AI code review feedback) before
    shipping
+5. Scaffold and deploy the initial multi-page structure of the Final Project to CloudFront
 
 ## Assessments
 
 - Quiz 9: Automated CI/CD gates, caching strategies, cloud-agnostic static hosting & IaC concepts,
   DNS/HTTPS, pre-launch QA, and diff review
+- Final Project Milestone 3: Initial Structure & Test Deployment (live CloudFront URL)
 - _No weekly assignment (built-in catch-up week, third week from the end of the term)_
 
 ## Activities
@@ -435,6 +436,7 @@ By the end of this module you will be able to:
 
 ## Course Outcomes Supported
 
+- **CO2:** Plan, construct, and style webpage layouts for multiple devices and users.
 - **CO4:** Integrate site management concepts such as SEO and accessibility into a website’s plan,
   layout, and design.
 

@@ -118,17 +118,17 @@ Additionally, you will need:
   `<dialog>`, Popover API, `<details name="...">`, minimal progressive JS
 - **Week 6 (Feb 8–12) — Designing Accessible Web Forms** — Semantic labels/fieldsets, mobile
   `inputmode`/`autocomplete`, native validation (`:user-valid`/`:user-invalid`), accessible error
-  states, usability-testing your form; _Final Project Milestone 2 (Design Document) due Fri, Feb 12_
+  states, usability-testing your form
 - **Week 7 (Feb 15–19) — CSS Frameworks: Tailwind CSS & Multi-Page Reuse** — Tailwind CSS v4 with
   `@theme` in Vite, framework tradeoffs, avoiding header/footer copy-paste drift across multi-page
-  sites
+  sites; _Final Project Milestone 2 (Design Document) due Fri, Feb 19_
 - **Week 8 (Feb 22–26) — SEO, Performance & Site Management** — Metadata, Open Graph, JSON-LD
-  (`Schema.org`), `robots.txt`/`sitemap.xml`, Core Web Vitals (LCP/CLS), Lighthouse audits; _Final
-  Project Milestone 3 (Initial Structure & Test Deploy) due Fri, Feb 26_
+  (`Schema.org`), `robots.txt`/`sitemap.xml`, Core Web Vitals (LCP/CLS), Lighthouse audits
 - **Week 9 (Mar 1–5) — Production Launch, CI/CD & Pre-Launch Auditing (Bye / Catch-Up Week)** —
   Short conceptual lecture on CI/CD pipelines, cloud-agnostic static hosting & IaC
   (AWS/GCP/Azure/managed hosts), DNS/HTTPS, and pre-launch QA plus Quiz 9; **no weekly assignment**
-  so you can catch up on missing work and advance your Final Project
+  so you can catch up on missing work; _Final Project Milestone 3 (Initial Structure & Test Deploy)
+  due Fri, Mar 5_
 - **Week 10 (Mar 8–12) — Developer Portfolio & Final Launch Prep** — Personal web developer
   portfolio with technical case studies linking your live Final Project and course work
 - **Week 11 (Mar 15–19, Finals Week) — Final Project Review & Approval** — _Final Project Milestone
@@ -143,8 +143,8 @@ Additionally, you will need:
   site may not be ready by Friday.
 - Final Project milestones:
   - **Week 4 (Fri, Jan 29):** Proposal (`projects/final/README.md`)
-  - **Week 6 (Fri, Feb 12):** Design Document (wireframes, tokens, contrast audit, nav & form plan)
-  - **Week 8 (Fri, Feb 26):** Initial Structure & Test Deployment (live CloudFront URL)
+  - **Week 7 (Fri, Feb 19):** Design Document (wireframes, tokens, contrast audit, nav & form plan)
+  - **Week 9 (Fri, Mar 5):** Initial Structure & Test Deployment (live CloudFront URL)
   - **Week 11 (Finals Week):** Initial PR Mon, Mar 15; review comments Wed, Mar 17; final approval
     Fri, Mar 19
 
@@ -169,7 +169,8 @@ Sunday, March 14 (before Finals Week)—though getting behind makes catching up 
 **Bye week and dropped grades:**
 
 - **Class catch-up week (Week 9):** The third week from the end of the term has a lecture and quiz
-  only—no weekly assignment—so everyone has built-in time to catch up and work on the Final Project.
+  but no weekly assignment, so everyone has built-in time to catch up and deploy the first version
+  of the Final Project (Milestone 3, due Friday, March 5).
 - **Dropped grades:** I will drop your lowest quiz grade and your lowest weekly assignment grade at
   the end of the term. You don't need to ask. Work you never turn in counts as a zero, and that zero
   can be the grade that gets dropped. All four Final Project milestones are required, and none are

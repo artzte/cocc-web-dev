@@ -215,8 +215,8 @@ examples, docs):
   only exception is Assignment 1a). The instructor publishes each new week's module by 11:59 PM the
   Friday before.
 - **Built-in catch-up / bye week (Week 9):** The third week from the end of the term has a lecture
-  and quiz only—no weekly assignment—so students can catch up on prior work and build out the Final
-  Project.
+  and quiz but no weekly assignment, so students can catch up on prior work and deploy the first
+  version of the Final Project (Milestone 3).
 - **Dropped grades:** Each student's lowest quiz grade and lowest weekly assignment grade are
   dropped automatically. All four Final Project milestones are required and never dropped.
 - **Late work:** Accepted without penalty through Week 10 (before Finals Week).
@@ -233,9 +233,9 @@ examples, docs):
   **multi-page business or organization website** (at least 4 distinct pages), deployed to
   CloudFront.
   - Milestone 1 (Week 4, due Fri Jan 29): Proposal (`projects/final/README.md`)
-  - Milestone 2 (Week 6, due Fri Feb 12): Design Document (site map, wireframes, design tokens,
+  - Milestone 2 (Week 7, due Fri Feb 19): Design Document (site map, wireframes, design tokens,
     contrast audit, form spec)
-  - Milestone 3 (Week 8, due Fri Feb 26): Initial Structure & Test Deployment (live CloudFront URL)
+  - Milestone 3 (Week 9, due Fri Mar 5): Initial Structure & Test Deployment (live CloudFront URL)
   - Milestone 4 (Week 11, Finals Week): Initial PR Mon Mar 15 -> comments Wed Mar 17 -> approval Fri
     Mar 19
 - **Developer Portfolio (Week 10):** Built and deployed as the student's personal showcase linking

@@ -97,8 +97,8 @@ clone via HTTPS (no SSH key or WSL setup required), and run `npm install`.
   test code. Passing the tests is the minimum, not the grade: they can't check layout, contrast, or
   keyboard behavior.
 - **Class catch-up / bye week (Week 9):** The third week from the end of the term has a lecture and
-  quiz only—no weekly assignment—so students can catch up on prior work and advance the Final
-  Project.
+  quiz but no weekly assignment, so students can catch up on prior work and deploy the first version
+  of the Final Project (Milestone 3).
 - **Your lowest quiz and weekly assignment grades will be dropped.** All four final project
   deliverables, however, are required.
 - Late work is accepted without penalty through Sunday, March 14 (before Finals Week).
@@ -118,8 +118,8 @@ the PR link (and live CloudFront preview URL once deployed) on Canvas.
 | #   | Week                | Due Date                                                                 | Deliverable                                                                                             | Submit                                            |
 | --- | ------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | 1   | Week 4 (Jan 25–29)  | **Fri, Jan 29**                                                          | **Proposal** — business/org concept, target audience, site map (≥4 pages), core user tasks              | PR with `projects/final/README.md`                |
-| 2   | Week 6 (Feb 8–12)   | **Fri, Feb 12**                                                          | **Design Document** — mobile/desktop wireframes, design tokens & contrast ratios, nav & form plan       | PR updating `projects/final/README.md`            |
-| 3   | Week 8 (Feb 22–26)  | **Fri, Feb 26**                                                          | **Initial Structure (Test Deploy)** — multi-page shell, shared nav/footer, ≥2 styled pages live         | PR + live CloudFront URL on Canvas                |
+| 2   | Week 7 (Feb 15–19)  | **Fri, Feb 19**                                                          | **Design Document** — mobile/desktop wireframes, design tokens & contrast ratios, nav & form plan       | PR updating `projects/final/README.md`            |
+| 3   | Week 9 (Mar 1–5)    | **Fri, Mar 5**                                                           | **Initial Structure (Test Deploy)** — multi-page shell, shared nav/footer, ≥2 styled pages live         | PR + live CloudFront URL on Canvas                |
 | 4   | Week 11 (Mar 15–19) | **Mon, Mar 15 (PR)**<br>**Wed, Mar 17 (Review)**<br>**Fri, Mar 19 (OK)** | **Final Submission** — complete, accessible, SEO-ready multi-page site deployed and linked on portfolio | Initial PR Mar 15; review Mar 17; approval Mar 19 |
 
 ### Requirements (Final Submission)
@@ -430,10 +430,6 @@ helper text, and keyboard/screen-reader-friendly feedback.
 `:invalid`, how `inputmode` and `autocomplete` improve mobile UX, and linking helper/error text with
 `aria-describedby`.
 
-**Final Project Milestone 2 — Design Document due (Friday, Feb 12):** Open a PR updating
-`projects/final/README.md` with mobile and desktop wireframes (hand-drawn photos are fine), color
-tokens with verified WCAG contrast ratios, typography scale, navigation plan, and form design.
-
 ---
 
 ### Week 7 (Feb 15 – Feb 19) — CSS Frameworks: Tailwind CSS & Multi-Page Reuse
@@ -468,6 +464,10 @@ replace the starter test, which expects `@layer` in your stylesheet.
 **Quiz 7:** Utility-first CSS vs. semantic class CSS (one tradeoff of each), how Tailwind v4
 `@theme` relates to CSS custom properties, why copy-pasting headers across 10 HTML files breaks down
 on large sites, and when you would skip a framework in favor of plain CSS.
+
+**Final Project Milestone 2 — Design Document due (Friday, Feb 19):** Open a PR updating
+`projects/final/README.md` with mobile and desktop wireframes (hand-drawn photos are fine), color
+tokens with verified WCAG contrast ratios, typography scale, navigation plan, and form design.
 
 ---
 
@@ -517,20 +517,15 @@ scores to 90+ across Performance, Accessibility, Best Practices, and SEO.
 JSON-LD structured data tells search engines, the role of `robots.txt` vs. `sitemap.xml`, and one
 reason semantic HTML helps SEO.
 
-**Final Project Milestone 3 — Initial Structure (Test Deployment) due (Friday, Feb 26):** Scaffold
-`projects/final` with your multi-page navigation shell, design tokens, and at least 2 pages visibly
-styled beyond the starter. Verify deployment to CloudFront and submit the PR link and live URL on
-Canvas.
-
 ---
 
 ### Week 9 (Mar 1 – Mar 5) — Production Launch, CI/CD & Pre-Launch Auditing (Bye / Catch-Up Week)
 
 _This is a built-in bye / catch-up week (the third week from the end of the term). There is a short
 lecture and a quiz, and **no weekly assignment**, so students can catch up on any missing weekly
-work and make strong progress on their Final Project._
+work and get the first version of their Final Project deployed (Milestone 3)._
 
-**Due:** Friday, March 5 _(Quiz 9 only)_
+**Due:** Friday, March 5 _(Quiz 9 and Final Project Milestone 3)_
 
 **Reading:**
 
@@ -566,6 +561,11 @@ study during catch-up week.
 different `Cache-Control` strategies, core cloud static-hosting building blocks (private object
 storage + CDN + IaC + scoped secrets) and when to choose a managed static host, how DNS/HTTPS work,
 and pre-launch accessibility/Lighthouse and PR diff checks.
+
+**Final Project Milestone 3 — Initial Structure (Test Deployment) due (Friday, Mar 5):** Scaffold
+`projects/final` with your multi-page navigation shell, design tokens, and at least 2 pages visibly
+styled beyond the starter. Verify deployment to CloudFront and submit the PR link and live URL on
+Canvas.
 
 ---
 
