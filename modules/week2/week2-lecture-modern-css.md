@@ -5,8 +5,8 @@ specificity war. On a multi-page business site, unstructured CSS turns small des
 game of whack-a-mole.
 
 In this lecture we look at how modern native CSS solves stylesheet organization—using `@layer`,
-custom properties, native nesting, `clamp()`, logical properties, and built-in dark mode—and how
-those features compare to older CSS preprocessors like Sass.
+custom properties, native nesting, `clamp()`, logical properties, and built-in dark mode—and where
+tools like PostCSS and Sass still fit.
 
 ---
 
@@ -25,8 +25,8 @@ those features compare to older CSS preprocessors like Sass.
    spacing describes document flow rather than fixed left/right edges.
 6. **Light/Dark Theming**: Supporting `prefers-color-scheme` with `color-scheme: light dark` and
    either `light-dark()` or `@media (prefers-color-scheme: dark)`.
-7. **CSS Extension Languages (Sass & PostCSS)**: Why Sass existed, what native CSS has absorbed, and
-   what to expect when maintaining older projects.
+7. **CSS Extension Languages (PostCSS & Sass)**: What PostCSS does and why teams use it, how it
+   differs from a preprocessor like Sass, and which of those jobs native CSS now handles.
 
 ---
 
@@ -78,6 +78,23 @@ those features compare to older CSS preprocessors like Sass.
 
 ---
 
+### Where PostCSS and Sass Fit
+
+PostCSS and Sass get mentioned together, but they do different jobs:
+
+- **PostCSS** is a tool that runs plugins over your CSS. Teams use it for jobs like adding vendor
+  prefixes, bundling `@import`ed files, and linting. You already use it indirectly: Stylelint, the
+  CSS linter in your starter kit, is built on it.
+- **Sass** is a separate language that compiles to CSS. It is the classic example of a CSS extension
+  language, and you'll still see `.scss` files in existing projects.
+
+Native CSS now handles variables and nesting, the two features people most often used Sass for. It
+doesn't do build-time work like prefixing or bundling, so tools still have a place. In Week 7 you'll
+use one hands-on: Tailwind CSS, whose documentation suggests you
+[think of Tailwind itself as your preprocessor](https://tailwindcss.com/docs/compatibility).
+
+---
+
 ### Resources & References
 
 - **Lecture Guide**:
@@ -89,9 +106,13 @@ those features compare to older CSS preprocessors like Sass.
   - [web.dev Learn CSS: Nesting](https://web.dev/learn/css/nesting)
   - [web.dev Learn CSS: Functions](https://web.dev/learn/css/functions)
   - [web.dev Learn CSS: Logical Properties](https://web.dev/learn/css/logical-properties)
+  - [web.dev Learn Responsive Design: Theming](https://web.dev/learn/design/theming)
+  - [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
+  - [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility)
+  - [PostCSS: Official Site](https://postcss.org/)
+  - [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
   - [Week 2 Reading Summary](../../weekly-readings/week-02.md)
 - **MDN References**:
-  - [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
   - [MDN: Using CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
   - [MDN: Using CSS Nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting/Using_CSS_nesting)
   - [MDN: `clamp()`](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp)

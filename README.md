@@ -1,19 +1,56 @@
 # CIS 295 — Web Development II
 
-Course materials for CIS 295 at Central Oregon Community College (Winter 2027).
+Course materials for CIS 295 at Central Oregon Community College (Winter 2027). See the
+[COCC catalog page](https://catalog.cocc.edu/course-outlines/cis-295/) for the official course
+description and the [course outline](course-outline.md) for the week-by-week plan.
 
 ## Credits and Acknowledgments
 
 This course uses Google's free [web.dev Learn](https://web.dev/learn) series (_Learn HTML_, _Learn
 CSS_, _Learn Responsive Design_, _Learn Accessibility_, _Learn Forms_, and _Learn Performance_) as
 its primary reading backbone, supplemented by [MDN Web Docs](https://developer.mozilla.org/), the
-[Tailwind CSS Documentation](https://tailwindcss.com/docs), and the
-[Google Search Central SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide).
+[Tailwind CSS Documentation](https://tailwindcss.com/docs), the
+[Google Search Central SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide),
+the [PostCSS site](https://postcss.org/), and the [Nielsen Norman Group](https://www.nngroup.com/).
 
 This repository does not reproduce those readings. The outlines, lecture notes, exercises, and
 examples here were built for this course in partnership with AI coding agents (see
 [How AI Was Used to Build This Course](#how-ai-was-used-to-build-this-course)) and point students to
 the relevant online readings.
+
+### Additional Readings
+
+Most assigned readings are web.dev modules, listed by week in the
+[course outline](course-outline.md). These are the readings from other sources, plus one web.dev
+page used outside its usual topic:
+
+- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) (Week 2)
+- [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility) (Week 2)
+- [PostCSS: Official Site](https://postcss.org/) (Week 2)
+- [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
+  (Week 2)
+- [Nielsen Norman Group: Usability 101: Introduction to Usability](https://www.nngroup.com/articles/usability-101-introduction-to-usability/)
+  (Week 4)
+- [web.dev Learn Forms: How to Test Forms for Usability](https://web.dev/learn/forms/usability-testing)
+  (Week 4; part of the web.dev series, and used for any page, not just forms)
+- [MDN: What is a URL?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL)
+  (Week 5)
+- [MDN: History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API) (Week 5)
+- [Tailwind CSS Documentation: Styling with Utility Classes](https://tailwindcss.com/docs/styling-with-utility-classes)
+  (Week 7)
+- [Tailwind CSS Documentation: Responsive Design](https://tailwindcss.com/docs/responsive-design)
+  (Week 7)
+- [Tailwind CSS Documentation: Theme Variables](https://tailwindcss.com/docs/theme) (Week 7)
+- [MDN: Using Custom Elements](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements)
+  (Week 7)
+- [Google Search Central: SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+  (Week 8)
+- [MDN: Publishing Your Website](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website)
+  (Week 9)
+
+The lectures and assignments also link extensively to [MDN Web Docs](https://developer.mozilla.org/)
+reference pages on individual HTML elements, CSS features, and related topics. Those aren't listed
+here.
 
 ## How AI Was Used to Build This Course
 
@@ -29,27 +66,8 @@ edited it.
 **What was not built with AI.** My recorded lecture videos are entirely my own. I use the lecture
 notes and code examples as rough outlines, but what I say and demonstrate in the videos is mine.
 
-The [`CLAUDE.md`](CLAUDE.md) file at the root of this repository is the set of instructions I gave
-the coding agents about the course's goals and design decisions. It's included so you can see
-exactly what the agents were told.
-
-**What I did.** I directed the work and made the course's key decisions: the reading backbone, the
-topic sequence, the tools, and the final project requirements. I reviewed every file the agents
-produced and edited it as needed. I'm responsible for everything here. If you find a mistake, please
-tell me; it's my mistake to fix.
-
-**Why I can use AI and you can't.** The goal of this course is for _you_ to build real fluency in
-modern HTML, CSS, responsive layout, accessibility, and site management. That only happens when you
-do the work yourself. My goal in building the course was different: to produce clear, accurate
-teaching materials. I already know the material, so AI helped me draft faster without replacing the
-learning. If AI wrote your assignments, it would replace the very learning the assignments exist
-for. See the AI policy in the [syllabus](modules/syllabus/syllabus.md).
-
-**A note on the commit history.** Only some commits in this repository are marked as AI co-authored.
-Don't read the commit history as a record of what was AI-assisted. As described above, all of it
-was.
-
-If you have questions or concerns about any of this, I'm glad to talk about it.
+For how I directed and reviewed that work, and why the rules are different for you, see
+[Course Authoring Details](course-authoring-details.md).
 
 ## Student Use of Generative AI
 
@@ -80,17 +98,21 @@ assignment, reach out to me for help rather than turning to AI.
 # Getting Started
 
 You do **not** need prior Git, command-line, or JavaScript experience for this class. Follow the
-steps below in Week 1 to get your environment running. You may be a confident Git, command-line, and 
-JS user already; if so you can just follow the steps listed immedately below. Most folks will wnat
-to skip to the next section, [Tools You'll Need](https://github.com/artzte/cocc-web-dev#tools-youll-need), and go through the setup steps. 
+steps below in Week 1 to get your environment running. You may be a confident Git, command-line, and
+JS user already; if so you can just follow the steps listed immediately below. Most folks will want
+to skip to the next section,
+[Tools You'll Need](https://github.com/artzte/cocc-web-dev#tools-youll-need), and go through the
+setup steps.
 
 > [!TIP]
+>
 > **Already comfortable with Git, SSH, and Node?** Here's the short version of the setup below:
 >
 > - **GitHub Education:** Add your COCC email to your GitHub account and apply for GitHub Education
 >   benefits early (unlocks free Copilot PR reviews and Codespaces).
 > - **Private repo from template:** Create a **private** repo named `lastname-cocc-web-dev` from the
->   `artzte/cocc-web-dev` template, then add `artzte` as a collaborator.
+>   `artzte/cocc-web-dev` template, add `artzte` as a collaborator, and submit the repository link
+>   on Canvas by Wednesday of Week 1.
 > - **Clone & identity:** Clone however you prefer (SSH or HTTPS) and set your Git author email to
 >   your COCC address (globally or just for this repo).
 > - **Toolchain & AI guardrails:** Have Node.js LTS, Chrome, and one other browser installed. In VS
@@ -139,6 +161,8 @@ Requests.
 4. Choose **Private** visibility, then click **Create repository**.
 5. Open **Settings -> Collaborators** in your new repository and add me (`artzte`) as a
    collaborator.
+6. Submit the link to your repository on Canvas. This is
+   [Assignment 1a](modules/week1/week1-assignment-1a-create-repo.md), due Wednesday of Week 1.
 
 ## Step 3: Clone Your Repository
 
@@ -241,9 +265,10 @@ there—just always use `npm run weekly:create <week>` (not manual folder copies
 project folder.
 
 Once pushed, open a Pull Request on GitHub targeting `main`, optionally run an adversarial AI code
-review on your PR first, tag **`artzte`** as reviewer, and submit the PR URL on Canvas. For details
-on how your projects deploy automatically to CloudFront, see
-[Student Project Hosting and Deployment](infra/README.md).
+review on your PR first, tag **`artzte`** as reviewer, and submit the PR URL on Canvas. Your
+projects deploy to a live CloudFront URL only after I've added AWS credentials to your repository,
+which I do once you've submitted your repository link. Until then, the checks still run but nothing
+is published. For details, see [Student Project Hosting and Deployment](infra/README.md).
 
 ## Receiving Course Updates
 

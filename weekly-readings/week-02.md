@@ -8,6 +8,10 @@
 - [web.dev Learn CSS: Nesting](https://web.dev/learn/css/nesting)
 - [web.dev Learn CSS: Functions](https://web.dev/learn/css/functions)
 - [web.dev Learn CSS: Logical Properties](https://web.dev/learn/css/logical-properties)
+- [web.dev Learn Responsive Design: Theming](https://web.dev/learn/design/theming)
+- [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility)
+- [PostCSS: Official Site](https://postcss.org/)
+- [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
 - [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
 
 ---
@@ -78,8 +82,12 @@
 - **Theming**: Combine `color-scheme: light dark;` on `:root` with either the modern
   `light-dark(lightColor, darkColor)` function or `@media (prefers-color-scheme: dark)` token
   overrides.
-- **Sass & PostCSS in context**: For over a decade, preprocessors like Sass/SCSS and LESS were
-  essential because plain CSS lacked variables, nesting, and color math. Modern native CSS now
-  handles most of those jobs directly. You will still encounter Sass and PostCSS in existing
-  production repositories (for legacy mixins, loops, or bundling/autoprefixing), so knowing how they
-  relate to native CSS makes you fluent in both older and newer codebases.
+- **PostCSS** is a tool that runs plugins over your CSS, for example to add vendor prefixes, bundle
+  imported files, or lint. It works on CSS; it isn't a language of its own.
+- **Sass** is a separate language that compiles to CSS, and the classic example of a CSS extension
+  language. For years teams relied on it because plain CSS lacked variables and nesting.
+- **What native CSS now handles**: variables and nesting work in the browser without a preprocessor.
+  Teams still use these tools for build-time jobs such as prefixing and bundling, or because an
+  existing codebase already depends on them.
+- **Tailwind CSS**, which we use in Week 7, bundles imports and adds vendor prefixes itself. Its
+  documentation says to think of Tailwind as your preprocessor.

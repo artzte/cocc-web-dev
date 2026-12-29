@@ -3,6 +3,7 @@
   "rules": {
     "doctype-style": "off",
     "no-trailing-whitespace": "off",
-    "void-style": "off"
+    "void-style": "off",
+    "tel-non-breaking": "off"
   }
 }

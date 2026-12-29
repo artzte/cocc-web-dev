@@ -15,11 +15,14 @@ Based on [web.dev Learn CSS: The Cascade](https://web.dev/learn/css/the-cascade)
 
 ---
 
-### Question 2: CSS Custom Properties vs. Preprocessor Variables
+### Question 2: PostCSS and Sass Today
 
-As discussed in [web.dev Learn CSS: Custom Properties](https://web.dev/learn/css/custom-properties),
-what is the key difference between a native CSS custom property (`--color-bg`) and a compile-time
-preprocessor variable (like `$bg` in Sass) when implementing dark mode or component variants?
+As discussed in
+[Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility), modern CSS
+handles nesting and variables without a preprocessor. Using what you read in
+[PostCSS: Official Site](https://postcss.org/) or
+[MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor),
+explain in your own words one reason a team might still use a tool like PostCSS or Sass.
 
 ---
 

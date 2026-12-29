@@ -8,6 +8,11 @@
 - [web.dev Learn CSS: Nesting](https://web.dev/learn/css/nesting)
 - [web.dev Learn CSS: Functions](https://web.dev/learn/css/functions)
 - [web.dev Learn CSS: Logical Properties](https://web.dev/learn/css/logical-properties)
+- [web.dev Learn Responsive Design: Theming](https://web.dev/learn/design/theming)
+- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
+- [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility)
+- [PostCSS: Official Site](https://postcss.org/)
+- [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
 
 **Format:** Interactive Lecture & Live Chrome DevTools Refactor
 (`examples/week2/messy-styles.css`)  
@@ -24,8 +29,8 @@
 | **03:30 - 07:30** | **2. Cascade Layers (`@layer`)**                | Declare `@layer reset, tokens, base, layout, components;`—delete `!important` |
 | **07:30 - 11:30** | **3. Design Tokens & Dark Mode**                | `:root` custom properties + `light-dark()` / DevTools Rendering toggle        |
 | **11:30 - 15:30** | **4. Native Nesting, `clamp()`, Logical Props** | Clean `.service-card`, fluid `h1`/`h2`, `padding-block`/`margin-inline`       |
-| **15:30 - 18:00** | **5. Sass & PostCSS in Context**                | Why preprocessors existed, what native CSS absorbed, reading legacy SCSS      |
-| **18:00 - 20:00** | **6. Wrap-Up & Week 2 Deliverables**            | `stylelint` + `test:watch`, Tuesday Jan 19 MLK Day deadline                   |
+| **15:30 - 18:00** | **5. PostCSS & Sass in Context**                | What PostCSS does, how Sass differs, what native CSS now handles              |
+| **18:00 - 20:00** | **6. Wrap-Up & Week 2 Deliverables**            | `stylelint` + `test:watch`, Friday, Jan 15 deadline                           |
 
 ---
 
@@ -91,19 +96,23 @@
 
 ---
 
-## 5. Sass & PostCSS in Context (2.5 mins)
+## 5. PostCSS & Sass in Context (2.5 mins)
 
 ### Talking Points
 
-- Satisfying the catalog's "CSS extension languages" outcome honestly:
-  - For 10+ years, **Sass (SCSS)** and **LESS** were mandatory because CSS had no variables, no
-    nesting, and weak color math.
-  - Today, native CSS has custom properties (better than Sass variables because they are live at
-    runtime!), native nesting, `@layer`, `clamp()`, and `color-mix()` / `light-dark()`.
-  - You will still see `.scss` files and **PostCSS** pipelines in existing company repos (for legacy
-    mixins, loops, or toolchains like Tailwind CSS—which we'll use in Week 7).
-  - Rule of thumb: reach for modern native CSS first; understand Sass/PostCSS well enough to read
-    and maintain them when you encounter them on the job.
+- This covers the catalog's "CSS extension languages" topic. Concepts only: no exercise this week.
+- **PostCSS** is a tool that runs plugins over CSS. Teams use it to add vendor prefixes, bundle
+  imports, and lint. Students already use it indirectly, because Stylelint in the starter kit is
+  built on it.
+- **Sass** does a different job: it's a separate language that compiles to CSS. Show one line of
+  `.scss` as the classic example (`$brand: #1f3d4d;`) so students recognize it in an existing
+  codebase.
+- **What native CSS now handles:** variables (custom properties, which are live at runtime) and
+  nesting. It doesn't do build-time work like prefixing or bundling.
+- Hands-on practice comes in Week 7 with Tailwind CSS, which takes care of prefixing and bundling
+  itself.
+- Rule of thumb: reach for modern native CSS first, and add a tool when there's a specific job for
+  it.
 
 ---
 
@@ -111,6 +120,5 @@
 
 - Remind students to run `npm run test:watch` in a second terminal tab while refactoring and
   `npm run format` + `npm run check` (which runs Stylelint!) before pushing.
-- Call out the **MLK Day deadline shift**: Quiz 2 and Assignment 2 are due **Tuesday, January 19,
-  2027 at 11:59 PM** (and remember to run `git checkout main && git pull` before creating your
-  `week2` branch!).
+- Quiz 2 and Assignment 2 are due **Friday, January 15, 2027 at 11:59 PM** (and remember to run
+  `git checkout main && git pull` before creating your `week2` branch!).

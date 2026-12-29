@@ -2,7 +2,7 @@
 
 In this assignment, you will refactor a messy legacy stylesheet for **High Desert Bike & Ski Works**
 into a clean, maintainable modern CSS architecture. The HTML is already semantically clean—your
-entire focus this week is `src/styles/main.css` (and your starter tests).
+entire focus this week is `src/styles/main.css`.
 
 Notice the problems baked into the starting stylesheet (`examples/week2/messy-styles.css`): repeated
 hardcoded hex colors, `#main-content` ID selectors creating specificity fights, `!important` hacks
@@ -11,9 +11,6 @@ margin/padding properties, and zero dark-mode support.
 
 Submit the URL of your Pull Request adding your completed `projects/week2` folder on Canvas, and tag
 **artzte** as a reviewer on GitHub.
-
-> **Holiday due-date note:** Monday, January 18 is Martin Luther King Jr. Day (COCC closed), so this
-> assignment is due **Tuesday, January 19, 2027 at 11:59 PM**.
 
 ---
 
@@ -81,30 +78,31 @@ Copy the starting HTML and stylesheet from [`examples/week2/`](../../examples/we
      - `color-scheme: light dark;` with `@media (prefers-color-scheme: dark)` overriding your
        `:root` color tokens.
 8. **Starter Tests & Clean Checks**:
-   - Update `test/starter.test.js` to verify your architectural constraints (cascade layers, zero
-     `!important`, no `#main-content` ID selectors, custom properties, `clamp()`, logical
-     properties, and dark-mode support).
+   - Replace the contents of `test/starter.test.js` with the tests below. You don't need to edit
+     them.
+   - Passing these tests is the minimum, not the grade. They read your stylesheet as text, so they
+     can't see layout, contrast, or whether your tokens and layers are well organized.
    - Ensure `npm run check` passes cleanly (`html-validate`, `stylelint`, `prettier --check`,
      Vitest, and `vite build`).
 
 ---
 
-### Suggested Example Tests
+### Tests to Copy
 
-**Note:** These are starter tests from my own attempt at this assignment. You may need to adjust
-token names or assertions slightly to match your own naming.
+Replace everything in `projects/week2/test/starter.test.js` with this:
 
 ```javascript
 import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import '../src/styles/main.css'
 
-const css = readFileSync('src/styles/main.css', 'utf8')
+// Ignore CSS comments so notes like "removed !important" don't fail a test
+const css = readFileSync('src/styles/main.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
 
 describe('Week 2 CSS architecture refactor', () => {
   it('declares explicit cascade layers', () => {
-    expect(css, 'declares @layer order').toMatch(/@layer\s+[\w\s,-]+;/)
-    expect(css, 'contains @layer blocks').toMatch(/@layer\s+\w+\s*\{/)
+    expect(css, 'declares @layer order').toMatch(/@layer\s+[\w\s,.-]+;/)
+    expect(css, 'contains @layer blocks').toMatch(/@layer\s+[\w.-]+\s*\{/)
   })
 
   it('eliminates !important and ID selector fights', () => {
@@ -153,7 +151,8 @@ git checkout -b week2
 # 3. Scaffold projects/week2 from the starter kit (preferred; scripts/mpf.sh week2 also works in Bash)
 npm run weekly:create week2
 
-# 4. Copy examples/week2/index.html -> projects/week2/index.html
+# 4. Paste the tests above into projects/week2/test/starter.test.js.
+#    Copy examples/week2/index.html -> projects/week2/index.html
 #    and examples/week2/messy-styles.css -> projects/week2/src/styles/main.css,
 #    then install dependencies and start Vite
 cd projects/week2
@@ -178,4 +177,4 @@ PR first (see the suggested prompt in the
 [syllabus](../syllabus/syllabus.md#artificial-intelligence-policy)), tag **artzte** as reviewer, and
 submit the PR URL on Canvas.
 
-**Deadline:** Tuesday, January 19, 2027 at 11:59 PM _(shifted one day for MLK Day)_.
+**Deadline:** Friday, January 15, 2027 at 11:59 PM.

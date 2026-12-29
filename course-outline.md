@@ -25,8 +25,8 @@ and mobile users.
 ## Key Winter 2027 Calendar Dates
 
 - **First day of classes:** Monday, January 4, 2027 (Week 1)
-- **Martin Luther King Jr. Day (college closed):** Monday, January 18, 2027 _(Week 2 quiz and
-  assignment due date shifts to Tuesday, January 19)_
+- **Martin Luther King Jr. Day (college closed):** Monday, January 18, 2027 _(Week 3 runs Tuesday,
+  January 19 – Friday, January 22)_
 - **Last day to drop with no grade on transcript:** Friday, February 19, 2027 (end of Week 7)
 - **Last day to drop with a W grade:** Wednesday, March 10, 2027 (Week 10)
 - **Finals Week (Final Project Review & Approval):** Monday, March 15 – Friday, March 19, 2027
@@ -35,8 +35,9 @@ and mobile users.
 ## Materials and Technology
 
 There is no paid textbook. Assigned readings use Google's free
-[web.dev Learn](https://web.dev/learn) series, [MDN Web Docs](https://developer.mozilla.org/), and
-official Tailwind CSS and Google Search Central documentation.
+[web.dev Learn](https://web.dev/learn) series, [MDN Web Docs](https://developer.mozilla.org/),
+official Tailwind CSS and Google Search Central documentation, and one Nielsen Norman Group article
+on usability.
 
 | Tool                            | Purpose                                                                       |
 | ------------------------------- | ----------------------------------------------------------------------------- |
@@ -56,8 +57,8 @@ Students should create a GitHub account using their COCC email and apply for the
 ### Starter Kit
 
 Scaffolded in Week 1 from the course template repository. Students create a private repository from
-the template, add `artzte` as a collaborator, clone via HTTPS (no SSH key or WSL setup required),
-and run `npm install`.
+the template, add `artzte` as a collaborator, submit the repository link on Canvas (Assignment 1a),
+clone via HTTPS (no SSH key or WSL setup required), and run `npm install`.
 
 **`package.json` scripts:**
 
@@ -89,11 +90,15 @@ and run `npm install`.
 | Final Project (4 equal milestones)                     | 40%    |
 
 - There is **no midterm exam and no final exam**.
-- Weekly quizzes and assignments are due at 11:59 PM on the Monday following each instructional week
-  (shifted to **Tuesday, January 19** for Week 2 due to MLK Day).
+- Weekly quizzes and assignments are due **Friday at 11:59 PM** of their own week. The one exception
+  is Assignment 1a, the course repository link, which is due **Wednesday, January 6 at 11:59 PM**.
+- Each new week's module is published by 11:59 PM on the Friday before that week starts.
+- Each weekly assignment comes with its tests, ready to copy and paste, so students don't write any
+  test code. Passing the tests is the minimum, not the grade: they can't check layout, contrast, or
+  keyboard behavior.
 - **Class catch-up / bye week (Week 9):** The third week from the end of the term has a lecture and
-  quiz only—no weekly assignment—so students can catch up on prior work and advance the Final
-  Project.
+  quiz but no weekly assignment, so students can catch up on prior work and deploy the first version
+  of the Final Project (Milestone 3).
 - **Your lowest quiz and weekly assignment grades will be dropped.** All four final project
   deliverables, however, are required.
 - Late work is accepted without penalty through Sunday, March 14 (before Finals Week).
@@ -112,37 +117,49 @@ the PR link (and live CloudFront preview URL once deployed) on Canvas.
 
 | #   | Week                | Due Date                                                                 | Deliverable                                                                                             | Submit                                            |
 | --- | ------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| 1   | Week 3 (Jan 18–24)  | **Mon, Jan 25**                                                          | **Proposal** — business/org concept, target audience, site map (≥4 pages), core user tasks              | PR with `projects/final/README.md`                |
-| 2   | Week 6 (Feb 8–14)   | **Mon, Feb 15**                                                          | **Design Document** — mobile/desktop wireframes, design tokens & contrast ratios, nav & form plan       | PR updating `projects/final/README.md`            |
-| 3   | Week 8 (Feb 22–28)  | **Mon, Mar 1**                                                           | **Initial Structure (Test Deploy)** — multi-page shell, shared nav/footer, ≥2 styled pages live         | PR + live CloudFront URL on Canvas                |
+| 1   | Week 4 (Jan 25–29)  | **Fri, Jan 29**                                                          | **Proposal** — business/org concept, target audience, site map (≥4 pages), core user tasks              | PR with `projects/final/README.md`                |
+| 2   | Week 7 (Feb 15–19)  | **Fri, Feb 19**                                                          | **Design Document** — mobile/desktop wireframes, design tokens & contrast ratios, nav & form plan       | PR updating `projects/final/README.md`            |
+| 3   | Week 9 (Mar 1–5)    | **Fri, Mar 5**                                                           | **Initial Structure (Test Deploy)** — multi-page shell, shared nav/footer, ≥2 styled pages live         | PR + live CloudFront URL on Canvas                |
 | 4   | Week 11 (Mar 15–19) | **Mon, Mar 15 (PR)**<br>**Wed, Mar 17 (Review)**<br>**Fri, Mar 19 (OK)** | **Final Submission** — complete, accessible, SEO-ready multi-page site deployed and linked on portfolio | Initial PR Mar 15; review Mar 17; approval Mar 19 |
 
 ### Requirements (Final Submission)
 
 - **Multi-page site:** At least 4 distinct, cohesive pages (e.g., Home, Services/Menu/Catalog,
   About, Contact/Booking) with consistent shared navigation and footer.
+- **Native browser CSS only:** No Tailwind or other CSS frameworks.
 - **Modern HTML & CSS:** Valid semantic HTML5 landmarks, CSS custom properties (design tokens),
   `@layer`, Flexbox and CSS Grid (plus at least one Container Query), and responsive media
   (`<picture>` / `srcset` / modern formats).
 - **Large-site features:** Responsive navigation (desktop + mobile drawer), at least one modern
   native UI primitive (`<dialog>`, Popover API, or `<details>` accordion), and a complete accessible
-  web form with native validation and clear error states.
+  web form with native validation and clear error states. (You may reuse the Week 6 form
+  confirmation script. A real site would need a form service or server there.)
 - **Accessibility & UX:** Passes keyboard-only navigation, visible focus states, WCAG AA color
   contrast, `prefers-reduced-motion` support, and zero critical axe DevTools issues.
 - **SEO & Performance:** Per-page `<title>` and meta descriptions, Open Graph tags, JSON-LD
   structured data (`LocalBusiness` or `Organization`), `robots.txt`, `sitemap.xml`, and Lighthouse
-  scores of 90+ across Performance, Accessibility, Best Practices, and SEO.
-- **Tooling & Deployment:** Passes `npm run check` (`lint`, `format:check`, `test`, and `build`),
-  deployed to CloudFront via GitHub Actions, and showcased from the student's Week 10 developer
-  portfolio.
+  scores of 90+ across Performance, Accessibility, Best Practices, and SEO, measured on your local
+  production build (`npm run build`, then `npm run preview`).
+- **Tooling & Deployment:** Passes linting, formatting, and the production build (`npm run lint`,
+  `npm run format:check`, and `npm run build`), deployed to CloudFront via GitHub Actions, and
+  showcased from the student's Week 10 developer portfolio.
+
+The final project is not graded with tests. Leave the starter kit's `test/starter.test.js` in place,
+though: the deploy workflow runs it as a basic check that the page isn't broken, and deleting it
+blocks deployment. For it to pass, `index.html` needs to:
+
+- have a `<header>`, `<main>`, `<footer>`, and one `<h1>`
+- link its main stylesheet exactly as `./src/styles/main.css`, with your `@layer` order declared in
+  that file (you can add more stylesheets alongside it)
 
 ---
 
 ## 11-Week Course Outline
 
-### Week 1 (Jan 4 – Jan 10) — Modern Dev Workflow & Semantic Foundations
+### Week 1 (Jan 4 – Jan 8) — Modern Dev Workflow & Semantic Foundations
 
-**Due:** Monday, January 11
+**Due:** Assignment 1a (repository link) Wednesday, January 6; Quiz 1 and Assignment 1b Friday,
+January 8
 
 **Reading:**
 
@@ -160,11 +177,17 @@ the PR link (and live CloudFront preview URL once deployed) on Canvas.
 - Modern static deployment: GitHub Actions -> CloudFront (how push-to-deploy replaces legacy FTP)
 - Course starter kit: Vite dev server, Prettier formatting, and HTML/CSS linting
 
-**Lab / Assignment 1 (Setup + Semantic Refactor):**
+**Assignment 1a (Create Your Course Repository), due Wednesday, January 6:** Complete/incomplete,
+worth zero points. Everything happens in the browser.
 
 - Create a GitHub account (with COCC email) and apply for the GitHub Student Developer Pack.
-- Create your private course repository from the template, add `artzte` as collaborator, clone it,
-  and run `npm install` and `npm run dev`.
+- Create your private course repository from the template and add `artzte` as a collaborator.
+- Submit the repository link on Canvas so I can set up your deployment credentials.
+
+**Assignment 1b (Setup + Semantic Refactor), due Friday, January 8:** The graded Week 1 assignment.
+
+- Install the tools, clone your repository, and run `npm install` and `npm run dev`.
+- Set up your starter portfolio page.
 - Refactor a provided "div soup" business homepage fixture (`examples/week1/`) into clean, valid
   semantic HTML with proper landmarks and heading hierarchy.
 - Open a Pull Request with `artzte` as reviewer and verify the live CloudFront deploy URL.
@@ -174,9 +197,9 @@ push-to-deploy vs. FTP, and what a linter checks.
 
 ---
 
-### Week 2 (Jan 11 – Jan 17) — Modern CSS Architecture & Extension Tools
+### Week 2 (Jan 11 – Jan 15) — Modern CSS Architecture & Extension Tools
 
-**Due:** **Tuesday, January 19** _(shifted for MLK Day on Monday, Jan 18)_
+**Due:** Friday, January 15
 
 **Reading:**
 
@@ -186,6 +209,11 @@ push-to-deploy vs. FTP, and what a linter checks.
 - [web.dev Learn CSS: Nesting](https://web.dev/learn/css/nesting)
 - [web.dev Learn CSS: Functions](https://web.dev/learn/css/functions)
 - [web.dev Learn CSS: Logical Properties](https://web.dev/learn/css/logical-properties)
+- [web.dev Learn Responsive Design: Theming](https://web.dev/learn/design/theming)
+- [MDN: `@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
+- [Tailwind CSS Documentation: Compatibility](https://tailwindcss.com/docs/compatibility)
+- [PostCSS: Official Site](https://postcss.org/)
+- [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
 
 **Topics:**
 
@@ -196,30 +224,31 @@ push-to-deploy vs. FTP, and what a linter checks.
 - Fluid sizing and modern CSS functions (`clamp()`, `min()`, `max()`, `calc()`)
 - Logical properties (`margin-inline`, `padding-block`) and theming (`prefers-color-scheme`,
   `light-dark()`)
-- **CSS extension languages (context):** Why Sass/LESS and PostCSS existed, what native CSS has
-  absorbed, and how build tools process CSS on existing production codebases
+- **CSS extension languages (concepts only):** What PostCSS does and why teams use it, how it
+  differs from a preprocessor like Sass, and which of those jobs native CSS now handles. Hands-on
+  practice comes with Tailwind CSS in Week 7.
 
 **Assignment 2:** Refactor a provided unorganized multi-section stylesheet (`examples/week2/`) into
 a layered architecture (`@layer`) using CSS custom property design tokens, native nesting, fluid
 `clamp()` typography, and automatic light/dark mode support.
 
-**Quiz 2:** Cascade layers (`@layer`), custom properties vs. preprocessor variables, native CSS
-nesting pitfalls, fluid typography with `clamp()`, and why Sass/PostCSS still appear in legacy
-repos.
+**Quiz 2:** Cascade layers (`@layer`), one reason a team might still use a tool like PostCSS or
+Sass, native CSS nesting pitfalls, fluid typography with `clamp()`, and logical properties.
 
 ---
 
-### Week 3 (Jan 18 – Jan 24) — Responsive Layout Systems: Grid, Flexbox & Container Queries
+### Week 3 (Jan 19 – Jan 22) — Responsive Layout Systems: Grid, Flexbox & Container Queries
 
 _Note: Monday, January 18 is Martin Luther King Jr. Day (college closed)._
 
-**Due:** Monday, January 25
+**Due:** Friday, January 22
 
 **Reading:**
 
 - [web.dev Learn CSS: Flexbox](https://web.dev/learn/css/flexbox)
 - [web.dev Learn CSS: Grid](https://web.dev/learn/css/grid)
 - [web.dev Learn CSS: Container Queries](https://web.dev/learn/css/container-queries)
+- [web.dev Learn Responsive Design: Media Queries](https://web.dev/learn/design/media-queries)
 - [web.dev Learn Responsive Design: Macro Layouts](https://web.dev/learn/design/macro-layouts)
 - [web.dev Learn Responsive Design: Micro Layouts](https://web.dev/learn/design/micro-layouts)
 - [web.dev Learn Responsive Design: Responsive Images](https://web.dev/learn/design/responsive-images)
@@ -229,33 +258,34 @@ _Note: Monday, January 18 is Martin Luther King Jr. Day (college closed)._
 
 - Mobile-first planning: macro page layouts (CSS Grid) vs. micro component layouts (Flexbox)
 - CSS Grid mastery: `grid-template-areas`, `minmax()`, `auto-fit`/`auto-fill`, and `subgrid`
+- **Media queries (`@media`)**: mobile-first width queries, with breakpoints chosen where the
+  content needs them rather than at device sizes
 - **Container Queries (`@container`)**: styling components based on their container width rather
   than only the viewport
+- Choosing between them: media queries for the page and user preferences, container queries for
+  reusable components, and neither when `auto-fit` or `clamp()` already does the job
 - Responsive media: `srcset`, `sizes`, `<picture>` art direction, `aspect-ratio`, and modern formats
   (WebP/AVIF)
 - Inspecting Grid/Flex overlays and responsive breakpoints in DevTools
 
 **Assignment 3:** Build a responsive multi-band layout for a local business showcase (copy and image
-assets provided in `examples/week3/`) using CSS Grid for page structure, Flexbox for internal card
-alignment, a reusable card component styled with `@container` that adapts cleanly in both a wide
-main column and a narrow sidebar, and responsive `<picture>` hero imagery.
+assets provided in `examples/week3/`) using CSS Grid for page structure that goes from one column to
+two with one `@media` breakpoint, Flexbox for internal card alignment, a reusable card component
+styled with `@container` that adapts cleanly in both a wide main column and a narrow sidebar, and
+responsive `<picture>` hero imagery.
 
 **Quiz 3:** When to choose Grid vs. Flexbox, `auto-fit` vs. `auto-fill`, Container Queries vs. Media
 Queries, `subgrid` use cases, and how `srcset`/`sizes` helps mobile users.
 
-**Final Project Milestone 1 — Proposal due (Monday, Jan 25):** Open a PR adding
-`projects/final/README.md` with your business/organization concept, target audience, site map (≥4
-pages), and core user tasks.
-
 ---
 
-### Week 4 (Jan 25 – Jan 31) — Usability, UX & Web Accessibility
+### Week 4 (Jan 25 – Jan 29) — Usability, UX & Web Accessibility
 
-**Due:** Monday, February 1
+**Due:** Friday, January 29
 
 **Reading:**
 
-- [web.dev Learn Accessibility: Why Accessibility](https://web.dev/learn/accessibility/why)
+- [Nielsen Norman Group: Usability 101: Introduction to Usability](https://www.nngroup.com/articles/usability-101-introduction-to-usability/)
 - [web.dev Learn Accessibility: Content Structure](https://web.dev/learn/accessibility/structure)
 - [web.dev Learn Accessibility: ARIA and HTML](https://web.dev/learn/accessibility/aria-html)
 - [web.dev Learn Accessibility: Focus](https://web.dev/learn/accessibility/focus)
@@ -263,11 +293,20 @@ pages), and core user tasks.
 - [web.dev Learn Accessibility: Animation and Motion](https://web.dev/learn/accessibility/motion)
 - [web.dev Learn Accessibility: Automated Testing](https://web.dev/learn/accessibility/test-automated)
 - [web.dev Learn Accessibility: Manual Testing](https://web.dev/learn/accessibility/test-manual)
+- [web.dev Learn Forms: How to Test Forms for Usability](https://web.dev/learn/forms/usability-testing)
+  _(the same steps work for any page, so apply them to your landing page; the analytics and A/B
+  testing sections are optional)_
 
 **Topics:**
 
-- Core UX and usability principles: visual hierarchy, scannability, predictable navigation, touch
-  target sizing
+- **What usability is:** whether people can finish their task easily, and how that differs from
+  accessibility (a page can pass axe and still be confusing)
+- **Scannable pages:** clear visual hierarchy, meaningful headings, plain-language copy, and an
+  obvious next step
+- **Predictable interaction:** consistent navigation, links and buttons that say what they do, and
+  tap targets of at least 24×24 CSS pixels (WCAG 2.2 AA, with some exceptions)
+- **A quick usability test:** give someone a realistic task, watch without helping, note where they
+  get stuck, then fix it
 - WCAG 2.2 AA fundamentals (Perceivable, Operable, Understandable, Robust)
 - Keyboard-only navigation, tab order, skip links, and `:focus-visible`
 - Color contrast ratios, readable typography, alt text strategy (informative vs. decorative images)
@@ -279,17 +318,24 @@ pages), and core user tasks.
 **Assignment 4:** Audit and remediate an intentionally broken business landing page
 (`examples/week4/`). Fix landmark structure, heading skips, keyboard traps, focus indicators, color
 contrast, image alt text, and reduced-motion behavior until axe DevTools reports zero critical
-issues and keyboard navigation works end-to-end. Summarize the key issues found and fixed in your PR
-description.
+issues and keyboard navigation works end-to-end. The page also has two or three planted usability
+problems, such as vague button labels and buried contact details, to find and fix. Then watch one
+person (a classmate, friend, or family member is fine) try one task on your fixed page for about 10
+minutes. In your PR description, summarize the key issues you found and fixed, what you saw during
+the test, and one change you made because of it.
 
-**Quiz 4:** First rule of ARIA, `:focus` vs. `:focus-visible`, informative vs. decorative `alt`
-attributes, why automated tools alone aren't enough, and `prefers-reduced-motion`.
+**Quiz 4:** First rule of ARIA, how a page can be accessible but still hard to use, informative vs.
+decorative `alt` attributes, why automated tools alone aren't enough, and `prefers-reduced-motion`.
+
+**Final Project Milestone 1 — Proposal due (Friday, Jan 29):** Open a PR adding
+`projects/final/README.md` with your business/organization concept, target audience, site map (≥4
+pages), and core user tasks.
 
 ---
 
-### Week 5 (Feb 1 – Feb 7) — Large-Scale Navigation, Browser History & Native UI Primitives
+### Week 5 (Feb 1 – Feb 5) — Large-Scale Navigation, Browser History & Native UI Primitives
 
-**Due:** Monday, February 8
+**Due:** Friday, February 5
 
 **Reading:**
 
@@ -337,9 +383,9 @@ bookmarkable views matter, why native `<dialog>` beats a custom `<div>` modal, P
 
 ---
 
-### Week 6 (Feb 8 – Feb 14) — Designing Accessible Web Forms
+### Week 6 (Feb 8 – Feb 12) — Designing Accessible Web Forms
 
-**Due:** Monday, February 15
+**Due:** Friday, February 12
 
 **Reading:**
 
@@ -364,25 +410,31 @@ bookmarkable views matter, why native `<dialog>` beats a custom `<div>` modal, P
 - Styling form controls cleanly (`accent-color`, focus states, responsive button alignment)
 - How static-site forms connect to real submission endpoints (conceptual overview of `action`/method
   and hosted form handlers)
+- What a form actually sends: only fields with a `name`, no unchecked checkboxes, and each control's
+  `value` rather than its visible label
 
 **Assignment 6:** Build a responsive, accessible business booking or service-quote form (field specs
 in `examples/week6/`) with grouped `<fieldset>` sections, mobile-optimized `inputmode` and
 `autocomplete` attributes, native validation styled with `:user-valid`/`:user-invalid`, accessible
 helper text, and keyboard/screen-reader-friendly feedback.
 
+- **Thank-you dialog:** Write a `<dialog>` that thanks the visitor, and add the provided
+  `form-confirmation.js` with one script tag. On a valid submit, it opens your dialog and lists each
+  submitted field's name and value. Nothing leaves the browser, and you don't write any JavaScript.
+  Every field you fill in must appear in that list with a sensible name.
+- **Usability test:** Using the same steps as Week 4, watch one person for about 10 minutes. Can
+  they find the form from the provided homepage, and can they submit it successfully? Note what you
+  saw and one change you made in your PR description.
+
 **Quiz 6:** Why placeholders are not labels, `<fieldset>`/`<legend>` purpose, `:user-invalid` vs.
 `:invalid`, how `inputmode` and `autocomplete` improve mobile UX, and linking helper/error text with
 `aria-describedby`.
 
-**Final Project Milestone 2 — Design Document due (Monday, Feb 15):** Open a PR updating
-`projects/final/README.md` with mobile and desktop wireframes (hand-drawn photos are fine), color
-tokens with verified WCAG contrast ratios, typography scale, navigation plan, and form design.
-
 ---
 
-### Week 7 (Feb 15 – Feb 21) — CSS Frameworks: Tailwind CSS & Multi-Page Reuse
+### Week 7 (Feb 15 – Feb 19) — CSS Frameworks: Tailwind CSS & Multi-Page Reuse
 
-**Due:** Monday, February 22
+**Due:** Friday, February 19
 
 **Reading:**
 
@@ -401,22 +453,27 @@ tokens with verified WCAG contrast ratios, typography scale, navigation plan, an
   sprawl
 - Managing shared layouts across multi-page sites without copy-paste drift (Vite HTML partials
   plugin or lightweight reusable custom elements for shared `<site-header>` / `<site-footer>`)
-- Deciding when a CSS framework helps vs. when native CSS is cleaner (students choose native CSS or
-  Tailwind for their Final Project)
+- Deciding when a CSS framework helps vs. when native CSS is cleaner (Tailwind is for the Week 7
+  assignment only; the Final Project uses native browser CSS)
 
 **Assignment 7:** Build a responsive business pricing and services page (content fixture in
 `examples/week7/`) using Tailwind CSS v4 configured with custom brand tokens in `@theme`, responsive
-grid/flex utilities, dark mode support, and accessible focus states.
+grid/flex utilities, dark mode support, and accessible focus states. This week's provided tests
+replace the starter test, which expects `@layer` in your stylesheet.
 
 **Quiz 7:** Utility-first CSS vs. semantic class CSS (one tradeoff of each), how Tailwind v4
 `@theme` relates to CSS custom properties, why copy-pasting headers across 10 HTML files breaks down
 on large sites, and when you would skip a framework in favor of plain CSS.
 
+**Final Project Milestone 2 — Design Document due (Friday, Feb 19):** Open a PR updating
+`projects/final/README.md` with mobile and desktop wireframes (hand-drawn photos are fine), color
+tokens with verified WCAG contrast ratios, typography scale, navigation plan, and form design.
+
 ---
 
-### Week 8 (Feb 22 – Feb 28) — SEO, Performance & Site Management
+### Week 8 (Feb 22 – Feb 26) — SEO, Performance & Site Management
 
-**Due:** Monday, March 1
+**Due:** Friday, February 26
 
 **Reading:**
 
@@ -434,7 +491,10 @@ on large sites, and when you would skip a framework in favor of plain CSS.
   clean URL slugs, semantic headings, internal linking
 - Social sharing metadata: Open Graph (`og:title`, `og:description`, `og:image`)
 - Structured data: adding **JSON-LD (`Schema.org`)** for a `LocalBusiness` or `Organization`
-- Crawlability and site management files: `robots.txt` and `sitemap.xml`
+- Crawlability and site management files: `robots.txt` and `sitemap.xml` (crawlers only read
+  `robots.txt` at the root of a domain, so on our shared course site yours is for practice)
+- How `noindex` works: the course hosting blocks search engines on every live site, so Lighthouse's
+  SEO score on a live URL is expected to be about 60
 - **Core Web Vitals** (LCP, CLS, INP) and why performance directly affects both UX and search rank
 - Practical front-end optimization: explicit image `width`/`height` (preventing CLS),
   `fetchpriority="high"` on hero images, `loading="lazy"` below the fold, WebP/AVIF sizing, and web
@@ -446,24 +506,26 @@ on large sites, and when you would skip a framework in favor of plain CSS.
 `robots.txt` and `sitemap.xml`, optimize images and fonts to fix CLS and LCP, and bring Lighthouse
 scores to 90+ across Performance, Accessibility, Best Practices, and SEO.
 
+- **Measure locally:** Run `npm run build`, then `npm run preview`, and audit that local URL in an
+  incognito window. On the live URL, an SEO score of about 60 is fine as long as the indexing block
+  is the only failed SEO check.
+- **Show your scores:** Commit a screenshot of your scores as
+  `projects/week8/lighthouse-screenshot.png`, next to `index.html` (not in `public/`), so it is part
+  of your PR.
+
 **Quiz 8:** What LCP and CLS measure, why `loading="lazy"` should not go on the hero image, what
 JSON-LD structured data tells search engines, the role of `robots.txt` vs. `sitemap.xml`, and one
 reason semantic HTML helps SEO.
 
-**Final Project Milestone 3 — Initial Structure (Test Deployment) due (Monday, Mar 1):** Scaffold
-`projects/final` with your multi-page navigation shell, design tokens, and at least 2 pages visibly
-styled beyond the starter. Verify deployment to CloudFront and submit the PR link and live URL on
-Canvas.
-
 ---
 
-### Week 9 (Mar 1 – Mar 7) — Production Launch, CI/CD & Pre-Launch Auditing (Bye / Catch-Up Week)
+### Week 9 (Mar 1 – Mar 5) — Production Launch, CI/CD & Pre-Launch Auditing (Bye / Catch-Up Week)
 
 _This is a built-in bye / catch-up week (the third week from the end of the term). There is a short
 lecture and a quiz, and **no weekly assignment**, so students can catch up on any missing weekly
-work and make strong progress on their Final Project._
+work and get the first version of their Final Project deployed (Milestone 3)._
 
-**Due:** Monday, March 8 _(Quiz 9 only)_
+**Due:** Friday, March 5 _(Quiz 9 and Final Project Milestone 3)_
 
 **Reading:**
 
@@ -491,20 +553,25 @@ study during catch-up week.
 - **Production launch fundamentals:** Custom domains, DNS records (A/CNAME), HTTPS/TLS certificates,
   and how CDNs serve static sites globally
 - **Pre-launch QA & PR review checklist:** Running `npm run check`, keyboard-only navigation pass,
-  axe DevTools audit, Lighthouse 90+ check across all four categories, cross-browser verification
-  (Chromium + Firefox/Safari), and reviewing Git diffs (including evaluating AI code review
-  feedback) before submitting
+  axe DevTools audit, Lighthouse 90+ check across all four categories (on the local production
+  build), cross-browser verification (Chromium + Firefox/Safari), and reviewing Git diffs (including
+  evaluating AI code review feedback) before submitting
 
 **Quiz 9:** What automated CI checks catch before deployment, why hashed assets and HTML use
 different `Cache-Control` strategies, core cloud static-hosting building blocks (private object
 storage + CDN + IaC + scoped secrets) and when to choose a managed static host, how DNS/HTTPS work,
 and pre-launch accessibility/Lighthouse and PR diff checks.
 
+**Final Project Milestone 3 — Initial Structure (Test Deployment) due (Friday, Mar 5):** Scaffold
+`projects/final` with your multi-page navigation shell, design tokens, and at least 2 pages visibly
+styled beyond the starter. Verify deployment to CloudFront and submit the PR link and live URL on
+Canvas.
+
 ---
 
-### Week 10 (Mar 8 – Mar 14) — Developer Portfolio & Final Launch Prep
+### Week 10 (Mar 8 – Mar 12) — Developer Portfolio & Final Launch Prep
 
-**Due:** Monday, March 15
+**Due:** Friday, March 12
 
 **Reading:**
 
@@ -522,7 +589,7 @@ and pre-launch accessibility/Lighthouse and PR diff checks.
 **Assignment 9 (Web Developer Portfolio):** Build and deploy your personal **Web Developer
 Portfolio** showcasing at least three projects from this course (including a featured card linking
 to your live Final Project), brief technical case-study notes for each project, an accessible about
-and contact section, responsive layout, and Lighthouse scores of 90+.
+and contact section, responsive layout, and Lighthouse scores of 90+ on your local production build.
 
 **Quiz 10:** What belongs in a technical project case study beyond a screenshot, showcasing
 accessibility and performance work effectively, clean repository READMEs, and final pre-submission
@@ -543,27 +610,7 @@ verification.
 
 ---
 
-## Topic Coverage Map
+## Catalog Alignment
 
-### COCC Course Learning Outcomes
-
-| Outcome (exact catalog language)                                                                           | Weeks                   |
-| ---------------------------------------------------------------------------------------------------------- | ----------------------- |
-| Utilize the most recent HTML elements and CSS properties to create and style webpage content               | 1, 2, 3, 5, 6, 7, Final |
-| Plan, construct, and style webpage layouts for multiple devices and users                                  | 2, 3, 4, 6, 10, Final   |
-| Construct website features commonly found on large website projects                                        | 5, 6, 7, Final          |
-| Integrate site management concepts such as SEO and accessibility into a website’s plan, layout, and design | 1, 4, 8, 9, 10, Final   |
-
-### COCC Content Outline Topics
-
-| Content Outline Topic                     | Weeks                                         |
-| ----------------------------------------- | --------------------------------------------- |
-| Usability and user experience             | 4, 6, 10, Final                               |
-| Mobile web design                         | 3, 5, 6, Final                                |
-| Advanced HTML elements and CSS properties | 1, 2, 3, 5, 6                                 |
-| Efficient HTML/CSS syntax                 | 1, 2, 7                                       |
-| CSS extension languages                   | 2 (Sass/PostCSS context), 7 (Tailwind CSS v4) |
-| Large-scale navigation menus              | 5, Final                                      |
-| Search Engine Optimization (SEO)          | 8, 9, Final                                   |
-| Designing web forms                       | 6, Final                                      |
-| Web developer’s portfolio                 | 10, 11 (Final showcase)                       |
+See the [CIS 295 Alignment Doc](alignment-doc.md) for how each week maps to the COCC course learning
+outcomes and catalog content topics.
