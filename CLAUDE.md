@@ -187,7 +187,7 @@ examples, docs):
 ### Student Workload
 
 - Plan for about **11 hours of student work per week in total**: lectures, readings, the quiz, the
-  assignment, and Final Project work combined.
+  assignment, the weekly discussion (about 30 minutes), and Final Project work combined.
 - This comes from the
   [COCC Credit Hour Policy](https://cocc.edu/policies/general-policy-manual/academic/credit_hour_policy),
   which expects about 30 hours of student work per credit each quarter (for lecture courses, 10–12
@@ -209,23 +209,32 @@ examples, docs):
 
 ### Assessment & AI Policy
 
-- **Grading weights:** Weekly Quizzes 20% (10 short-essay quizzes), Weekly Assignments 40% (9 weekly
-  assignments across the term), Final Project 40% (4 equal milestones). No midterm or final exam.
+- **Grading weights:** Weekly Quizzes 15% (10 short-essay quizzes), Weekly Assignments 35% (9 weekly
+  assignments across the term), Weekly Discussions 10% (Weeks 1–9), Final Project 40% (4 equal
+  milestones). No midterm or final exam.
 - **Due dates:** Quizzes and weekly assignments are due Friday at 11:59 PM of their own week (the
   only exception is Assignment 1a). The instructor publishes each new week's module by 11:59 PM the
   Friday before.
+- **Weekly discussions:** Held in the class Teams channel and graded by hand in Canvas (nothing to
+  submit there). The post is due Friday and the reply the following Monday, both at 11:59 PM
+  (Tuesday, January 19 for Week 2). Worth 5 points: 3 for the post, 2 for the reply.
+- **Pull request questions:** The instructor sometimes asks a student to explain a choice in their
+  code. Students answer on the PR, in their own words and without AI, by the following Friday. The
+  assignment grade waits for the answer.
 - **Built-in catch-up / bye week (Week 9):** The third week from the end of the term has a lecture
   and quiz but no weekly assignment, so students can catch up on prior work and deploy the first
   version of the Final Project (Milestone 3).
-- **Dropped grades:** Each student's lowest quiz grade and lowest weekly assignment grade are
+- **Dropped grades:** Each student's lowest quiz, weekly assignment, and discussion grades are
   dropped automatically. All four Final Project milestones are required and never dropped.
-- **Late work:** Accepted without penalty through Week 10 (before Finals Week).
-- **Student AI policy:** Students may not use GenAI to produce assignments, quizzes, or the final
-  project. Two explicit exceptions: (1) troubleshooting local IT/environment setup issues (Git,
-  Node, VS Code), and (2) using **any AI agent to perform an adversarial code/PR review** (pointing
-  out logical flaws, HTML/CSS/accessibility issues, and syntax problems without providing full
-  rewrites). Include the suggested review prompt in the syllabus and README, plus full transparency
-  on instructor use of AI to draft course materials.
+- **Late work:** Quizzes and assignments are accepted without penalty through Week 10 (before Finals
+  Week). Late discussion posts and replies earn no credit.
+- **Student AI policy:** Students may not use GenAI to produce assignments, quizzes, the final
+  project, discussion posts and replies, or answers to pull request questions. Two explicit
+  exceptions: (1) troubleshooting local IT/environment setup issues (Git, Node, VS Code), and (2)
+  using **any AI agent to perform an adversarial code/PR review** (pointing out logical flaws,
+  HTML/CSS/accessibility issues, and syntax problems without providing full rewrites). Include the
+  suggested review prompt in the syllabus and README, plus full transparency on instructor use of AI
+  to draft course materials.
 
 ### Final Project & Portfolio
 
@@ -248,10 +257,11 @@ Follow the same repo layout and authoring conventions established in `cocc-js`:
 
 ### Weekly Module Layout
 
-Each week has a `modules/weekN/` folder with an overview, module lecture page(s), a quiz, and an
-assignment. Matching lecture guides go in `lectures/`, starter fixtures and DevTools examples go in
-`examples/`, and reading summaries go in `weekly-readings/week-NN.md`. Do not commit generated
-`.html`, `.pdf`, or `.qti.zip` build outputs from Kerplunk.
+Each week has a `modules/weekN/` folder with an overview, module lecture page(s), a quiz, an
+assignment, and (Weeks 1–9) a discussion prompt. Matching lecture guides go in `lectures/`, starter
+fixtures and DevTools examples go in `examples/`, and reading summaries go in
+`weekly-readings/week-NN.md`. Do not commit generated `.html`, `.pdf`, or `.qti.zip` build outputs
+from Kerplunk.
 
 ### Quizzes
 
@@ -261,6 +271,12 @@ assignment. Matching lecture guides go in `lectures/`, starter fixtures and DevT
 - Avoid trivia and predict-the-output puzzles; point students back to the linked reading ("as
   discussed in [reading link]").
 - At most one question per quiz should reference the assignment, focusing on the concept behind it.
+
+### Discussions
+
+- Ask for one thing the student learned, tied to a short snippet or screenshot from their own work
+  that week. Suggest a few places to look, drawn from the week's topics.
+- Follow the layout of `modules/week1/week1-discussion.md`, with that week's dates.
 
 ### Assignments
 

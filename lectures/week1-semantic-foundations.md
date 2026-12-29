@@ -109,3 +109,5 @@ assignment:
   - **Friday, January 8, 2027 at 11:59 PM:** Quiz 1 on Canvas (5 short essays in your own words).
   - **Friday, January 8, 2027 at 11:59 PM:** Assignment 1b PR targeting `main` with `artzte` tagged
     as reviewer, PR URL pasted on Canvas.
+  - **Friday, January 8, 2027 at 11:59 PM:** Discussion 1 post in Teams, with a reply to a classmate
+    due **Monday, January 11, 2027 at 11:59 PM**.

@@ -74,6 +74,10 @@ By the end of this module you will be able to:
    - Complete [Week 1 Assignment 1b: Semantic Refactor](week1-assignment-semantic-refactor.md),
      verify with `npm run check`, and submit your GitHub PR URL on Canvas (tagging **artzte** as
      reviewer). Due **Friday, January 8, 2027 at 11:59 PM**.
+7. **Discussion 1**:
+   - Join the [Week 1 Discussion](week1-discussion.md) in our class Teams channel. Your post is due
+     **Friday, January 8, 2027 at 11:59 PM**, and your reply to a classmate is due **Monday, January
+     11, 2027 at 11:59 PM**.
 
 ---
 
