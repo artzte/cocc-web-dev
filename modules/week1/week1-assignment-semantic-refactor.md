@@ -71,9 +71,8 @@ Copy the starting markup and styles from [`examples/week1/`](../../examples/week
    - Wrap the event dates in `<time datetime="...">` elements (e.g., `datetime="2027-01-17"`). See
      [MDN: The `<time>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time).
    - Wrap the cafe street address, phone, and email in an `<address>` element, with `tel:` and
-     `mailto:` links for the phone and email. Write the phone link as
-     `<a href="tel:+15415550148">(541) 555-0148</a>` (`tel:+1-541-555-0148` is fine too); the linter
-     rejects other formats.
+     `mailto:` links for the phone and email. My preferred format for the phone link is
+     `<a href="tel:+15415550148">(541) 555-0148</a>` (`tel:+1-541-555-0148` is fine too).
    - Replace generic text `<div>`s inside cards, story blocks, and events with `<p>` elements.
 5. **Visual Parity & Clean Checks**:
    - Adjust selectors in `src/styles/main.css` as needed (for example, resetting default margins on

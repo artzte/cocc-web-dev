@@ -184,6 +184,18 @@ examples, docs):
 - Keep the Git loop small and consistent every week: `pull main` -> `branch` ->
   `npm run weekly:create weekN` -> `commit` -> `push` -> `open PR` (with `artzte` as reviewer).
 
+### Student Workload
+
+- Plan for about **11 hours of student work per week in total**: lectures, readings, the quiz, the
+  assignment, and Final Project work combined.
+- This comes from the
+  [COCC Credit Hour Policy](https://cocc.edu/policies/general-policy-manual/academic/credit_hour_policy),
+  which expects about 30 hours of student work per credit each quarter (for lecture courses, 10–12
+  contact hours plus at least 20 hours outside class). For 4 credits, that is about 120 hours over
+  11 weeks.
+- Check new readings and assignments against that weekly total. When adding work to a week, say what
+  it does to the total.
+
 ### Starter Kit & Tooling
 
 - **Vite** (multi-page HTML dev server + build, near-zero config) + **Vitest** (`jsdom`) for live
