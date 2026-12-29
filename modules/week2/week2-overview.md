@@ -79,8 +79,8 @@ By the end of this module you will be able to:
 5. **Assignment 2 — Modern CSS Architecture Refactor**:
    - Complete
      [Week 2 Assignment: Modern CSS Architecture Refactor](week2-assignment-css-architecture.md),
-     verify with `npm run check`, and submit your GitHub PR URL on Canvas (tagging **artzte** as
-     reviewer). Due **Friday, January 15, 2027 at 11:59 PM**.
+     verify with `npm run check`, and submit your GitHub PR URL and deployed address on Canvas
+     (tagging **artzte** as reviewer). Due **Friday, January 15, 2027 at 11:59 PM**.
 
 ---
 

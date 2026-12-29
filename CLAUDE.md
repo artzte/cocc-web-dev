@@ -285,8 +285,9 @@ assignment. Matching lecture guides go in `lectures/`, starter fixtures and DevT
   create a branch, scaffold via `npm run weekly:create weekN` (preferred; never tell students to
   manually copy `starter/`), run `npm run dev` alongside `npm run test:watch` (in a second terminal
   tab so tests update live as students make changes), run `npm run format` and `npm run check`, open
-  PR with **artzte** as reviewer, submit PR URL on Canvas. Present weekly CLI commands in a
-  commented fenced code block rather than mixed into an ordered list.
+  PR with **artzte** as reviewer, submit the PR URL and the weekly project's private address (from
+  the deploy run's **Summary** tab) on Canvas. Present weekly CLI commands in a commented fenced
+  code block rather than mixed into an ordered list.
 
 ### HTML & CSS Style in Examples and Solutions
 

@@ -404,6 +404,8 @@ if [[ "$ACTION_MODE" == "push-secret" ]]; then
   printf '%s' "$LINK_KEY" | gh secret set LINK_KEY --repo "$GH_REPO"
   # A variable, because GitHub masks secret values in the links on the workflow summary page
   gh variable set STUDENT_SLUG --body "$STUDENT_SLUG" --repo "$GH_REPO"
+  # Remove the STUDENT_SLUG secret that earlier versions of this script set, if there is one
+  gh secret delete STUDENT_SLUG --repo "$GH_REPO" >/dev/null 2>&1 || true
   echo "    Pushed AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, LINK_KEY, and STUDENT_SLUG to $GH_REPO."
 fi
 

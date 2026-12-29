@@ -9,8 +9,8 @@ hardcoded hex colors, `#main-content` ID selectors creating specificity fights, 
 to override earlier rules, brittle fixed-pixel typography with manual breakpoint jumps, physical
 margin/padding properties, and zero dark-mode support.
 
-Submit the URL of your Pull Request adding your completed `projects/week2` folder on Canvas, and tag
-**artzte** as a reviewer on GitHub.
+On Canvas, submit the URL of your Pull Request adding your completed `projects/week2` folder and the
+address of your deployed `week2` page. Tag **artzte** as a reviewer on GitHub.
 
 ---
 
