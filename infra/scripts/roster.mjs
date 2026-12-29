@@ -11,13 +11,13 @@
 //   node roster.mjs <roster.json> render-index <template.html>
 //
 // Roster format (see infra/students.example.json):
-//   [{ "slug": "jdoe", "repo": "jdoe-gh/jdoe-cocc-web-dev", "title": "High Desert Bike & Ski" }]
+//   [{ "slug": "jdoe", "repo": "jdoe-gh/jdoe-cocc-web-dev" }]
 
 import { readFileSync } from 'node:fs'
 
 const SLUG_PATTERN = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/
 const REPO_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/
-const PROJECTS_MARKER = '<!-- PROJECTS -->'
+const PORTFOLIOS_MARKER = '<!-- PORTFOLIOS -->'
 
 function fail(message) {
   process.stderr.write(`Error: ${message}\n`)
@@ -79,43 +79,27 @@ function loadRoster(path) {
       )
     }
     seenRepos.set(repoKey, student.slug)
-    if (typeof student.title !== 'string' || student.title.trim() === '') {
-      fail(`${where} needs a non-empty project title.`)
-    }
   })
 
   return [...roster].sort((a, b) => a.slug.localeCompare(b.slug))
-}
-
-function escapeHtml(text) {
-  return text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
 }
 
 function renderIndex(roster, templatePath) {
   const template = readFileSync(templatePath, 'utf8')
   const markerLine = template
     .split('\n')
-    .find((line) => line.includes(PROJECTS_MARKER))
+    .find((line) => line.includes(PORTFOLIOS_MARKER))
   if (!markerLine) {
-    fail(`Template '${templatePath}' has no ${PROJECTS_MARKER} marker.`)
+    fail(`Template '${templatePath}' has no ${PORTFOLIOS_MARKER} marker.`)
   }
 
   // indent each entry to match the marker line
-  const indent = markerLine.slice(0, markerLine.indexOf(PROJECTS_MARKER))
+  const indent = markerLine.slice(0, markerLine.indexOf(PORTFOLIOS_MARKER))
   const items = roster
     .map((student) =>
       [
-        '<li class="project-card">',
-        `  <a class="project-title" href="/${student.slug}/final/">${escapeHtml(student.title)}</a>`,
-        '  <span class="project-links">',
-        `    <a class="portfolio-link" href="/${student.slug}/portfolio/">Portfolio</a>`,
-        `    <code class="project-slug">/${student.slug}/</code>`,
-        '  </span>',
+        '<li class="portfolio-card">',
+        `  <a class="portfolio-link" href="/${student.slug}/portfolio/">${student.slug}</a>`,
         '</li>',
       ]
         .map((line) => indent + line)
@@ -123,8 +107,7 @@ function renderIndex(roster, templatePath) {
     )
     .join('\n')
 
-  // use a callback so "$" sequences in titles are inserted literally
-  return template.replace(markerLine, () => items)
+  return template.replace(markerLine, items)
 }
 
 const [rosterPath, command, ...args] = process.argv.slice(2)

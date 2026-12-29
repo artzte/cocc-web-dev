@@ -48,7 +48,7 @@ Copy the starting markup and styles from [`examples/week1/`](../../examples/week
    - Scaffold your plain HTML portfolio landing page once with `npm run weekly:create portfolio`,
      replace "Your Name" in `projects/portfolio/index.html` with your own name, and run
      `npm install` + `npm run check` inside `projects/portfolio` so `/<your-slug>` redirects to your
-     live portfolio index as soon as your hosting is set up.
+     live portfolio as soon as your hosting is set up.
    - Scaffold `projects/week1` using `npm run weekly:create week1`.
 2. **Page-Level Landmarks**:
    - Replace the top bar with a `<header>` containing a `<nav aria-label="Primary">` (or similarly
@@ -214,5 +214,9 @@ your checks still run but nothing is published. Once I've set them up, go to **A
 Student Projects -> Run workflow** in your repository on GitHub. If your PR isn't merged yet, choose
 your `week1` branch under **Use workflow from**; the default, `main`, doesn't have your project
 until the merge.
+
+When the run finishes, open its **Summary** tab and add your `week1` address to your Canvas
+submission. That address has a private code in it, so please don't share it with classmates or link
+to it from your portfolio page.
 
 **Deadline:** Friday, January 8, 2027 at 11:59 PM.

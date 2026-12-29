@@ -11,7 +11,8 @@
 #
 # --provision calls issue-student-token.sh --push-secret for each roster slug with no IAM user,
 # and re-issues (with --rotate) any student whose provisioning is incomplete: no inline policy,
-# no access key, missing repo secrets, or repo secrets older than the newest access key.
+# no access key, missing repo secrets or STUDENT_SLUG variable, or repo secrets older than the
+# newest access key.
 # --prune deletes IAM users whose slug is no longer in the roster.
 # --teardown deletes every cocc-cis295-student-* IAM user (end of term).
 # --purge-files also removes the deleted students' s3://<bucket>/<slug>/ folders and
@@ -137,7 +138,7 @@ provisioning_status() {
   local slug="$1"
   local iam_user="${USER_PREFIX}${slug}"
   local policy_name="Cis295StudentDeploy-${slug}"
-  local repo newest_key secrets secret_name secret_updated
+  local repo newest_key secrets variables secret_name secret_updated
 
   if ! aws iam get-user-policy --user-name "$iam_user" --policy-name "$policy_name" \
     --profile "$AWS_PROFILE" >/dev/null 2>&1; then
@@ -159,18 +160,27 @@ provisioning_status() {
     return
   fi
 
-  for secret_name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY STUDENT_SLUG; do
+  for secret_name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY LINK_KEY; do
     secret_updated="$(printf '%s\n' "$secrets" | awk -v name="$secret_name" '$1 == name { print $2 }')"
     if [[ -z "$secret_updated" ]]; then
       echo "secret $secret_name missing on $repo"
       return
     fi
-    # the key secrets must have been pushed after the newest key was minted
-    if [[ "$secret_name" != "STUDENT_SLUG" && "$(to_epoch "$secret_updated")" -lt "$(to_epoch "$newest_key")" ]]; then
+    # the AWS key secrets must have been pushed after the newest key was minted
+    if [[ "$secret_name" != "LINK_KEY" && "$(to_epoch "$secret_updated")" -lt "$(to_epoch "$newest_key")" ]]; then
       echo "secret $secret_name on $repo is older than the newest access key"
       return
     fi
   done
+
+  if ! variables="$(gh variable list --repo "$repo" --json name --jq '.[].name' 2>/dev/null)"; then
+    echo "cannot read variables on $repo"
+    return
+  fi
+  if ! grep -qx STUDENT_SLUG <<<"$variables"; then
+    echo "variable STUDENT_SLUG missing on $repo"
+    return
+  fi
 
   echo "ok"
 }

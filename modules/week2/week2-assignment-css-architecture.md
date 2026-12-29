@@ -175,6 +175,6 @@ git push -u origin week2
 Open a Pull Request on GitHub targeting `main`, optionally run an adversarial AI code review on your
 PR first (see the suggested prompt in the
 [syllabus](../syllabus/syllabus.md#artificial-intelligence-policy)), tag **artzte** as reviewer, and
-submit the PR URL on Canvas.
+submit the PR URL on Canvas, along with your `week2` address from the deploy run's **Summary** tab.
 
 **Deadline:** Friday, January 15, 2027 at 11:59 PM.

@@ -22,19 +22,45 @@ Start from the example:
 cp infra/students.example.json infra/students.local.json
 ```
 
-Each entry has three fields:
+Each entry has two fields:
 
 ```json
-{ "slug": "jdoe", "repo": "jdoe-gh/jdoe-cocc-web-dev", "title": "High Desert Bike & Ski Works" }
+{ "slug": "jdoe", "repo": "jdoe-gh/jdoe-cocc-web-dev" }
 ```
 
-- `slug` is the site path prefix (`/jdoe/<project>/`) and IAM user suffix
-  (`cocc-cis295-student-jdoe`).
-- `repo` is where `--push-secret` sets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and
-  `STUDENT_SLUG`.
-- `title` is the Final Project name shown on the class directory page.
+- `slug` is the site path prefix (`/jdoe/`), the name shown on the class homepage, and the IAM user
+  suffix (`cocc-cis295-student-jdoe`).
+- `repo` is where `--push-secret` sets the `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and
+  `LINK_KEY` secrets and the `STUDENT_SLUG` variable.
 
 To use a roster at another path, pass `--roster <path>` or set `STUDENT_ROSTER`.
+
+## Private weekly addresses
+
+The class homepage links only to portfolios. Portfolios and final projects deploy to plain addresses
+(`/jdoe/portfolio/`, `/jdoe/final/`). Every other project gets an eight-character code
+(`/jdoe/week1-1a2b3c4d/`) so students can't guess each other's links.
+
+- `issue-student-token.sh` gives each student a random link key. It is stored as the `LinkKey` tag
+  on their IAM user and pushed to their repo as the `LINK_KEY` secret.
+- The deploy workflow computes the code from the link key and the project folder name. Codes differ
+  between projects, so featuring one project on a portfolio doesn't reveal the others.
+- Rotating a student's credentials keeps the link key, so their addresses don't change. Deleting the
+  IAM user deletes the key, and a new one means new addresses.
+- If `LINK_KEY` is missing from a repo that has AWS credentials, the deploy of weekly projects fails
+  rather than publishing to a guessable address.
+- `STUDENT_SLUG` is a repository variable because GitHub replaces secret values with `***` in the
+  workflow summary, which would break the links students copy.
+
+This keeps honest people honest. It isn't access control: anyone with a link can open the page.
+
+To compute an address yourself:
+
+```bash
+KEY="$(aws iam list-user-tags --user-name cocc-cis295-student-jdoe --profile artzt-cocc \
+  --query "Tags[?Key=='LinkKey'].Value" --output text)"
+printf '%s' week1 | openssl dgst -sha256 -hmac "$KEY" | awk '{ print "week1-" substr($NF, 1, 8) }'
+```
 
 ## Search engines
 
@@ -43,7 +69,7 @@ CloudFront adds `X-Robots-Tag: noindex, nofollow` to every response, and the dir
 crawlers always see the `noindex` header.
 
 Students still write per-project `robots.txt` and `sitemap.xml` files for Week 8 SEO practice, but a
-`robots.txt` inside `/<slug>/<project>/` has no effect on the live site:
+`robots.txt` inside `/<slug>/<address>/` has no effect on the live site:
 [crawlers only read it at the root of the domain](https://developers.google.com/search/docs/crawling-indexing/robots/create-robots-txt).
 
 The `noindex` header also caps the Lighthouse SEO score at about 60 on every live URL, so students
@@ -159,7 +185,7 @@ cohort.
      aws s3 ls s3://cocc-cis295-projects-081028362911/ --profile artzt-cocc
      ```
 
-     Because `issue-student-token.sh` pushes `STUDENT_SLUG` as a GitHub repository secret, the
+     Because `issue-student-token.sh` pushes `STUDENT_SLUG` as a GitHub repository variable, the
      student's deploy workflow automatically targets their assigned slug regardless of repo name.
 3. Provision IAM tokens and push secrets to the new cohort's repos:
 

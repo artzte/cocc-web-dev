@@ -4,6 +4,10 @@
 # Each student IAM user is strictly locked to s3://<bucket>/<student-slug>/*
 # plus CloudFront invalidation on the shared distribution.
 #
+# Each student also gets a random link key. The deploy workflow uses it to add a private code to
+# every weekly project's address (/<slug>/week1-1a2b3c4d/). The key is kept as a tag on the IAM
+# user, so rotating credentials never changes a student's addresses.
+#
 # The slug must be listed in the git-ignored student roster (infra/students.local.json).
 # The GitHub repo is read from the roster unless --repo is given.
 #
@@ -45,7 +49,7 @@ Required arguments:
 Required action flag (choose exactly one):
   --dry-run             Verify AWS stack, IAM user state, and GitHub repo access without making changes
   --create-secret       Create/update IAM user + scoped policy and mint an AWS access key (prints to stdout)
-  --push-secret         Create/update IAM user + scoped policy, mint key, and push secrets to the student's repo via 'gh'
+  --push-secret         Create/update IAM user + scoped policy, mint key, and push secrets and variables to the student's repo via 'gh'
 
 Options:
   --repo <owner/repo>   Override the GitHub repository from the roster (--dry-run and --push-secret only)
@@ -202,6 +206,7 @@ IAM_USER="cocc-cis295-student-${STUDENT_SLUG}"
 POLICY_NAME="Cis295StudentDeploy-${STUDENT_SLUG}"
 
 USER_EXISTS=0
+LINK_KEY=""
 EXISTING_KEYS=()
 if GET_USER_ERR="$(aws iam get-user --user-name "$IAM_USER" --profile "$AWS_PROFILE" 2>&1 >/dev/null)"; then
   USER_EXISTS=1
@@ -213,6 +218,15 @@ if GET_USER_ERR="$(aws iam get-user --user-name "$IAM_USER" --profile "$AWS_PROF
     echo "Error: Failed to list access keys for IAM user '$IAM_USER'." >&2
     exit 1
   fi
+  if ! LINK_KEY="$(aws iam list-user-tags \
+    --user-name "$IAM_USER" \
+    --profile "$AWS_PROFILE" \
+    --query "Tags[?Key=='LinkKey'].Value" \
+    --output text)"; then
+    echo "Error: Failed to read tags for IAM user '$IAM_USER'." >&2
+    exit 1
+  fi
+  [[ "$LINK_KEY" == "None" ]] && LINK_KEY=""
   mapfile -t EXISTING_KEYS < <(printf '%s\n' "$RAW_KEYS" | tr '\t' '\n' | grep -v '^$' | grep -v '^None$' || true)
 elif [[ "$GET_USER_ERR" == *"NoSuchEntity"* ]]; then
   USER_EXISTS=0
@@ -237,18 +251,25 @@ if [[ "$ACTION_MODE" == "dry-run" ]]; then
     KEYS_STATUS="${#EXISTING_KEYS[@]} existing (${EXISTING_KEYS[*]}) -> BLOCKED without --rotate"
   fi
 
+  if [[ -n "$LINK_KEY" ]]; then
+    LINK_KEY_STATUS="exists (would be kept)"
+  else
+    LINK_KEY_STATUS="none (would be created)"
+  fi
+
   cat <<EOF
 
 ================================================================================
 DRY RUN — No changes made to AWS or GitHub
 ================================================================================
 Student Slug:                ${STUDENT_SLUG}
-Base Student URL:            ${BASE_URL}/${STUDENT_SLUG}/<project>/
+Base Student URL:            ${BASE_URL}/${STUDENT_SLUG}/
 S3 Prefix:                   s3://${BUCKET_NAME}/${STUDENT_SLUG}/
 CloudFront Distribution ID:  ${DISTRIBUTION_ID}
 IAM User:                    ${IAM_USER} (${USER_STATUS})
 Inline Policy:               ${POLICY_NAME}
 IAM Access Keys:             ${KEYS_STATUS}
+Link Key:                    ${LINK_KEY_STATUS}
 GitHub Repository:           ${GH_REPO:-<none>}
 ================================================================================
 EOF
@@ -270,6 +291,15 @@ if [[ "$USER_EXISTS" -eq 0 ]]; then
   echo "    Created IAM user '$IAM_USER'."
 else
   echo "    IAM user '$IAM_USER' already exists."
+fi
+
+if [[ -z "$LINK_KEY" ]]; then
+  LINK_KEY="$(openssl rand -hex 16)"
+  aws iam tag-user \
+    --user-name "$IAM_USER" \
+    --tags Key=LinkKey,Value="$LINK_KEY" \
+    --profile "$AWS_PROFILE"
+  echo "    Created link key for '$IAM_USER'."
 fi
 
 POLICY_DOCUMENT="$(cat <<EOF
@@ -352,24 +382,29 @@ cat <<EOF
 ================================================================================
 Student Deployment Provisioned: ${STUDENT_SLUG}
 ================================================================================
-Base Student URL:            ${BASE_URL}/${STUDENT_SLUG}/<project>/
+Base Student URL:            ${BASE_URL}/${STUDENT_SLUG}/
 S3 Prefix:                   s3://${BUCKET_NAME}/${STUDENT_SLUG}/
 CloudFront Distribution ID:  ${DISTRIBUTION_ID}
 IAM User:                    ${IAM_USER}
 
-GitHub Repository Secrets:
+GitHub Repository Variable:
   STUDENT_SLUG=${STUDENT_SLUG}
+
+GitHub Repository Secrets:
+  LINK_KEY=${LINK_KEY}
   AWS_ACCESS_KEY_ID=${ACCESS_KEY_ID}
   AWS_SECRET_ACCESS_KEY=${SECRET_ACCESS_KEY}
 ================================================================================
 EOF
 
 if [[ "$ACTION_MODE" == "push-secret" ]]; then
-  echo "==> Setting GitHub Actions secrets on '$GH_REPO'..."
+  echo "==> Setting GitHub Actions secrets and variables on '$GH_REPO'..."
   printf '%s' "$ACCESS_KEY_ID" | gh secret set AWS_ACCESS_KEY_ID --repo "$GH_REPO"
   printf '%s' "$SECRET_ACCESS_KEY" | gh secret set AWS_SECRET_ACCESS_KEY --repo "$GH_REPO"
-  printf '%s' "$STUDENT_SLUG" | gh secret set STUDENT_SLUG --repo "$GH_REPO"
-  echo "    Pushed AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, and STUDENT_SLUG to $GH_REPO."
+  printf '%s' "$LINK_KEY" | gh secret set LINK_KEY --repo "$GH_REPO"
+  # A variable, because GitHub masks secret values in the links on the workflow summary page
+  gh variable set STUDENT_SLUG --body "$STUDENT_SLUG" --repo "$GH_REPO"
+  echo "    Pushed AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, LINK_KEY, and STUDENT_SLUG to $GH_REPO."
 fi
 
 if [[ "$ROTATE_KEYS" -eq 1 && "${#EXISTING_KEYS[@]}" -gt 0 ]]; then

@@ -268,7 +268,9 @@ Once pushed, open a Pull Request on GitHub targeting `main`, optionally run an a
 review on your PR first, tag **`artzte`** as reviewer, and submit the PR URL on Canvas. Your
 projects deploy to a live CloudFront URL only after I've added AWS credentials to your repository,
 which I do once you've submitted your repository link. Until then, the checks still run but nothing
-is published. For details, see [Student Project Hosting and Deployment](infra/README.md).
+is published. Once your project deploys, copy its address from the workflow run's **Summary** tab
+and submit it along with your PR URL. Weekly addresses are private, so please don't share them with
+classmates. For details, see [Student Project Hosting and Deployment](infra/README.md).
 
 ## Receiving Course Updates
 

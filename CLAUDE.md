@@ -202,6 +202,10 @@ examples, docs):
   DOM/HTML/CSS tests via `npm run test:watch`
 - **Prettier** (consistent formatting) + lightweight HTML/CSS linting (`html-validate`, `stylelint`)
 - **GitHub Actions -> AWS CloudFront** course hosting (live preview URL for every student)
+- **Private weekly addresses:** Weekly projects deploy to `/<slug>/weekN-<code>/`, with a different
+  code per project; portfolio and final use plain addresses. The class homepage links only to
+  portfolios. Never print or link a guessable weekly address, and don't have students link weekly
+  work from their portfolio before Assignment 9 (Week 10).
 - **Tailwind CSS v4** (`@tailwindcss/vite`) introduced in Week 7; pure modern native CSS in Weeks
   1–6
 - Standard scripts from Day 1: `npm run dev`, `npm run test:watch`, `npm test`, `npm run build`,

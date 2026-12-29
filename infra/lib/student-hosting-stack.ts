@@ -11,7 +11,8 @@ export class StudentHostingStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props)
 
-    // 1. Private S3 bucket storing each student's built projects under /<student-slug>/<project>/
+    // 1. Private S3 bucket storing each student's built projects under /<student-slug>/<address>/,
+    //    where weekly addresses carry a private code (week1-1a2b3c4d)
     this.bucket = new s3.Bucket(this, 'StudentProjectsBucket', {
       bucketName: `cocc-cis295-projects-${this.account}`,
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
