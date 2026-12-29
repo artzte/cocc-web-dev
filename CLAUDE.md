@@ -255,11 +255,9 @@ assignment. Matching lecture guides go in `lectures/`, starter fixtures and DevT
 
 ### Quizzes
 
-- Three short-essay questions: one conceptual question from the readings, and two that apply a
-  concept from the readings to a requirement of that week's assignment. Week 9 has no assignment, so
-  its two applied questions use the Final Project test deployment (Milestone 3).
-- Have students paste a small piece of their own code and explain it. The instructor can compare the
-  answer with their pull request.
+- Three short-essay questions, all conceptual and all from that week's required readings. Word them
+  as short "why" or "what would happen if" situations rather than definitions.
+- Don't ask about the student's own project code. The weekly Teams discussion covers that.
 - Each question asks for **one thing**: one definition, one comparison, or one explanation in the
   student's own words.
 - Do not stack sub-questions. If a reading lists several items, ask for **one**.

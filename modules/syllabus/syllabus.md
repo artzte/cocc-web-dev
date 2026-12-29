@@ -137,9 +137,7 @@ Additionally, you will need:
 ### Due Dates for Major Graded Work
 
 - Weekly quizzes and assignments are due **Friday at 11:59 PM** of their own week.
-- Each quiz has three short-essay questions: one about the reading and two about your own project
-  for that week. Finish the assignment before you start the quiz. (Quiz 9 asks about your Final
-  Project test deployment instead.)
+- Each quiz has three short-essay questions about that week's reading.
 - You have **30 minutes** for a quiz once you start it. Friday is the due date, not a cutoff: if you
   start late Friday night, you still get your full 30 minutes. If you have an approved accommodation
   for extended time, let me know in Week 1 so I can set it up in Canvas.

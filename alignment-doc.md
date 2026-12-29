@@ -50,7 +50,7 @@ By the end of this module you will be able to:
 
 ## Assessments
 
-- Quiz 1: Semantic HTML vs. `<div>`s, `<article>` vs. `<section>`, and heading levels
+- Quiz 1: Semantic HTML vs. `<div>`s, `<article>` vs. `<section>`, and the `lang` attribute
 - Assignment 1a: Create the course repository and submit its link (complete/incomplete, zero points)
 - Assignment 1b: Environment setup + semantic refactor of a "div soup" business homepage fixture,
   submitted via PR with live CloudFront deployment
@@ -91,8 +91,7 @@ By the end of this module you will be able to:
 
 ## Assessments
 
-- Quiz 2: PostCSS and Sass today, overriding styles without `!important`, and fluid sizing with
-  `clamp()`
+- Quiz 2: Cascade layers vs. specificity, fluid sizing with `clamp()`, and PostCSS and Sass today
 - Assignment 2: Refactor a multi-section stylesheet with `@layer`, design tokens, native nesting,
   fluid typography, and light/dark theming
 
@@ -138,7 +137,7 @@ By the end of this module you will be able to:
 
 ## Assessments
 
-- Quiz 3: Grid vs. Flexbox, a container query, and a content-based `@media` breakpoint
+- Quiz 3: Grid vs. Flexbox, container queries, and content-based breakpoints
 - Assignment 3: Responsive multi-band showcase with Grid, one `@media` layout breakpoint, Flexbox, a
   container-queried card component, and responsive `<picture>` imagery
 
@@ -184,7 +183,7 @@ By the end of this module you will be able to:
 
 ## Assessments
 
-- Quiz 4: Accessible vs. usable pages, the first rule of ARIA, and reduced motion
+- Quiz 4: Accessible vs. usable pages, native HTML vs. ARIA, and manual vs. automated testing
 - Assignment 4: Audit and remediate a starter page with seven planted accessibility and usability
   problems, run a 10-minute usability test with one person, and document the fixes and test results
   in the PR description
@@ -326,7 +325,7 @@ By the end of this module you will be able to:
 
 ## Assessments
 
-- Quiz 7: Utility-first vs. semantic CSS tradeoffs, `@theme` tokens, and responsive prefixes
+- Quiz 7: Utility classes vs. shared CSS classes, `@theme` vs. `:root`, and mobile-first prefixes
 - Assignment 7: Responsive business pricing page built with Tailwind CSS v4 and custom `@theme`
   tokens
 - Final Project Milestone 2: Design Document (`projects/final/README.md`)
@@ -367,7 +366,7 @@ By the end of this module you will be able to:
 
 ## Assessments
 
-- Quiz 8: Hero image loading strategy, image optimization, and page titles in search results
+- Quiz 8: Hero image loading strategy, image sizing, and page titles in search results
 - Assignment 8: SEO and performance remediation of a starter business site to Lighthouse 90+ across
   all categories, measured on the local production build, with `lighthouse-screenshot.png` in the PR
 
@@ -413,7 +412,7 @@ By the end of this module you will be able to:
 
 ## Assessments
 
-- Quiz 9: Ways to publish a site, automated deployment checks, and custom domains
+- Quiz 9: Hosting and domain names, and comparing ways to publish a site
 - Final Project Milestone 3: Initial Structure & Test Deployment (live CloudFront URL)
 - _No weekly assignment (built-in catch-up week, third week from the end of the term)_
 
@@ -451,7 +450,7 @@ By the end of this module you will be able to:
 
 ## Assessments
 
-- Quiz 10: Responsive UI patterns and explaining an accessibility or performance decision
+- Quiz 10: Navigation, labeling, and overflow in small-screen UI patterns
 - Assignment 9: Personal Web Developer Portfolio deployed to CloudFront, linking live course
   projects (including the Final Project), with Lighthouse 90+ on the local production build
 

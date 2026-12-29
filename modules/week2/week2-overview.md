@@ -76,8 +76,6 @@ By the end of this module you will be able to:
      [`messy-styles.css`](../../examples/week2/messy-styles.css)).
 4. **Assessment — Quiz 2**:
    - Complete [Week 2 Quiz](week2-quiz.md) on Canvas. Due **Friday, January 15, 2027 at 11:59 PM**.
-     It has three questions and a 30-minute limit. Two questions ask about your own project, so
-     finish Assignment 2 first.
 5. **Assignment 2 — Modern CSS Architecture Refactor**:
    - Complete
      [Week 2 Assignment: Modern CSS Architecture Refactor](week2-assignment-css-architecture.md),

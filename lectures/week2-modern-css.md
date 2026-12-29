@@ -121,5 +121,4 @@
 - Remind students to run `npm run test:watch` in a second terminal tab while refactoring and
   `npm run format` + `npm run check` (which runs Stylelint!) before pushing.
 - Quiz 2 and Assignment 2 are due **Friday, January 15, 2027 at 11:59 PM** (and remember to run
-  `git checkout main && git pull` before creating your `week2` branch!). Two quiz questions ask
-  about your Week 2 stylesheet, so finish the assignment first.
+  `git checkout main && git pull` before creating your `week2` branch!).

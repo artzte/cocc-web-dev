@@ -92,10 +92,7 @@ clone via HTTPS (no SSH key or WSL setup required), and run `npm install`.
 - There is **no midterm exam and no final exam**.
 - Weekly quizzes and assignments are due **Friday at 11:59 PM** of their own week. The one exception
   is Assignment 1a, the course repository link, which is due **Wednesday, January 6 at 11:59 PM**.
-- **Each quiz has three short-essay questions and a 30-minute time limit.** One question is about
-  the week's reading, and two ask students to explain something in their own project for that week,
-  so it's best to finish the assignment first. (Quiz 9 uses the Final Project test deployment,
-  because Week 9 has no assignment.)
+- **Each quiz has three short-essay questions about the week's reading and a 30-minute time limit.**
 - Each new week's module is published by 11:59 PM on the Friday before that week starts.
 - Each weekly assignment comes with its tests, ready to copy and paste, so students don't write any
   test code. Passing the tests is the minimum, not the grade: they can't check layout, contrast, or
@@ -198,9 +195,9 @@ worth zero points. Everything happens in the browser.
 
 **Quiz 1:**
 
-- _Reading:_ why semantic landmarks beat generic `<div>`s
-- _Your project:_ one `<article>` from your page, and why it isn't a `<section>`
-- _Your project:_ one `<h3>` from your page, and why that heading level is right
+- Why semantic landmarks matter even when a page of `<div>`s looks the same
+- Why `<article>` fits a self-contained item better than `<section>`
+- What goes wrong when `<html lang>` names the wrong language
 
 ---
 
@@ -241,9 +238,9 @@ a layered architecture (`@layer`) using CSS custom property design tokens, nativ
 
 **Quiz 2:**
 
-- _Reading:_ one reason a team might still use a tool like PostCSS or Sass
-- _Your project:_ your featured-card rule, and why it wins without `!important`
-- _Your project:_ your `h1` `clamp()` value, and what its three arguments do
+- Why a single class in a later `@layer` beats an ID in an earlier one
+- Why `clamp()` is safer than sizing a heading with `vw` alone
+- One reason a team might still use a tool like PostCSS or Sass
 
 ---
 
@@ -286,11 +283,9 @@ responsive `<picture>` hero imagery.
 
 **Quiz 3:**
 
-- _Reading:_ how Grid and Flexbox differ, and when to choose each
-- _Your project:_ one `@container` rule from your card, and what it changes when the card's
-  container gets wider
-- _Your project:_ the width you chose for your `@media` breakpoint, and why the layout needed to
-  change there
+- When a layout calls for Grid rather than Flexbox
+- Why a card used in both a wide column and a narrow sidebar needs a container query
+- Why breakpoints should come from the content rather than popular device sizes
 
 ---
 
@@ -348,11 +343,9 @@ what you saw during the test, and one change you made because of it.
 
 **Quiz 4:**
 
-- _Reading:_ how a page can be accessible but still hard to use
-- _Your project:_ one place you swapped a generic element for a native one, and how that follows the
-  first rule of ARIA
-- _Your project:_ your `prefers-reduced-motion` rule, and what changes for a visitor who has that
-  setting on
+- How a page can be accessible but still hard to use
+- Why a real `<button>` beats `role="button"` on another element
+- Why a page that passes an automated scan still needs manual testing
 
 **Final Project Milestone 1 — Proposal due (Friday, Jan 29):** Open a PR adding
 `projects/final/README.md` with your business/organization concept, target audience, site map (≥4
@@ -406,10 +399,9 @@ using `<details name="...">`.
 
 **Quiz 5:**
 
-- _Reading:_ how a modal `<dialog>` differs from a popover
-- _Your project:_ your breadcrumb's `aria-current="page"`, and what it tells visitors
-- _Your project:_ one fragment link or query link from your page, and what someone sees when they
-  open it from a bookmark
+- What a modal `<dialog>` does to the rest of the page that a popover doesn't
+- What a visitor loses when a breadcrumb leaves out `aria-current="page"`
+- What someone sees when they open a bookmarked link that ends in `#hours`
 
 ---
 
@@ -458,11 +450,9 @@ helper text, and keyboard/screen-reader-friendly feedback.
 
 **Quiz 6:**
 
-- _Reading:_ why a placeholder is not a label
-- _Your project:_ one field's `autocomplete` value, and how it helps someone filling in your form on
-  a phone
-- _Your project:_ one hint or error message you linked with `aria-describedby`, and what the link
-  does for a screen reader user
+- Why a placeholder can't stand in for a label
+- What goes wrong for visitors when a checkout form has no `autocomplete` values
+- Why an error message needs to be linked to its field with `aria-describedby`
 
 ---
 
@@ -497,10 +487,9 @@ starter test, which expects `@layer` in your stylesheet.
 
 **Quiz 7:**
 
-- _Reading:_ one tradeoff between utility-first CSS and semantic class names
-- _Your project:_ one token from your `@theme` block, and a utility class it gives you
-- _Your project:_ one element with a responsive prefix such as `md:`, and how it looks below and
-  above that width
+- Why removing a utility class is less risky than editing a shared CSS class
+- When to define a value in `@theme` instead of `:root`
+- Why `sm:text-center` doesn't center text on a phone
 
 **Final Project Milestone 2 — Design Document due (Friday, Feb 19):** Open a PR updating
 `projects/final/README.md` with mobile and desktop wireframes (hand-drawn photos are fine), color
@@ -552,10 +541,9 @@ scores to 90+ across Performance, Accessibility, Best Practices, and SEO.
 
 **Quiz 8:**
 
-- _Reading:_ why `loading="lazy"` should not go on the hero image
-- _Your project:_ one image you optimized, and why your change makes the page load faster
-- _Your project:_ your page's `<title>`, and why it would help someone choosing from a list of
-  search results
+- Why `loading="lazy"` should not go on the hero image
+- What's wasteful about sending a phone the same large image as a desktop
+- Why giving every page the same `<title>` hurts a site in search results
 
 ---
 
@@ -570,8 +558,6 @@ work and get the first version of their Final Project deployed (Milestone 3)._
 **Reading:**
 
 - [MDN: Publishing Your Website](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website)
-- [The course's deploy workflow](.github/workflows/deploy-projects.yml) _(just skim the step names;
-  the lecture walks through it)_
 
 **Instructor example:** The complete instructor multi-page business site example
 (`examples/final-project/`) is published before Week 9 starts so students have a full reference to
@@ -601,11 +587,9 @@ study during catch-up week.
 
 **Quiz 9:**
 
-- _Reading:_ one difference between two of the ways to publish a site described in the MDN reading
-- _Your test deployment:_ one check from your test deployment's GitHub Actions run, and what problem
-  it would stop from reaching the live site
-- _Your test deployment:_ your live test deployment URL, and which part of it would change if the
-  business bought its own domain name
+- Why a business needs both hosting and a domain name
+- One advantage of publishing from a GitHub repository over uploading files with SFTP
+- Why a web-based editor like CodePen is a poor home for a business website
 
 **Final Project Milestone 3 — Initial Structure (Test Deployment) due (Friday, Mar 5):** Scaffold
 `projects/final` with your multi-page navigation shell, design tokens, and at least 2 pages visibly
@@ -638,11 +622,9 @@ and contact section, responsive layout, and Lighthouse scores of 90+ on your loc
 
 **Quiz 10:**
 
-- _Reading:_ one way a UI pattern from the reading adapts to a small screen
-- _Your portfolio:_ one part of your portfolio that changes between phone and desktop, and why you
-  laid it out that way
-- _Your portfolio:_ one accessibility or performance decision from a case study you wrote, and the
-  reason behind it, using a reading from earlier in the term
+- Why hiding navigation behind a toggle button should be a last resort
+- Why a menu button needs a text label, not just an icon
+- How a swipeable row can show visitors that there's more to see
 
 ---
 
