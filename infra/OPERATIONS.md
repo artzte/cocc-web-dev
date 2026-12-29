@@ -59,7 +59,11 @@ To compute an address yourself:
 ```bash
 KEY="$(aws iam list-user-tags --user-name cocc-cis295-student-jdoe --profile artzt-cocc \
   --query "Tags[?Key=='LinkKey'].Value" --output text)"
-printf '%s' week1 | openssl dgst -sha256 -hmac "$KEY" | awk '{ print "week1-" substr($NF, 1, 8) }'
+if [[ -n "$KEY" ]]; then
+  printf '%s' week1 | openssl dgst -sha256 -hmac "$KEY" | awk '{ print "week1-" substr($NF, 1, 8) }'
+else
+  echo "No LinkKey tag found" >&2
+fi
 ```
 
 ## Search engines

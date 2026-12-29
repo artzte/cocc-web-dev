@@ -10,8 +10,8 @@ Tree. You will see that even though the page looks tidy, it has zero landmarks, 
 zero lists. Your job is to fix the underlying HTML structure so both sighted visitors and assistive
 technologies get a well-structured page.
 
-Submit the URL of your Pull Request adding your completed `projects/week1` folder on Canvas, and tag
-**artzte** as a reviewer on GitHub.
+On Canvas, submit the URL of your Pull Request adding your completed `projects/week1` folder and the
+address of your deployed `week1` page. Tag **artzte** as a reviewer on GitHub.
 
 ---
 
@@ -209,14 +209,15 @@ PR first (see the suggested prompt in the
 [syllabus](../syllabus/syllabus.md#artificial-intelligence-policy)), tag **artzte** as reviewer, and
 submit the PR URL on Canvas.
 
+Submit the address of your deployed `week1` page too. Every push builds and deploys your work; when
+the run finishes, open it under **Actions** and copy the address from its **Summary** tab. The
+address has a private code in it, so please don't share it with classmates or link to it from your
+portfolio page.
+
 You can start before I've added your deployment credentials. If you push before they're in place,
 your checks still run but nothing is published. Once I've set them up, go to **Actions -> Deploy
 Student Projects -> Run workflow** in your repository on GitHub. If your PR isn't merged yet, choose
 your `week1` branch under **Use workflow from**; the default, `main`, doesn't have your project
-until the merge.
-
-When the run finishes, open its **Summary** tab and add your `week1` address to your Canvas
-submission. That address has a private code in it, so please don't share it with classmates or link
-to it from your portfolio page.
+until the merge. Add the address to your Canvas submission once that run finishes.
 
 **Deadline:** Friday, January 8, 2027 at 11:59 PM.
