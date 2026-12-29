@@ -68,16 +68,15 @@ By the end of this module you will be able to:
    - Inspect the [Week 1 "Div Soup" Fixture](../../examples/week1/README.md)
      ([`div-soup.html`](../../examples/week1/div-soup.html) and
      [`div-soup.css`](../../examples/week1/div-soup.css)).
-5. **Assessment — Quiz 1**:
+5. **Assessment — Quiz 1 and Discussion 1**:
    - Complete [Week 1 Quiz](week1-quiz.md) on Canvas. Due **Friday, January 8, 2027 at 11:59 PM**.
+   - Join the [Week 1 Discussion](week1-discussion.md) in our class Teams channel. Your post is due
+     **Friday, January 8, 2027 at 11:59 PM**, and your reply to a classmate is due **Monday, January
+     11, 2027 at 11:59 PM**.
 6. **Assignment 1b — Setup & Semantic Refactor**:
    - Complete [Week 1 Assignment 1b: Semantic Refactor](week1-assignment-semantic-refactor.md),
      verify with `npm run check`, and submit your GitHub PR URL on Canvas (tagging **artzte** as
      reviewer). Due **Friday, January 8, 2027 at 11:59 PM**.
-7. **Discussion 1**:
-   - Join the [Week 1 Discussion](week1-discussion.md) in our class Teams channel. Your post is due
-     **Friday, January 8, 2027 at 11:59 PM**, and your reply to a classmate is due **Monday, January
-     11, 2027 at 11:59 PM**.
 
 ---
 
