@@ -2,8 +2,11 @@
 
 ### Instructions
 
-Answer each of the following five questions in a short essay response. Explain the concepts in your
-own words, and feel free to include brief examples.
+Answer each of these three questions in a short paragraph, in your own words. The first is about the
+reading. The other two are about your own Week 1 project, so finish Assignment 1b first and have
+`projects/week1/index.html` open when you start.
+
+You have 30 minutes once you start.
 
 ---
 
@@ -15,33 +18,16 @@ instead of styling generic `<div>` elements to look the same?
 
 ---
 
-### Question 2: Heading Hierarchy
+### Question 2: An `<article>` in Your Page
 
-Based on
+Paste the opening tag and heading of one `<article>` from your Week 1 page. Using the definitions in
 [web.dev Learn HTML: Headings and Sections](https://web.dev/learn/html/headings-and-sections),
-explain why you should choose heading tags (`<h1>` through `<h6>`) based on document outline rather
-than visual font size.
+explain why `<article>` fits that piece of content better than `<section>`.
 
 ---
 
-### Question 3: `<section>` vs. `<article>`
+### Question 3: A Heading Level in Your Page
 
-Compare `<section>` and `<article>` as described in
-[web.dev Learn HTML: Semantic HTML](https://web.dev/learn/html/semantic-html) and give one concrete
-example of content that belongs in `<article>`.
-
----
-
-### Question 4: Why `<html lang="en">` and the Viewport `<meta>` Tag Matter
-
-In [web.dev Learn HTML: Document Structure](https://web.dev/learn/html/document-structure), the
-document skeleton includes `<html lang="en">` and `<meta name="viewport">`. Pick **one** of those
-two pieces of markup and explain what goes wrong for users when it is omitted.
-
----
-
-### Question 5: Git/PR Workflow vs. FTP
-
-In this course, we use Git branches, Pull Requests, and automated deployment instead of uploading
-files manually over FTP. Explain one practical advantage of a Git and Pull Request workflow when
-maintaining a real business website.
+Paste one `<h3>` from your Week 1 page, along with the `<h2>` above it. Based on
+[web.dev Learn HTML: Headings and Sections](https://web.dev/learn/html/headings-and-sections),
+explain why `<h3>` is the right level for that heading, no matter what size you want the text to be.

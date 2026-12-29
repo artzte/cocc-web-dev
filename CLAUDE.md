@@ -255,12 +255,21 @@ assignment. Matching lecture guides go in `lectures/`, starter fixtures and DevT
 
 ### Quizzes
 
-- Five short-essay questions. Each asks for **one thing**: one definition, one comparison, or one
-  explanation in the student's own words.
+- Three short-essay questions: one conceptual question from the readings, and two that apply a
+  concept from the readings to a requirement of that week's assignment. Week 9 has no assignment, so
+  its two applied questions use the Final Project test deployment (Milestone 3).
+- Have students paste a small piece of their own code and explain it. The instructor can compare the
+  answer with their pull request.
+- Each question asks for **one thing**: one definition, one comparison, or one explanation in the
+  student's own words.
 - Do not stack sub-questions. If a reading lists several items, ask for **one**.
 - Avoid trivia and predict-the-output puzzles; point students back to the linked reading ("as
   discussed in [reading link]").
-- At most one question per quiz should reference the assignment, focusing on the concept behind it.
+- Never base a question on an optional reading, and check that the linked reading covers the
+  concept.
+- Canvas time limit: 30 minutes. Set the due date to Friday at 11:59 PM, but set **Available Until**
+  to the late-work cutoff (Sunday, March 14 at 11:59 PM). Canvas submits a quiz automatically at
+  Available Until, even if the student has time left.
 
 ### Assignments
 

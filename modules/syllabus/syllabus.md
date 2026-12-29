@@ -137,6 +137,12 @@ Additionally, you will need:
 ### Due Dates for Major Graded Work
 
 - Weekly quizzes and assignments are due **Friday at 11:59 PM** of their own week.
+- Each quiz has three short-essay questions: one about the reading and two about your own project
+  for that week. Finish the assignment before you start the quiz. (Quiz 9 asks about your Final
+  Project test deployment instead.)
+- You have **30 minutes** for a quiz once you start it. Friday is the due date, not a cutoff: if you
+  start late Friday night, you still get your full 30 minutes. If you have an approved accommodation
+  for extended time, let me know in Week 1 so I can set it up in Canvas.
 - **One exception in Week 1:** Assignment 1a (create your course repository and submit its link) is
   due **Wednesday, January 6 at 11:59 PM**, so I can set up your site hosting. It is
   complete/incomplete and worth zero points. Missing it doesn't cost you any points, but your live

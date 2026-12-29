@@ -70,6 +70,8 @@ By the end of this module you will be able to:
      [`div-soup.css`](../../examples/week1/div-soup.css)).
 5. **Assessment — Quiz 1**:
    - Complete [Week 1 Quiz](week1-quiz.md) on Canvas. Due **Friday, January 8, 2027 at 11:59 PM**.
+     It has three questions and a 30-minute limit. Two questions ask about your own project, so
+     finish Assignment 1b first.
 6. **Assignment 1b — Setup & Semantic Refactor**:
    - Complete [Week 1 Assignment 1b: Semantic Refactor](week1-assignment-semantic-refactor.md),
      verify with `npm run check`, and submit your GitHub PR URL on Canvas (tagging **artzte** as
