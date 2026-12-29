@@ -49,7 +49,7 @@ and mobile users.
 
 There is no paid textbook. Assigned readings come from Google's free
 [web.dev Learn](https://web.dev/learn) series, supplemented by
-[MDN Web Docs](https://developer.mozilla.org/) official documentation (such as Tailwind CSS,
+[MDN Web Docs](https://developer.mozilla.org/), official documentation (such as Tailwind CSS,
 PostCSS, and Google Search Central), and one Nielsen Norman Group usability article.
 
 ### Linking to Readings

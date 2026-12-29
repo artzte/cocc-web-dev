@@ -48,20 +48,9 @@ page used outside its usual topic:
 - [MDN: Publishing Your Website](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website)
   (Week 9)
 
-The Week 1 and 2 lectures also link to these MDN reference pages:
-
-- [MDN Glossary: Semantics](https://developer.mozilla.org/en-US/docs/Glossary/Semantics) (Week 1)
-- [MDN: The `<main>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main)
-  (Week 1)
-- [MDN: The `<time>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time)
-  (Week 1)
-- [MDN: Using CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
-  (Week 2)
-- [MDN: Using CSS Nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting/Using_CSS_nesting)
-  (Week 2)
-- [MDN: `clamp()`](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp) (Week 2)
-- [MDN: `light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark)
-  (Week 2)
+The lectures and assignments also link extensively to [MDN Web Docs](https://developer.mozilla.org/)
+reference pages on individual HTML elements, CSS features, and related topics. Those aren't listed
+here.
 
 ## How AI Was Used to Build This Course
 

@@ -8,6 +8,13 @@ The [`CLAUDE.md`](CLAUDE.md) file at the root of this repository is the set of i
 the coding agents about the course's goals and design decisions. It's included so you can see
 exactly what the agents were told.
 
+**Adversarial reviews.** Whenever possible, I directed AI agents to perform an adversarial review on
+the pull requests that I submitted to this repository, whether these changes were manually created
+by me or created in partnership with AI agents. You will see these review comments in the various
+pull requests on this repository, and you will also see how the agent who co-authored the changes
+responded to each comment. I find this workflow to be helpful in surfacing defects early and
+ensuring the highest quality work from this partnership.
+
 **What I did.** I directed the work and made the course's key decisions: the reading backbone, the
 topic sequence, the tools, and the final project requirements. I reviewed every file the agents
 produced and edited it as needed. I'm responsible for everything here. If you find a mistake, please
