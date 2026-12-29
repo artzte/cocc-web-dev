@@ -76,14 +76,20 @@ jobs:
             echo "Target projects: ${PROJECTS[*]}"
           fi
 
-      - name: Determine student slug
+      # The portfolio and final project deploy to plain addresses (/<slug>/portfolio/). Every other
+      # project gets a short code (/<slug>/week1-1a2b3c4d/) so classmates can't guess the address.
+      # The code comes from LINK_KEY and the project name, so it stays the same on every deploy.
+      - name: Determine site addresses
         if: steps.discover.outputs.has_projects == 'true'
-        id: slug
+        id: site
         env:
-          SECRET_SLUG: ${{ secrets.STUDENT_SLUG }}
+          PROJECTS: ${{ steps.discover.outputs.projects }}
+          # A variable, not a secret: GitHub replaces secrets with *** in the summary links
+          ASSIGNED_SLUG: ${{ vars.STUDENT_SLUG }}
+          LINK_KEY: ${{ secrets.LINK_KEY }}
         run: |
-          if [ -n "$SECRET_SLUG" ]; then
-            SLUG="$SECRET_SLUG"
+          if [ -n "$ASSIGNED_SLUG" ]; then
+            SLUG="$ASSIGNED_SLUG"
           else
             REPO_NAME="${GITHUB_REPOSITORY#*/}"
             SLUG="${REPO_NAME%-cocc-web-dev}"
@@ -91,6 +97,28 @@ jobs:
           SLUG="$(printf '%s' "$SLUG" | tr '[:upper:]' '[:lower:]')"
           echo "student_slug=$SLUG" >> "$GITHUB_OUTPUT"
           echo "Deploying under student prefix: /$SLUG/"
+
+          TARGETS=()
+          for project in $PROJECTS; do
+            case "$project" in
+              portfolio | final)
+                TARGETS+=("${project}=${project}")
+                ;;
+              *)
+                if [ -n "$LINK_KEY" ]; then
+                  CODE="$(printf '%s' "$project" | openssl dgst -sha256 -hmac "$LINK_KEY" | awk '{ print substr($NF, 1, 8) }')"
+                  TARGETS+=("${project}=${project}-${CODE}")
+                elif [ "$HAS_AWS_SECRETS" = "true" ]; then
+                  echo "::error::The LINK_KEY secret is missing, so ${project} can't be given its private address. Ask your instructor to re-issue your deployment credentials."
+                  exit 1
+                else
+                  # Checks only; nothing is published without AWS credentials
+                  TARGETS+=("${project}=${project}")
+                fi
+                ;;
+            esac
+          done
+          echo "targets=${TARGETS[*]}" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node.js
         if: steps.discover.outputs.has_projects == 'true'
@@ -101,10 +129,12 @@ jobs:
       - name: Install, check, and build target projects
         if: steps.discover.outputs.has_projects == 'true'
         env:
-          PROJECTS: ${{ steps.discover.outputs.projects }}
-          STUDENT_SLUG: ${{ steps.slug.outputs.student_slug }}
+          TARGETS: ${{ steps.site.outputs.targets }}
+          STUDENT_SLUG: ${{ steps.site.outputs.student_slug }}
         run: |
-          for project in $PROJECTS; do
+          for target in $TARGETS; do
+            project="${target%%=*}"
+            site_path="${target#*=}"
             echo "::group::Build & check projects/${project}"
             (
               cd "projects/${project}"
@@ -112,7 +142,7 @@ jobs:
               npm run lint
               npm run format:check
               npm test
-              npx vite build --base="/${STUDENT_SLUG}/${project}/"
+              npx vite build --base="/${STUDENT_SLUG}/${site_path}/"
             )
             echo "::endgroup::"
           done
@@ -128,12 +158,14 @@ jobs:
       - name: Sync built projects to S3
         if: steps.discover.outputs.has_projects == 'true' && env.HAS_AWS_SECRETS == 'true'
         env:
-          PROJECTS: ${{ steps.discover.outputs.projects }}
-          STUDENT_SLUG: ${{ steps.slug.outputs.student_slug }}
+          TARGETS: ${{ steps.site.outputs.targets }}
+          STUDENT_SLUG: ${{ steps.site.outputs.student_slug }}
         run: |
           echo "### Deployed CIS 295 Projects" >> "$GITHUB_STEP_SUMMARY"
-          for project in $PROJECTS; do
-            S3_TARGET="s3://${S3_BUCKET}/${STUDENT_SLUG}/${project}/"
+          for target in $TARGETS; do
+            project="${target%%=*}"
+            site_path="${target#*=}"
+            S3_TARGET="s3://${S3_BUCKET}/${STUDENT_SLUG}/${site_path}/"
             echo "==> Syncing projects/${project}/dist/ -> ${S3_TARGET}"
 
             # Upload content-hashed bundle files under assets/ (cached long-term at CloudFront edge)
@@ -149,7 +181,7 @@ jobs:
               --cache-control "no-cache, no-store, must-revalidate" \
               --delete
 
-            URL="https://${CLOUDFRONT_DOMAIN}/${STUDENT_SLUG}/${project}/"
+            URL="https://${CLOUDFRONT_DOMAIN}/${STUDENT_SLUG}/${site_path}/"
             echo "- **${project}:** [${URL}](${URL}) (\`${S3_TARGET}\`)" >> "$GITHUB_STEP_SUMMARY"
           done
 
