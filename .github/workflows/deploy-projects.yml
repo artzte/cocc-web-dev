@@ -44,6 +44,16 @@ jobs:
         run: |
           PROJECTS=()
 
+          # Accept "projects/week1/" as well as "week1", so the site address is the same either way
+          INPUT_PROJECT="${INPUT_PROJECT#projects/}"
+          INPUT_PROJECT="${INPUT_PROJECT%/}"
+          case "$INPUT_PROJECT" in
+            */* | . | ..)
+              echo "::error::Enter just the project folder name, such as week1."
+              exit 1
+              ;;
+          esac
+
           if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_PROJECT" ]; then
             if [ -f "projects/${INPUT_PROJECT}/package.json" ]; then
               PROJECTS+=("$INPUT_PROJECT")
