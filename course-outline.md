@@ -85,14 +85,19 @@ clone via HTTPS (no SSH key or WSL setup required), and run `npm install`.
 
 | Component                                              | Weight |
 | ------------------------------------------------------ | ------ |
-| Weekly Quizzes (10 × 3 short-essay items)              | 20%    |
-| Weekly Assignments (9 assignments; Week 9 is bye week) | 40%    |
+| Weekly Quizzes (10 × 3 short-essay items)              | 15%    |
+| Weekly Assignments (9 assignments; Week 9 is bye week) | 35%    |
+| Weekly Discussions (9, in Weeks 1–9)                   | 10%    |
 | Final Project (4 equal milestones)                     | 40%    |
 
 - There is **no midterm exam and no final exam**.
 - Weekly quizzes and assignments are due **Friday at 11:59 PM** of their own week. The one exception
   is Assignment 1a, the course repository link, which is due **Wednesday, January 6 at 11:59 PM**.
 - **Each quiz has three short-essay questions about the week's reading and a 30-minute time limit.**
+- **Weekly discussions (Weeks 1–9)** happen in the class Teams channel. Each student posts about
+  something they learned, with an example from their own work, by **Friday at 11:59 PM**, and
+  replies to a classmate by the following **Monday at 11:59 PM** (Tuesday, January 19 for Week 2,
+  because of MLK Day). Each discussion is worth 5 points and graded by hand.
 - Each new week's module is published by 11:59 PM on the Friday before that week starts.
 - Each weekly assignment comes with its tests, ready to copy and paste, so students don't write any
   test code. Passing the tests is the minimum, not the grade: they can't check layout, contrast, or
@@ -100,9 +105,10 @@ clone via HTTPS (no SSH key or WSL setup required), and run `npm install`.
 - **Class catch-up / bye week (Week 9):** The third week from the end of the term has a lecture and
   quiz but no weekly assignment, so students can catch up on prior work and deploy the first version
   of the Final Project (Milestone 3).
-- **Your lowest quiz and weekly assignment grades will be dropped.** All four final project
-  deliverables, however, are required.
-- Late work is accepted without penalty through Sunday, March 14 (before Finals Week).
+- **Your lowest quiz, weekly assignment, and discussion grades will be dropped.** All four final
+  project deliverables, however, are required.
+- Late quizzes and assignments are accepted without penalty through Friday, March 12 (before Finals
+  Week). Late discussion posts and replies don't earn credit.
 
 ## Final Project
 
@@ -159,8 +165,8 @@ blocks deployment. For it to pass, `index.html` needs to:
 
 ### Week 1 (Jan 4 – Jan 8) — Modern Dev Workflow & Semantic Foundations
 
-**Due:** Assignment 1a (repository link) Wednesday, January 6; Quiz 1 and Assignment 1b Friday,
-January 8
+**Due:** Assignment 1a (repository link) Wednesday, January 6; Quiz 1, Assignment 1b, and discussion
+post Friday, January 8; discussion reply Monday, January 11
 
 **Reading:**
 

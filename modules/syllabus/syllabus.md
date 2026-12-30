@@ -46,11 +46,14 @@ final project plan.
 ## Communication and Timelines
 
 Email is the preferred communication channel for anything that cannot be handled via GitHub Pull
-Request comments. Find me at [eartzt2@cocc.edu](mailto:eartzt2@cocc.edu).
+Request comments. Weekly class discussions happen in our Microsoft Teams channel. Find me at
+[eartzt2@cocc.edu](mailto:eartzt2@cocc.edu).
 
 - I will answer emails within 24 hours on weekdays.
 - I will publish each new week's module by 11:59 PM on the Friday before that week starts.
-- I will review and grade assignments within three business days of submission.
+- I will review and grade assignments within three business days of submission, unless I'm waiting
+  for your answer to a question on your pull request.
+- I will grade each week's discussion after Monday's reply deadline.
 
 ## Class Materials
 
@@ -141,6 +144,9 @@ Additionally, you will need:
 - You have **30 minutes** for a quiz once you start it. Friday is the due date, not a cutoff: if you
   start late Friday night, you still get your full 30 minutes. If you have an approved accommodation
   for extended time, let me know in Week 1 so I can set it up in Canvas.
+- Weekly discussions (Weeks 1–9) have two deadlines: your post is due **Friday at 11:59 PM**, and
+  your reply to a classmate is due the following **Monday at 11:59 PM**. Your Week 2 reply is due
+  **Tuesday, January 19** instead, because of MLK Day.
 - **One exception in Week 1:** Assignment 1a (create your course repository and submit its link) is
   due **Wednesday, January 6 at 11:59 PM**, so I can set up your site hosting. It is
   complete/incomplete and worth zero points. Missing it doesn't cost you any points, but your live
@@ -162,12 +168,14 @@ Week serves as the final assessment.
 ### Grading Standard
 
 I am committed to your success in this course. Keep up with the weekly quizzes and assignments and
-reach out whenever you hit a snag. I will accept, and will not penalize, late weekly work through
-Sunday, March 14 (before Finals Week)—though getting behind makes catching up much harder.
+reach out whenever you hit a snag. I will accept, and will not penalize, late quizzes and weekly
+assignments through Friday, March 12 (before Finals Week)—though getting behind makes catching up
+much harder. Discussions are different: late posts and replies don't earn credit.
 
-- **Weekly quizzes (10):** 20%
+- **Weekly quizzes (10):** 15%
 - **Weekly assignments (9; Week 9 is a built-in bye / catch-up week with lecture and quiz only):**
-  40%
+  35%
+- **Weekly discussions (9, in Weeks 1–9):** 10%
 - **Final project (4 equal milestones):** 40%
 
 **Bye week and dropped grades:**
@@ -175,16 +183,40 @@ Sunday, March 14 (before Finals Week)—though getting behind makes catching up 
 - **Class catch-up week (Week 9):** The third week from the end of the term has a lecture and quiz
   but no weekly assignment, so everyone has built-in time to catch up and deploy the first version
   of the Final Project (Milestone 3, due Friday, March 5).
-- **Dropped grades:** I will drop your lowest quiz grade and your lowest weekly assignment grade at
-  the end of the term. You don't need to ask. Work you never turn in counts as a zero, and that zero
-  can be the grade that gets dropped. All four Final Project milestones are required, and none are
-  dropped.
+- **Dropped grades:** I will drop your lowest quiz grade, your lowest weekly assignment grade, and
+  your lowest discussion grade at the end of the term. You don't need to ask. Work you never turn in
+  counts as a zero, and that zero can be the grade that gets dropped. All four Final Project
+  milestones are required, and none are dropped.
+
+### Weekly Discussions
+
+Each week through Week 9, I'll start a new discussion in our class Teams channel. Your part is one
+post and one reply, worth 5 points in all:
+
+- **Post (3 points, due Friday):** Share one thing you learned that week that you found interesting
+  or surprising. Include a few lines of code or a screenshot from your own work, and say what
+  surprised you, what broke, or what you changed and why.
+- **Reply (2 points, due Monday):** Comment on at least one classmate's post with a question, a
+  suggestion, or a different approach.
+
+You don't submit anything on Canvas. I read the discussion in Teams and enter your grade myself.
+
+### Pull Request Comments
+
+I review your work through comments on your pull request. Read every comment, fix what I ask you to
+fix, and reply so I know you've seen it.
+
+Sometimes I'll ask you to explain a choice you made in your code. Answer on the pull request, in
+your own words and without AI help, by the following Friday. A few sentences is enough. This is a
+normal part of the course, not an accusation. I'll enter your grade for that assignment once you've
+answered. If you can't explain your code, I may ask to meet with you before I grade it.
 
 ### Help on Assignments
 
 I encourage you to use an AI agent (such as GitHub Copilot, Claude, ChatGPT, or Gemini) to review
 your code and pull requests before submitting—pointing out flaws without rewriting your work. Beyond
-that, do not get assignment code from classmates or coding agents. Reach out to me if you need help.
+that, do not get assignment code from classmates or coding agents. Sharing a short snippet (about 10
+lines at most) in a weekly discussion is fine. Reach out to me if you need help.
 
 ### Artificial Intelligence Policy
 
@@ -207,7 +239,8 @@ There are two exceptions:
 2. **Local IT troubleshooting.** You may use GenAI tools to solve IT problems on your own computer,
    such as trouble with Git, GitHub Desktop, Node and npm, VS Code, or other setup issues.
 
-You may not use GenAI to answer quiz questions or to build your assignments or final project.
+You may not use GenAI to answer quiz questions, to build your assignments or final project, or to
+write your discussion posts, your replies, or your answers to my pull request questions.
 
 **Instructor use of AI.** In the interest of transparency: this course's materials, including this
 syllabus, the course outline, reading summaries, lecture notes, assignments, quizzes, and code

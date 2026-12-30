@@ -85,8 +85,9 @@ For how I directed and reviewed that work, and why the rules are different for y
   > semantic HTML/CSS and accessibility issues, and syntax problems, without providing full rewrites
   > of my work, in accordance with COCC academic honesty guidelines."
 
-**Not allowed:** You may not use generative AI to answer quiz questions or to build your assignments
-or final project, in whole or in part. The work you submit must be your own.
+**Not allowed:** You may not use generative AI to answer quiz questions, to build your assignments
+or final project, or to write your discussion posts, replies, or answers to my pull request
+questions, in whole or in part. The work you submit must be your own.
 
 Submitting AI-generated work as your own is a violation of academic honesty under COCC's
 [Student Rights and Responsibilities](https://www.cocc.edu/policies/general-procedures-manual/student/student-rights-and-responsibilities.aspx).

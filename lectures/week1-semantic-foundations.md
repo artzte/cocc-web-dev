@@ -108,5 +108,7 @@ assignment:
     but your live site can't be set up until I have it.
   - **Friday, January 8, 2027 at 11:59 PM:** Quiz 1 on Canvas (3 short essays in your own words, 30
     minutes).
+  - **Friday, January 8, 2027 at 11:59 PM:** Discussion 1 post in Teams, with a reply to a classmate
+    due **Monday, January 11, 2027 at 11:59 PM**.
   - **Friday, January 8, 2027 at 11:59 PM:** Assignment 1b PR targeting `main` with `artzte` tagged
     as reviewer, PR URL pasted on Canvas.
