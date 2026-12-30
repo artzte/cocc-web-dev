@@ -269,6 +269,10 @@ fixtures and DevTools examples go in `examples/`, and reading summaries go in
 `weekly-readings/week-NN.md`. Do not commit generated `.html`, `.pdf`, or `.qti.zip` build outputs
 from Kerplunk.
 
+`modules/start-here/` is the orientation module students see before Week 1. Its numbered pages are
+in Canvas order. It links to `modules/syllabus/syllabus.md` rather than copying it, so check it when
+due dates, course structure, or contact policy change.
+
 ### Quizzes
 
 - Three short-essay questions, all conceptual and all from that week's required readings. Word them
