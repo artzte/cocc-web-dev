@@ -39,17 +39,17 @@ There is no paid textbook. Assigned readings use Google's free
 official Tailwind CSS and Google Search Central documentation, and one Nielsen Norman Group article
 on usability.
 
-| Tool                            | Purpose                                                                       |
-| ------------------------------- | ----------------------------------------------------------------------------- |
-| **VS Code**                     | Code editor (with built-in Git Source Control and integrated terminal)        |
-| **Git + GitHub**                | Version control and PR-based submissions (HTTPS Git in VS Code; GUI optional) |
-| **Node.js (LTS) / npm**         | Running the starter kit, linters, tests, formatter, and build scripts         |
-| **Vite**                        | Local dev server and multi-page production build                              |
-| **Vitest + jsdom**              | Live HTML/DOM/CSS tests via `npm run test:watch` and `npm test`               |
-| **Prettier + HTML/CSS linters** | Consistent formatting and automated markup/stylesheet checks                  |
-| **Tailwind CSS v4**             | Utility-first CSS framework introduced in Week 7 (`@tailwindcss/vite`)        |
-| **AWS CloudFront**              | Course hosting via GitHub Actions (replaces legacy FTP uploads)               |
-| **Browser DevTools + axe**      | Layout inspection, Accessibility Tree, Lighthouse, and performance auditing   |
+| Tool                            | Purpose                                                                     |
+| ------------------------------- | --------------------------------------------------------------------------- |
+| **VS Code**                     | Code editor (with integrated terminal)                                      |
+| **Git + GitHub**                | Version control and PR-based submissions (Git command line over HTTPS)      |
+| **Node.js (LTS) / npm**         | Running the starter kit, linters, tests, formatter, and build scripts       |
+| **Vite**                        | Local dev server and multi-page production build                            |
+| **Vitest + jsdom**              | Live HTML/DOM/CSS tests via `npm run test:watch` and `npm test`             |
+| **Prettier + HTML/CSS linters** | Consistent formatting and automated markup/stylesheet checks                |
+| **Tailwind CSS v4**             | Utility-first CSS framework introduced in Week 7 (`@tailwindcss/vite`)      |
+| **AWS CloudFront**              | Course hosting via GitHub Actions (replaces legacy FTP uploads)             |
+| **Browser DevTools + axe**      | Layout inspection, Accessibility Tree, Lighthouse, and performance auditing |
 
 Students should create a GitHub account using their COCC email and apply for the
 [GitHub Student Developer Pack](https://education.github.com/pack) in Week 1.
@@ -179,8 +179,8 @@ post Friday, January 8; discussion reply Monday, January 11
 - Semantic HTML5 landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`,
   `<footer>`) and clean heading hierarchy
 - Browser DevTools fundamentals: Elements panel, Styles/Computed box model, Device Mode
-- Git & GitHub workflow: repositories, branches, commits, diffs, and Pull Requests (using GitHub
-  Desktop or VS Code Source Control over HTTPS; CLI optional)
+- Git & GitHub workflow: repositories, branches, commits, diffs, and Pull Requests (using the Git
+  command line in VS Code's terminal, over HTTPS)
 - Modern static deployment: GitHub Actions -> CloudFront (how push-to-deploy replaces legacy FTP)
 - Course starter kit: Vite dev server, Prettier formatting, and HTML/CSS linting
 

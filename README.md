@@ -73,9 +73,9 @@ For how I directed and reviewed that work, and why the rules are different for y
 
 **Allowed:**
 
-- **IT problems on your own computer.** You may use generative AI to solve trouble with Git, GitHub
-  Desktop, Node and npm, VS Code, and other setup and environment issues. Getting your tools working
-  isn't what this course is assessing, so don't stay stuck on it.
+- **IT problems on your own computer.** You may use generative AI to solve trouble with Git, Node
+  and npm, VS Code, and other setup and environment issues. Getting your tools working isn't what
+  this course is assessing, so don't stay stuck on it.
 - **AI code and pull request reviews.** You are permitted—and encouraged—to use any AI agent (such
   as GitHub Copilot, Claude, ChatGPT, or Gemini) to review your code or pull requests before
   submitting. Use its feedback to improve your own code; don't have it write or rewrite the code for
@@ -134,11 +134,10 @@ setup steps.
 - [GitHub account](https://github.com/signup) (using your COCC email) +
   [GitHub Education benefits](https://github.com/settings/education/benefits)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Git](https://git-scm.com/downloads) _(used from VS Code's integrated terminal and Source Control
-  panel; on Windows/macOS you are also welcome to use
-  [GitHub Desktop](https://desktop.github.com/download/) for day-to-day commits and branches if you
-  prefer a dedicated GUI)_
-- [Node.js (LTS)](https://nodejs.org/en) _(standard installer for Windows, macOS, or Linux)_
+- [Git](https://git-scm.com/downloads) _(used from the command line in VS Code's integrated
+  terminal; please don't use a separate Git app)_
+- [Node.js (LTS)](https://nodejs.org/en) _([Step 3](#step-3-install-git-and-nodejs) has the quickest
+  way to install Git and Node.js on Windows)_
 - Recent versions of **Chrome** (for DevTools and Lighthouse) plus at least one other browser
   (**Firefox** or **Safari**) for cross-browser checks
 
@@ -165,43 +164,99 @@ Requests.
 6. Submit the link to your repository on Canvas. This is
    [Assignment 1a](modules/week1/week1-assignment-1a-create-repo.md), due Wednesday of Week 1.
 
-## Step 3: Clone Your Repository
+## Step 3: Install Git and Node.js
 
-Open Visual Studio Code first. If VS Code shows a **"Sign in to use GitHub Copilot"** popup or
-banner, close or ignore it—you do not need Copilot in your editor for this class, and cloning your
-repository will prompt VS Code for a Git-only GitHub sign-in on its own. _(If you already use
-Copilot in VS Code for other projects, you do not need to sign out: this repository's
-[`.vscode/settings.json`](.vscode/settings.json) disables Copilot Chat and inline AI suggestions
-automatically while you are working in your course folder.)_
+Install [Visual Studio Code](https://code.visualstudio.com/) first and open it. If you see a **"Sign
+in to use GitHub Copilot"** popup or banner, close or ignore it. You don't need Copilot in your
+editor for this class. _(If you already use Copilot for other projects, you don't need to sign out:
+this repository's [`.vscode/settings.json`](.vscode/settings.json) turns off Copilot Chat and inline
+AI suggestions while you're working in your course folder.)_
 
-Open **VS Code's integrated terminal** (**Terminal -> New Terminal**)—use VS Code's terminal rather
-than macOS Terminal or a standalone Linux shell so HTTPS sign-in opens cleanly in your browser
-without SSH keys or personal access tokens:
+### Windows
+
+1. In VS Code, open a terminal (**Terminal -> New Terminal**) and install Git. Answer `Y` if you're
+   asked to accept any terms, and choose **Yes** when Windows asks for permission to install.
+
+   ```powershell
+   winget install --id Git.Git -e --source winget
+   ```
+
+   When that finishes, install Node.js:
+
+   ```powershell
+   winget install --id OpenJS.NodeJS.LTS -e --source winget
+   ```
+
+   If Windows doesn't recognize `winget`, use the regular installers for
+   [Git](https://git-scm.com/downloads) and [Node.js (LTS)](https://nodejs.org/en), accept their
+   default options, and then continue with step 2. If you're asked for an administrator password you
+   don't have, as on a borrowed or shared computer, contact me.
+
+2. After both finish, close every terminal with its trash-can icon, then close VS Code with **File
+   -> Exit**. Programs that were already open can't find the new tools until they restart.
+3. Reopen VS Code and make Git Bash your default terminal: press **Ctrl+Shift+P**, run **Terminal:
+   Select Default Profile**, and choose **Git Bash**. The commands in this course are written for
+   Bash, and PowerShell's default security settings can block `npm`.
+4. Open a new terminal (**Terminal -> New Terminal**). Its label should say **bash**. If an old
+   **powershell** terminal is still open, close it with its trash-can icon.
+
+### macOS
+
+In VS Code's terminal, run `xcode-select --install` and follow the prompts to install Git. If it
+says the tools are already installed, you have Git. Then install
+[Node.js (LTS)](https://nodejs.org/en), and quit and reopen VS Code.
+
+### Linux
+
+Install Git with your package manager and [Node.js (LTS)](https://nodejs.org/en), then quit and
+reopen VS Code.
+
+### Check Your Installation
+
+In a new VS Code terminal, each of these should print a version number:
+
+```bash
+git --version
+node --version
+npm --version
+```
+
+Node.js needs to be v20.11 or higher. If yours is older, install the current LTS version. On
+Windows, two problems are common:
+
+- **"Running scripts is disabled on this system"** means you're still in PowerShell. Repeat steps 3
+  and 4 above.
+- **"Command not found"** means VS Code didn't fully restart. Use **File -> Exit** and reopen it, or
+  restart your computer.
+
+## Step 4: Clone Your Repository
+
+Use **VS Code's integrated terminal** (**Terminal -> New Terminal**) rather than a separate terminal
+app so HTTPS sign-in opens cleanly in your browser without SSH keys or personal access tokens:
 
 ```bash
 # Configure your name and COCC email for Git commits (one-time setup)
 git config --global user.name "Your Name"
 git config --global user.email "your-cocc-email@cocc.edu"
 
-# Clone your personal course repository
+# Make a course folder in your home folder and move into it
+mkdir -p ~/cis295
+cd ~/cis295
+
+# Clone your repository: copy its HTTPS address from the green Code button on GitHub
 git clone https://github.com/<your-gh-handle>/lastname-cocc-web-dev.git
 ```
 
-Then open the cloned folder in Visual Studio Code (**File -> Open Folder...**) and click **Yes, I
-trust the authors** when VS Code asks whether you trust the folder so the workspace settings take
-effect. _(If you prefer a GUI client, you can also clone with **Clone Git Repository...** on VS
-Code's Welcome screen / Source Control panel, or with
-[GitHub Desktop](https://desktop.github.com/download/) on Windows or macOS.)_
+Keep the folder out of OneDrive, which often includes Desktop and Documents on Windows. Syncing can
+interfere with `npm install`.
 
-## Step 4: Install Node.js (LTS)
+The first time you clone, Git asks you to sign in to GitHub. On Windows, choose **Sign in with your
+browser**. If the terminal seems stuck, look for the sign-in window behind VS Code or in the
+taskbar.
 
-Download and run the **LTS** installer from [nodejs.org](https://nodejs.org/en). Restart VS Code
-after installing, open VS Code's integrated terminal (**Terminal -> New Terminal**), and verify:
-
-```bash
-node --version
-npm --version
-```
+Then open the cloned folder in Visual Studio Code (**File -> Open Folder...**; look for `cis295` in
+your home folder) and click **Yes, I trust the authors** when VS Code asks whether you trust the
+folder so the workspace settings take effect.
 
 ## Step 5: Run the Starter Kit
 
@@ -261,9 +316,8 @@ git commit -m "feat: complete week1 assignment"
 git push -u origin week1
 ```
 
-If you prefer a GUI client (VS Code Source Control or GitHub Desktop), you can perform the Git steps
-there—just always use `npm run weekly:create <week>` (not manual folder copies) to scaffold each
-project folder.
+Always use `npm run weekly:create <week>` (not manual folder copies) to scaffold each project
+folder.
 
 Once pushed, open a Pull Request on GitHub targeting `main`, optionally run an adversarial AI code
 review on your PR first, tag **`artzte`** as reviewer, and submit the PR URL on Canvas. Your
@@ -275,14 +329,13 @@ classmates. For details, see [Student Project Hosting and Deployment](infra/READ
 
 ## Receiving Course Updates
 
-I will periodically add new weekly materials and examples to the course template repository. Even if
-you use a GUI client for day-to-day commits, run these commands in VS Code's integrated terminal
-(GUI clients do not expose pulling selected updates from a second `template` remote):
+I will periodically add new weekly materials and examples to the course template repository. Run
+these commands in VS Code's integrated terminal to pull them into your repository:
 
 ```bash
 # One-time setup: add the course template as a remote
 git remote add template https://github.com/artzte/cocc-web-dev.git
-git config set checkout.defaultRemote origin
+git config checkout.defaultRemote origin
 ```
 
 Whenever new course updates are posted:
@@ -296,7 +349,7 @@ git pull
 git fetch template
 
 # 3. Overwrite template files from the repo root (leaves your projects/ folder intact)
-git checkout template/main -- :/
+git checkout template/main -- .
 
 # 4. Commit the template updates as a single commit
 git commit -m "chore: pull updates from course template"

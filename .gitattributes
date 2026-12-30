@@ -1,5 +1,6 @@
-# Auto-detect text files and normalize line endings
-* text=auto
+# Auto-detect text files and use LF line endings everywhere, including Windows checkouts
+# (Prettier's format check fails on CRLF)
+* text=auto eol=lf
 
 # Shell scripts must always use LF line endings
 *.sh text eol=lf

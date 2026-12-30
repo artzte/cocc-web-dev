@@ -1,4 +1,6 @@
 {
   "chat.disableAIFeatures": true,
-  "editor.inlineSuggest.enabled": false
+  "editor.inlineSuggest.enabled": false,
+  "files.eol": "\n",
+  "terminal.integrated.defaultProfile.windows": "Git Bash"
 }
