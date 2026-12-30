@@ -11,7 +11,8 @@ export class StudentHostingStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props)
 
-    // 1. Private S3 bucket storing each student's built projects under /<student-slug>/<project>/
+    // 1. Private S3 bucket storing each student's built projects under /<student-slug>/<address>/,
+    //    where weekly addresses carry a private code (week1-1a2b3c4d)
     this.bucket = new s3.Bucket(this, 'StudentProjectsBucket', {
       bucketName: `cocc-cis295-projects-${this.account}`,
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
@@ -23,11 +24,11 @@ export class StudentHostingStack extends cdk.Stack {
 
     // 2. CloudFront viewer-request function for student portfolios and multi-page sub-projects:
     //    - "/" -> "/index.html" (class directory)
-    //    - "/404.html", "/jdoe/final/about.html", "/jdoe/week1/assets/main.css" -> served as-is
+    //    - "/404.html", "/jdoe/final/about.html", "/jdoe/week1-1a2b3c4d/assets/main.css" -> served as-is
     //    - "/jdoe" or "/jdoe/" -> 302 redirect to "/jdoe/portfolio/"
-    //    - "/jdoe/week1" (directory without trailing slash) -> 301 redirect to "/jdoe/week1/"
+    //    - "/jdoe/week1-1a2b3c4d" (directory without trailing slash) -> 301 redirect to "/jdoe/week1-1a2b3c4d/"
     //      so relative links (./about.html, ../final/) resolve inside the project directory
-    //    - "/jdoe/week1/" -> "/jdoe/week1/index.html"
+    //    - "/jdoe/week1-1a2b3c4d/" -> "/jdoe/week1-1a2b3c4d/index.html"
     const directoryRouterFunction = new cloudfront.Function(
       this,
       'StudentDirectoryRouterFunction',
@@ -90,7 +91,7 @@ function handler(event) {
     //    A response header covers all files (HTML, CSS, images) without relying on a root
     //    robots.txt disallow (which prevents crawlers from seeing noindex headers).
     //    Students can still author their own per-project robots.txt / sitemap.xml inside
-    //    /<slug>/<project>/ for Week 8 SEO exercises.
+    //    /<slug>/<address>/ for Week 8 SEO exercises.
     const noIndexHeadersPolicy = new cloudfront.ResponseHeadersPolicy(
       this,
       'StudentNoIndexHeadersPolicy',
@@ -171,7 +172,7 @@ function handler(event) {
     new cdk.CfnOutput(this, 'BaseUrl', {
       value: `https://${this.distribution.distributionDomainName}`,
       description:
-        'Base HTTPS URL (append /<student-slug> for portfolio or /<student-slug>/<project>/ for a project)',
+        'Base HTTPS URL (append /<student-slug> for portfolio or /<student-slug>/<address>/ for a project)',
     })
   }
 }

@@ -30,7 +30,7 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -43,6 +43,16 @@ jobs:
           CURRENT_SHA: ${{ github.sha }}
         run: |
           PROJECTS=()
+
+          # Accept "projects/week1/" as well as "week1", so the site address is the same either way
+          INPUT_PROJECT="${INPUT_PROJECT#projects/}"
+          INPUT_PROJECT="${INPUT_PROJECT%/}"
+          case "$INPUT_PROJECT" in
+            */* | . | ..)
+              echo "::error::Enter just the project folder name, such as week1."
+              exit 1
+              ;;
+          esac
 
           if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_PROJECT" ]; then
             if [ -f "projects/${INPUT_PROJECT}/package.json" ]; then
@@ -70,20 +80,30 @@ jobs:
           if [ "${#PROJECTS[@]}" -eq 0 ]; then
             echo "No deployable projects found under projects/; skipping."
             echo "has_projects=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Nothing was published"
+              echo "This run found no new or changed projects on the \`${GITHUB_REF_NAME}\` branch. If you expected one, check that its folder under \`projects/\` is committed and pushed to this branch."
+            } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "has_projects=true" >> "$GITHUB_OUTPUT"
             echo "projects=${PROJECTS[*]}" >> "$GITHUB_OUTPUT"
             echo "Target projects: ${PROJECTS[*]}"
           fi
 
-      - name: Determine student slug
+      # The portfolio and final project deploy to plain addresses (/<slug>/portfolio/). Every other
+      # project gets a short code (/<slug>/week1-1a2b3c4d/) so classmates can't guess the address.
+      # The code comes from LINK_KEY and the project name, so it stays the same on every deploy.
+      - name: Determine site addresses
         if: steps.discover.outputs.has_projects == 'true'
-        id: slug
+        id: site
         env:
-          SECRET_SLUG: ${{ secrets.STUDENT_SLUG }}
+          PROJECTS: ${{ steps.discover.outputs.projects }}
+          # A variable, not a secret: GitHub replaces secrets with *** in the summary links
+          ASSIGNED_SLUG: ${{ vars.STUDENT_SLUG }}
+          LINK_KEY: ${{ secrets.LINK_KEY }}
         run: |
-          if [ -n "$SECRET_SLUG" ]; then
-            SLUG="$SECRET_SLUG"
+          if [ -n "$ASSIGNED_SLUG" ]; then
+            SLUG="$ASSIGNED_SLUG"
           else
             REPO_NAME="${GITHUB_REPOSITORY#*/}"
             SLUG="${REPO_NAME%-cocc-web-dev}"
@@ -92,19 +112,43 @@ jobs:
           echo "student_slug=$SLUG" >> "$GITHUB_OUTPUT"
           echo "Deploying under student prefix: /$SLUG/"
 
+          TARGETS=()
+          for project in $PROJECTS; do
+            case "$project" in
+              portfolio | final)
+                TARGETS+=("${project}=${project}")
+                ;;
+              *)
+                if [ -n "$LINK_KEY" ]; then
+                  CODE="$(printf '%s' "$project" | openssl dgst -sha256 -hmac "$LINK_KEY" | awk '{ print substr($NF, 1, 8) }')"
+                  TARGETS+=("${project}=${project}-${CODE}")
+                elif [ "$HAS_AWS_SECRETS" = "true" ]; then
+                  echo "::error::The LINK_KEY secret is missing, so ${project} can't be given its private address. Ask your instructor to re-issue your deployment credentials."
+                  exit 1
+                else
+                  # Checks only; nothing is published without AWS credentials
+                  TARGETS+=("${project}=${project}")
+                fi
+                ;;
+            esac
+          done
+          echo "targets=${TARGETS[*]}" >> "$GITHUB_OUTPUT"
+
       - name: Set up Node.js
         if: steps.discover.outputs.has_projects == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - name: Install, check, and build target projects
         if: steps.discover.outputs.has_projects == 'true'
         env:
-          PROJECTS: ${{ steps.discover.outputs.projects }}
-          STUDENT_SLUG: ${{ steps.slug.outputs.student_slug }}
+          TARGETS: ${{ steps.site.outputs.targets }}
+          STUDENT_SLUG: ${{ steps.site.outputs.student_slug }}
         run: |
-          for project in $PROJECTS; do
+          for target in $TARGETS; do
+            project="${target%%=*}"
+            site_path="${target#*=}"
             echo "::group::Build & check projects/${project}"
             (
               cd "projects/${project}"
@@ -112,14 +156,14 @@ jobs:
               npm run lint
               npm run format:check
               npm test
-              npx vite build --base="/${STUDENT_SLUG}/${project}/"
+              npx vite build --base="/${STUDENT_SLUG}/${site_path}/"
             )
             echo "::endgroup::"
           done
 
       - name: Configure AWS credentials
         if: steps.discover.outputs.has_projects == 'true' && env.HAS_AWS_SECRETS == 'true'
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -128,12 +172,14 @@ jobs:
       - name: Sync built projects to S3
         if: steps.discover.outputs.has_projects == 'true' && env.HAS_AWS_SECRETS == 'true'
         env:
-          PROJECTS: ${{ steps.discover.outputs.projects }}
-          STUDENT_SLUG: ${{ steps.slug.outputs.student_slug }}
+          TARGETS: ${{ steps.site.outputs.targets }}
+          STUDENT_SLUG: ${{ steps.site.outputs.student_slug }}
         run: |
           echo "### Deployed CIS 295 Projects" >> "$GITHUB_STEP_SUMMARY"
-          for project in $PROJECTS; do
-            S3_TARGET="s3://${S3_BUCKET}/${STUDENT_SLUG}/${project}/"
+          for target in $TARGETS; do
+            project="${target%%=*}"
+            site_path="${target#*=}"
+            S3_TARGET="s3://${S3_BUCKET}/${STUDENT_SLUG}/${site_path}/"
             echo "==> Syncing projects/${project}/dist/ -> ${S3_TARGET}"
 
             # Upload content-hashed bundle files under assets/ (cached long-term at CloudFront edge)
@@ -149,11 +195,15 @@ jobs:
               --cache-control "no-cache, no-store, must-revalidate" \
               --delete
 
-            URL="https://${CLOUDFRONT_DOMAIN}/${STUDENT_SLUG}/${project}/"
+            URL="https://${CLOUDFRONT_DOMAIN}/${STUDENT_SLUG}/${site_path}/"
             echo "- **${project}:** [${URL}](${URL}) (\`${S3_TARGET}\`)" >> "$GITHUB_STEP_SUMMARY"
           done
 
       - name: Notice when AWS secrets are not yet configured
         if: steps.discover.outputs.has_projects == 'true' && env.HAS_AWS_SECRETS != 'true'
         run: |
+          {
+            echo "### Checks passed, but nothing was published"
+            echo "Your deployment credentials haven't been added to this repository yet. Once they are, use **Run workflow** to publish this branch."
+          } >> "$GITHUB_STEP_SUMMARY"
           echo "AWS deployment secrets are not configured on this repository yet; checks and builds passed, skipping S3 upload."

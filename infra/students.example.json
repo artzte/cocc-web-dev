@@ -1,12 +1,10 @@
 [
   {
     "slug": "artzt",
-    "repo": "instructor-gh/artzt-cocc-web-dev",
-    "title": "Deschutes Trail Coffee"
+    "repo": "instructor-gh/artzt-cocc-web-dev"
   },
   {
     "slug": "jdoe",
-    "repo": "jdoe-gh/jdoe-cocc-web-dev",
-    "title": "High Desert Bike & Ski Works"
+    "repo": "jdoe-gh/jdoe-cocc-web-dev"
   }
 ]

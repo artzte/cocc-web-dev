@@ -75,8 +75,8 @@ By the end of this module you will be able to:
      11, 2027 at 11:59 PM**.
 6. **Assignment 1b — Setup & Semantic Refactor**:
    - Complete [Week 1 Assignment 1b: Semantic Refactor](week1-assignment-semantic-refactor.md),
-     verify with `npm run check`, and submit your GitHub PR URL on Canvas (tagging **artzte** as
-     reviewer). Due **Friday, January 8, 2027 at 11:59 PM**.
+     verify with `npm run check`, and submit your GitHub PR URL and deployed address on Canvas
+     (tagging **artzte** as reviewer). Due **Friday, January 8, 2027 at 11:59 PM**.
 
 ---
 

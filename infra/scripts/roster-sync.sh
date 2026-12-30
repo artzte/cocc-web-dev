@@ -11,7 +11,8 @@
 #
 # --provision calls issue-student-token.sh --push-secret for each roster slug with no IAM user,
 # and re-issues (with --rotate) any student whose provisioning is incomplete: no inline policy,
-# no access key, missing repo secrets, or repo secrets older than the newest access key.
+# no access key, no LinkKey tag, missing repo secrets, repo secrets older than the newest access
+# key, or a STUDENT_SLUG variable that is missing or doesn't match the roster.
 # --prune deletes IAM users whose slug is no longer in the roster.
 # --teardown deletes every cocc-cis295-student-* IAM user (end of term).
 # --purge-files also removes the deleted students' s3://<bucket>/<slug>/ folders and
@@ -137,7 +138,7 @@ provisioning_status() {
   local slug="$1"
   local iam_user="${USER_PREFIX}${slug}"
   local policy_name="Cis295StudentDeploy-${slug}"
-  local repo newest_key secrets secret_name secret_updated
+  local repo newest_key link_key secrets slug_variable secret_name secret_updated
 
   if ! aws iam get-user-policy --user-name "$iam_user" --policy-name "$policy_name" \
     --profile "$AWS_PROFILE" >/dev/null 2>&1; then
@@ -152,6 +153,14 @@ provisioning_status() {
     return
   fi
 
+  # Without the tag, the next --rotate would create a new key and change the student's addresses
+  link_key="$(aws iam list-user-tags --user-name "$iam_user" --profile "$AWS_PROFILE" \
+    --query "Tags[?Key=='LinkKey'].Value" --output text)"
+  if [[ -z "$link_key" || "$link_key" == "None" ]]; then
+    echo "no LinkKey tag (re-issuing creates a new one and changes the weekly addresses)"
+    return
+  fi
+
   repo="$(node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" get "$slug" repo)"
   if ! secrets="$(gh secret list --repo "$repo" --json name,updatedAt \
     --jq '.[] | "\(.name) \(.updatedAt)"' 2>/dev/null)"; then
@@ -159,18 +168,28 @@ provisioning_status() {
     return
   fi
 
-  for secret_name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY STUDENT_SLUG; do
+  for secret_name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY LINK_KEY; do
     secret_updated="$(printf '%s\n' "$secrets" | awk -v name="$secret_name" '$1 == name { print $2 }')"
     if [[ -z "$secret_updated" ]]; then
       echo "secret $secret_name missing on $repo"
       return
     fi
-    # the key secrets must have been pushed after the newest key was minted
-    if [[ "$secret_name" != "STUDENT_SLUG" && "$(to_epoch "$secret_updated")" -lt "$(to_epoch "$newest_key")" ]]; then
+    # every secret is pushed after the newest key is minted
+    if [[ "$(to_epoch "$secret_updated")" -lt "$(to_epoch "$newest_key")" ]]; then
       echo "secret $secret_name on $repo is older than the newest access key"
       return
     fi
   done
+
+  if ! slug_variable="$(gh variable list --repo "$repo" --json name,value \
+    --jq '.[] | select(.name == "STUDENT_SLUG") | .value' 2>/dev/null)"; then
+    echo "cannot read variables on $repo"
+    return
+  fi
+  if [[ "$slug_variable" != "$slug" ]]; then
+    echo "variable STUDENT_SLUG on $repo is '${slug_variable:-<not set>}', expected '$slug'"
+    return
+  fi
 
   echo "ok"
 }
