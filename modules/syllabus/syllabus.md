@@ -140,6 +140,10 @@ Additionally, you will need:
 ### Due Dates for Major Graded Work
 
 - Weekly quizzes and assignments are due **Friday at 11:59 PM** of their own week.
+- Each quiz has three short-essay questions about that week's reading.
+- You have **30 minutes** for a quiz once you start it. Friday is the due date, not a cutoff: if you
+  start late Friday night, you still get your full 30 minutes. If you have an approved accommodation
+  for extended time, let me know in Week 1 so I can set it up in Canvas.
 - Weekly discussions (Weeks 1–9) have two deadlines: your post is due **Friday at 11:59 PM**, and
   your reply to a classmate is due the following **Monday at 11:59 PM**. Your Week 2 reply is due
   **Tuesday, January 19** instead, because of MLK Day.

@@ -85,7 +85,7 @@ clone via HTTPS (no SSH key or WSL setup required), and run `npm install`.
 
 | Component                                              | Weight |
 | ------------------------------------------------------ | ------ |
-| Weekly Quizzes (10 × 5 short-essay items)              | 15%    |
+| Weekly Quizzes (10 × 3 short-essay items)              | 15%    |
 | Weekly Assignments (9 assignments; Week 9 is bye week) | 35%    |
 | Weekly Discussions (9, in Weeks 1–9)                   | 10%    |
 | Final Project (4 equal milestones)                     | 40%    |
@@ -93,6 +93,7 @@ clone via HTTPS (no SSH key or WSL setup required), and run `npm install`.
 - There is **no midterm exam and no final exam**.
 - Weekly quizzes and assignments are due **Friday at 11:59 PM** of their own week. The one exception
   is Assignment 1a, the course repository link, which is due **Wednesday, January 6 at 11:59 PM**.
+- **Each quiz has three short-essay questions about the week's reading and a 30-minute time limit.**
 - **Weekly discussions (Weeks 1–9)** happen in the class Teams channel. Each student posts about
   something they learned, with an example from their own work, by **Friday at 11:59 PM**, and
   replies to a classmate by the following **Monday at 11:59 PM** (Tuesday, January 19 for Week 2,
@@ -198,8 +199,11 @@ worth zero points. Everything happens in the browser.
   semantic HTML with proper landmarks and heading hierarchy.
 - Open a Pull Request with `artzte` as reviewer and verify the live CloudFront deploy URL.
 
-**Quiz 1:** Semantic landmarks vs. generic `<div>`s, heading outline rules, Git branch/PR workflow,
-push-to-deploy vs. FTP, and what a linter checks.
+**Quiz 1:**
+
+- Why semantic landmarks matter even when a page of `<div>`s looks the same
+- Why `<article>` fits a self-contained item better than `<section>`
+- What goes wrong when `<html lang>` names the wrong language
 
 ---
 
@@ -238,8 +242,11 @@ push-to-deploy vs. FTP, and what a linter checks.
 a layered architecture (`@layer`) using CSS custom property design tokens, native nesting, fluid
 `clamp()` typography, and automatic light/dark mode support.
 
-**Quiz 2:** Cascade layers (`@layer`), one reason a team might still use a tool like PostCSS or
-Sass, native CSS nesting pitfalls, fluid typography with `clamp()`, and logical properties.
+**Quiz 2:**
+
+- Why a single class in a later `@layer` beats an ID in an earlier one
+- Why `clamp()` is safer than sizing a heading with `vw` alone
+- One reason a team might still use a tool like PostCSS or Sass
 
 ---
 
@@ -280,8 +287,11 @@ two with one `@media` breakpoint, Flexbox for internal card alignment, a reusabl
 styled with `@container` that adapts cleanly in both a wide main column and a narrow sidebar, and
 responsive `<picture>` hero imagery.
 
-**Quiz 3:** When to choose Grid vs. Flexbox, `auto-fit` vs. `auto-fill`, Container Queries vs. Media
-Queries, `subgrid` use cases, and how `srcset`/`sizes` helps mobile users.
+**Quiz 3:**
+
+- When a layout calls for Grid rather than Flexbox
+- Why a card used in both a wide column and a narrow sidebar needs a container query
+- Why breakpoints should come from the content rather than popular device sizes
 
 ---
 
@@ -292,16 +302,18 @@ Queries, `subgrid` use cases, and how `srcset`/`sizes` helps mobile users.
 **Reading:**
 
 - [Nielsen Norman Group: Usability 101: Introduction to Usability](https://www.nngroup.com/articles/usability-101-introduction-to-usability/)
-- [web.dev Learn Accessibility: Content Structure](https://web.dev/learn/accessibility/structure)
 - [web.dev Learn Accessibility: ARIA and HTML](https://web.dev/learn/accessibility/aria-html)
 - [web.dev Learn Accessibility: Focus](https://web.dev/learn/accessibility/focus)
 - [web.dev Learn Accessibility: Color and Contrast](https://web.dev/learn/accessibility/color-contrast)
 - [web.dev Learn Accessibility: Animation and Motion](https://web.dev/learn/accessibility/motion)
-- [web.dev Learn Accessibility: Automated Testing](https://web.dev/learn/accessibility/test-automated)
 - [web.dev Learn Accessibility: Manual Testing](https://web.dev/learn/accessibility/test-manual)
 - [web.dev Learn Forms: How to Test Forms for Usability](https://web.dev/learn/forms/usability-testing)
   _(the same steps work for any page, so apply them to your landing page; the analytics and A/B
   testing sections are optional)_
+- _Optional:_
+  [web.dev Learn Accessibility: Content Structure](https://web.dev/learn/accessibility/structure)
+- _Optional:_
+  [web.dev Learn Accessibility: Automated Testing](https://web.dev/learn/accessibility/test-automated)
 
 **Topics:**
 
@@ -322,16 +334,24 @@ Queries, `subgrid` use cases, and how `srcset`/`sizes` helps mobile users.
   keyboard testing
 
 **Assignment 4:** Audit and remediate an intentionally broken business landing page
-(`examples/week4/`). Fix landmark structure, heading skips, keyboard traps, focus indicators, color
-contrast, image alt text, and reduced-motion behavior until axe DevTools reports zero critical
-issues and keyboard navigation works end-to-end. The page also has two or three planted usability
-problems, such as vague button labels and buried contact details, to find and fix. Then watch one
-person (a classmate, friend, or family member is fine) try one task on your fixed page for about 10
-minutes. In your PR description, summarize the key issues you found and fixed, what you saw during
-the test, and one change you made because of it.
+(`examples/week4/`). The page has seven planted problems, and its landmarks and headings are already
+correct:
 
-**Quiz 4:** First rule of ARIA, how a page can be accessible but still hard to use, informative vs.
-decorative `alt` attributes, why automated tools alone aren't enough, and `prefers-reduced-motion`.
+- **Five accessibility problems:** a clickable `<div>` that should be a `<button>`, a missing focus
+  indicator, low color contrast, missing or unhelpful image alt text, and an animation that ignores
+  `prefers-reduced-motion`.
+- **Two usability problems:** vague button labels and buried contact details.
+
+Fix them until axe DevTools reports zero critical issues and keyboard navigation works end-to-end.
+Then watch one person (a classmate, friend, or family member is fine) try one task on your fixed
+page for about 10 minutes. In your PR description, summarize the key issues you found and fixed,
+what you saw during the test, and one change you made because of it.
+
+**Quiz 4:**
+
+- How a page can be accessible but still hard to use
+- Why a real `<button>` beats `role="button"` on another element
+- Why a page that passes an automated scan still needs manual testing
 
 **Final Project Milestone 1 — Proposal due (Friday, Jan 29):** Open a PR adding
 `projects/final/README.md` with your business/organization concept, target audience, site map (≥4
@@ -383,9 +403,11 @@ accessible breadcrumbs, bookmarkable section fragment links (`#...`) or `GET` fi
 that work cleanly with the browser Back button, a multi-column footer sitemap, and an FAQ accordion
 using `<details name="...">`.
 
-**Quiz 5:** How the browser history stack and Back button work with links/query params/hashes, why
-bookmarkable views matter, why native `<dialog>` beats a custom `<div>` modal, Popover API vs. modal
-`<dialog>`, and `aria-current="page"`.
+**Quiz 5:**
+
+- What a modal `<dialog>` does to the rest of the page that a popover doesn't
+- What a visitor loses when a breadcrumb leaves out `aria-current="page"`
+- What someone sees when they open a bookmarked link that ends in `#hours`
 
 ---
 
@@ -432,9 +454,11 @@ helper text, and keyboard/screen-reader-friendly feedback.
   they find the form from the provided homepage, and can they submit it successfully? Note what you
   saw and one change you made in your PR description.
 
-**Quiz 6:** Why placeholders are not labels, `<fieldset>`/`<legend>` purpose, `:user-invalid` vs.
-`:invalid`, how `inputmode` and `autocomplete` improve mobile UX, and linking helper/error text with
-`aria-describedby`.
+**Quiz 6:**
+
+- Why a placeholder can't stand in for a label
+- What goes wrong for visitors when a checkout form has no `autocomplete` values
+- Why an error message needs to be linked to its field with `aria-describedby`
 
 ---
 
@@ -448,7 +472,7 @@ helper text, and keyboard/screen-reader-friendly feedback.
 - [Tailwind CSS Documentation: Responsive Design](https://tailwindcss.com/docs/responsive-design)
 - [Tailwind CSS Documentation: Theme Variables](https://tailwindcss.com/docs/theme)
 - [MDN: Using Custom Elements](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements)
-  _(conceptual overview for reusable headers/footers)_
+  _(optional; conceptual overview for reusable headers/footers)_
 
 **Topics:**
 
@@ -462,14 +486,16 @@ helper text, and keyboard/screen-reader-friendly feedback.
 - Deciding when a CSS framework helps vs. when native CSS is cleaner (Tailwind is for the Week 7
   assignment only; the Final Project uses native browser CSS)
 
-**Assignment 7:** Build a responsive business pricing and services page (content fixture in
-`examples/week7/`) using Tailwind CSS v4 configured with custom brand tokens in `@theme`, responsive
-grid/flex utilities, dark mode support, and accessible focus states. This week's provided tests
-replace the starter test, which expects `@layer` in your stylesheet.
+**Assignment 7:** Build a responsive business pricing page (content fixture in `examples/week7/`)
+using Tailwind CSS v4 configured with custom brand tokens in `@theme`, responsive grid/flex
+utilities, dark mode support, and accessible focus states. This week's provided tests replace the
+starter test, which expects `@layer` in your stylesheet.
 
-**Quiz 7:** Utility-first CSS vs. semantic class CSS (one tradeoff of each), how Tailwind v4
-`@theme` relates to CSS custom properties, why copy-pasting headers across 10 HTML files breaks down
-on large sites, and when you would skip a framework in favor of plain CSS.
+**Quiz 7:**
+
+- Why removing a utility class is less risky than editing a shared CSS class
+- When to define a value in `@theme` instead of `:root`
+- Why `sm:text-center` doesn't center text on a phone
 
 **Final Project Milestone 2 — Design Document due (Friday, Feb 19):** Open a PR updating
 `projects/final/README.md` with mobile and desktop wireframes (hand-drawn photos are fine), color
@@ -519,9 +545,11 @@ scores to 90+ across Performance, Accessibility, Best Practices, and SEO.
   `projects/week8/lighthouse-screenshot.png`, next to `index.html` (not in `public/`), so it is part
   of your PR.
 
-**Quiz 8:** What LCP and CLS measure, why `loading="lazy"` should not go on the hero image, what
-JSON-LD structured data tells search engines, the role of `robots.txt` vs. `sitemap.xml`, and one
-reason semantic HTML helps SEO.
+**Quiz 8:**
+
+- Why `loading="lazy"` should not go on the hero image
+- What's wasteful about sending a phone the same large image as a desktop
+- Why giving every page the same `<title>` hurts a site in search results
 
 ---
 
@@ -563,10 +591,11 @@ study during catch-up week.
   build), cross-browser verification (Chromium + Firefox/Safari), and reviewing Git diffs (including
   evaluating AI code review feedback) before submitting
 
-**Quiz 9:** What automated CI checks catch before deployment, why hashed assets and HTML use
-different `Cache-Control` strategies, core cloud static-hosting building blocks (private object
-storage + CDN + IaC + scoped secrets) and when to choose a managed static host, how DNS/HTTPS work,
-and pre-launch accessibility/Lighthouse and PR diff checks.
+**Quiz 9:**
+
+- Why a business needs both hosting and a domain name
+- One advantage of publishing from a GitHub repository over uploading files with SFTP
+- Why a web-based editor like CodePen is a poor home for a business website
 
 **Final Project Milestone 3 — Initial Structure (Test Deployment) due (Friday, Mar 5):** Scaffold
 `projects/final` with your multi-page navigation shell, design tokens, and at least 2 pages visibly
@@ -597,9 +626,11 @@ Portfolio** showcasing at least three projects from this course (including a fea
 to your live Final Project), brief technical case-study notes for each project, an accessible about
 and contact section, responsive layout, and Lighthouse scores of 90+ on your local production build.
 
-**Quiz 10:** What belongs in a technical project case study beyond a screenshot, showcasing
-accessibility and performance work effectively, clean repository READMEs, and final pre-submission
-verification.
+**Quiz 10:**
+
+- Why hiding navigation behind a toggle button should be a last resort
+- Why a menu button needs a text label, not just an icon
+- How a swipeable row can show visitors that there's more to see
 
 ---
 

@@ -106,7 +106,8 @@ assignment:
 - Remind students of Week 1 due dates:
   - **Wednesday, January 6, 2027 at 11:59 PM:** Assignment 1a, your repo link on Canvas. No points,
     but your live site can't be set up until I have it.
-  - **Friday, January 8, 2027 at 11:59 PM:** Quiz 1 on Canvas (5 short essays in your own words).
+  - **Friday, January 8, 2027 at 11:59 PM:** Quiz 1 on Canvas (3 short essays in your own words, 30
+    minutes).
   - **Friday, January 8, 2027 at 11:59 PM:** Discussion 1 post in Teams, with a reply to a classmate
     due **Monday, January 11, 2027 at 11:59 PM**.
   - **Friday, January 8, 2027 at 11:59 PM:** Assignment 1b PR targeting `main` with `artzte` tagged

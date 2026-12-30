@@ -265,12 +265,19 @@ from Kerplunk.
 
 ### Quizzes
 
-- Five short-essay questions. Each asks for **one thing**: one definition, one comparison, or one
-  explanation in the student's own words.
+- Three short-essay questions, all conceptual and all from that week's required readings. Word them
+  as short "why" or "what would happen if" situations rather than definitions.
+- Don't ask about the student's own project code. The weekly Teams discussion covers that.
+- Each question asks for **one thing**: one definition, one comparison, or one explanation in the
+  student's own words.
 - Do not stack sub-questions. If a reading lists several items, ask for **one**.
 - Avoid trivia and predict-the-output puzzles; point students back to the linked reading ("as
   discussed in [reading link]").
-- At most one question per quiz should reference the assignment, focusing on the concept behind it.
+- Never base a question on an optional reading, and check that the linked reading covers the
+  concept.
+- Canvas time limit: 30 minutes. Set the due date to Friday at 11:59 PM, but set **Available Until**
+  to the late-work cutoff (Sunday, March 14 at 11:59 PM). Canvas submits a quiz automatically at
+  Available Until, even if the student has time left.
 
 ### Discussions
 
