@@ -218,6 +218,8 @@ examples, docs):
 - **Grading weights:** Weekly Quizzes 15% (10 short-essay quizzes), Weekly Assignments 35% (9 weekly
   assignments across the term), Weekly Discussions 10% (Weeks 1–9), Final Project 40% (4 equal
   milestones). No midterm or final exam.
+- **Canvas setup:** `canvas-setup.md` holds the instructor's Canvas settings. Update it when grade
+  weights, dropped grades, due dates, or quiz settings change.
 - **Due dates:** Quizzes and weekly assignments are due Friday at 11:59 PM of their own week (the
   only exception is Assignment 1a). The instructor publishes each new week's module by 11:59 PM the
   Friday before.
