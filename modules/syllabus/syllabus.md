@@ -83,9 +83,8 @@ Additionally, you will need:
   [GitHub Education benefits](https://github.com/settings/education/benefits) using your COCC email
   early in Week 1. For digital accessibility information, see
   [GitHub Education accessibility conformance](https://accessibility.github.com/conformance/github-education/).
-- [Git](https://git-scm.com/downloads) used from VS Code's integrated terminal or Source Control
-  panel (Windows/macOS students may also use [GitHub Desktop](https://desktop.github.com/download/)
-  for day-to-day Git actions if preferred; Week 1 includes a setup walkthrough video).
+- [Git](https://git-scm.com/downloads) used from the command line in VS Code's integrated terminal
+  (Week 1 includes a setup walkthrough video). Please don't use a separate Git app.
 
 ## Technology Assistance
 
@@ -237,7 +236,7 @@ There are two exceptions:
    > rewrites of my work, in accordance with COCC academic honesty guidelines."
 
 2. **Local IT troubleshooting.** You may use GenAI tools to solve IT problems on your own computer,
-   such as trouble with Git, GitHub Desktop, Node and npm, VS Code, or other setup issues.
+   such as trouble with Git, Node and npm, VS Code, or other setup issues.
 
 You may not use GenAI to answer quiz questions, to build your assignments or final project, or to
 write your discussion posts, your replies, or your answers to my pull request questions.

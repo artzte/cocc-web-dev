@@ -134,10 +134,8 @@ setup steps.
 - [GitHub account](https://github.com/signup) (using your COCC email) +
   [GitHub Education benefits](https://github.com/settings/education/benefits)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Git](https://git-scm.com/downloads) _(used from VS Code's integrated terminal and Source Control
-  panel; on Windows/macOS you are also welcome to use
-  [GitHub Desktop](https://desktop.github.com/download/) for day-to-day commits and branches if you
-  prefer a dedicated GUI)_
+- [Git](https://git-scm.com/downloads) _(used from the command line in VS Code's integrated
+  terminal; please don't use a separate Git app)_
 - [Node.js (LTS)](https://nodejs.org/en) _([Step 3](#step-3-install-git-and-nodejs) has the quickest
   way to install Git and Node.js on Windows)_
 - Recent versions of **Chrome** (for DevTools and Lighthouse) plus at least one other browser
@@ -228,9 +226,7 @@ git clone https://github.com/<your-gh-handle>/lastname-cocc-web-dev.git
 
 Then open the cloned folder in Visual Studio Code (**File -> Open Folder...**) and click **Yes, I
 trust the authors** when VS Code asks whether you trust the folder so the workspace settings take
-effect. _(If you prefer a GUI client, you can also clone with **Clone Git Repository...** on VS
-Code's Welcome screen / Source Control panel, or with
-[GitHub Desktop](https://desktop.github.com/download/) on Windows or macOS.)_
+effect.
 
 ## Step 5: Run the Starter Kit
 
@@ -290,9 +286,8 @@ git commit -m "feat: complete week1 assignment"
 git push -u origin week1
 ```
 
-If you prefer a GUI client (VS Code Source Control or GitHub Desktop), you can perform the Git steps
-there—just always use `npm run weekly:create <week>` (not manual folder copies) to scaffold each
-project folder.
+Always use `npm run weekly:create <week>` (not manual folder copies) to scaffold each project
+folder.
 
 Once pushed, open a Pull Request on GitHub targeting `main`, optionally run an adversarial AI code
 review on your PR first, tag **`artzte`** as reviewer, and submit the PR URL on Canvas. Your
@@ -302,9 +297,8 @@ is published. For details, see [Student Project Hosting and Deployment](infra/RE
 
 ## Receiving Course Updates
 
-I will periodically add new weekly materials and examples to the course template repository. Even if
-you use a GUI client for day-to-day commits, run these commands in VS Code's integrated terminal
-(GUI clients do not expose pulling selected updates from a second `template` remote):
+I will periodically add new weekly materials and examples to the course template repository. Run
+these commands in VS Code's integrated terminal to pull them into your repository:
 
 ```bash
 # One-time setup: add the course template as a remote
