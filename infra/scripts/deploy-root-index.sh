@@ -104,7 +104,7 @@ trap 'rm -f "$INDEX_FILE"' EXIT
 echo "==> Rendering root index from roster '$ROSTER_FILE'..."
 node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" validate
 node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" render-index "$TEMPLATE_FILE" >"$INDEX_FILE"
-PROJECT_SLUGS="$(node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" slugs | tr '\n' ' ')"
+PORTFOLIO_SLUGS="$(node "$SCRIPT_DIR/roster.mjs" "$ROSTER_FILE" slugs | tr '\n' ' ')"
 
 echo "==> Querying CloudFormation stack '$STACK_NAME' (profile: $AWS_PROFILE)..."
 STACK_OUTPUTS="$(aws cloudformation describe-stacks \
@@ -136,7 +136,7 @@ DRY RUN — Root Index Deployment
 ================================================================================
 Template:                    ${TEMPLATE_FILE}
 Roster:                      ${ROSTER_FILE}
-Listed Projects:             ${PROJECT_SLUGS}
+Listed Portfolios:           ${PORTFOLIO_SLUGS}
 S3 Destination:              s3://${BUCKET_NAME}/index.html
 CloudFront Distribution ID:  ${DISTRIBUTION_ID}
 Live Root URL:               ${BASE_URL}/

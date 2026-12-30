@@ -25,11 +25,7 @@ describe('portfolio sanity check', () => {
     ).toBe(1)
   })
 
-  it('links to weekly projects and the final project', () => {
-    expect(
-      document.querySelector('a[href="../week1/"]'),
-      'portfolio links to ../week1/',
-    ).not.toBeNull()
+  it('links to the final project', () => {
     expect(
       document.querySelector('a[href="../final/"]'),
       'portfolio links to ../final/',

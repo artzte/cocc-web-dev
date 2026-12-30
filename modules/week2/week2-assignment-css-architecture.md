@@ -9,8 +9,8 @@ hardcoded hex colors, `#main-content` ID selectors creating specificity fights, 
 to override earlier rules, brittle fixed-pixel typography with manual breakpoint jumps, physical
 margin/padding properties, and zero dark-mode support.
 
-Submit the URL of your Pull Request adding your completed `projects/week2` folder on Canvas, and tag
-**artzte** as a reviewer on GitHub.
+On Canvas, submit the URL of your Pull Request adding your completed `projects/week2` folder and the
+address of your deployed `week2` page. Tag **artzte** as a reviewer on GitHub.
 
 ---
 
@@ -175,6 +175,6 @@ git push -u origin week2
 Open a Pull Request on GitHub targeting `main`, optionally run an adversarial AI code review on your
 PR first (see the suggested prompt in the
 [syllabus](../syllabus/syllabus.md#artificial-intelligence-policy)), tag **artzte** as reviewer, and
-submit the PR URL on Canvas.
+submit the PR URL on Canvas, along with your `week2` address from the deploy run's **Summary** tab.
 
 **Deadline:** Friday, January 15, 2027 at 11:59 PM.

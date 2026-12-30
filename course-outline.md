@@ -197,7 +197,8 @@ worth zero points. Everything happens in the browser.
 - Set up your starter portfolio page.
 - Refactor a provided "div soup" business homepage fixture (`examples/week1/`) into clean, valid
   semantic HTML with proper landmarks and heading hierarchy.
-- Open a Pull Request with `artzte` as reviewer and verify the live CloudFront deploy URL.
+- Open a Pull Request with `artzte` as reviewer and verify the live CloudFront deploy URL. Weekly
+  addresses include a private code, and you submit yours on Canvas with the PR link.
 
 **Quiz 1:**
 
@@ -623,8 +624,9 @@ Canvas.
 
 **Assignment 9 (Web Developer Portfolio):** Build and deploy your personal **Web Developer
 Portfolio** showcasing at least three projects from this course (including a featured card linking
-to your live Final Project), brief technical case-study notes for each project, an accessible about
-and contact section, responsive layout, and Lighthouse scores of 90+ on your local production build.
+to your live Final Project, with weekly projects linked by their full private addresses), brief
+technical case-study notes for each project, an accessible about and contact section, responsive
+layout, and Lighthouse scores of 90+ on your local production build.
 
 **Quiz 10:**
 

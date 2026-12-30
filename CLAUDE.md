@@ -202,6 +202,10 @@ examples, docs):
   DOM/HTML/CSS tests via `npm run test:watch`
 - **Prettier** (consistent formatting) + lightweight HTML/CSS linting (`html-validate`, `stylelint`)
 - **GitHub Actions -> AWS CloudFront** course hosting (live preview URL for every student)
+- **Private weekly addresses:** Weekly projects deploy to `/<slug>/weekN-<code>/`, with a different
+  code per project; portfolio and final use plain addresses. The class homepage links only to
+  portfolios. Never print or link a guessable weekly address, and don't have students link weekly
+  work from their portfolio before Assignment 9 (Week 10).
 - **Tailwind CSS v4** (`@tailwindcss/vite`) introduced in Week 7; pure modern native CSS in Weeks
   1–6
 - Standard scripts from Day 1: `npm run dev`, `npm run test:watch`, `npm test`, `npm run build`,
@@ -305,8 +309,9 @@ from Kerplunk.
   create a branch, scaffold via `npm run weekly:create weekN` (preferred; never tell students to
   manually copy `starter/`), run `npm run dev` alongside `npm run test:watch` (in a second terminal
   tab so tests update live as students make changes), run `npm run format` and `npm run check`, open
-  PR with **artzte** as reviewer, submit PR URL on Canvas. Present weekly CLI commands in a
-  commented fenced code block rather than mixed into an ordered list.
+  PR with **artzte** as reviewer, submit the PR URL and the weekly project's private address (from
+  the deploy run's **Summary** tab) on Canvas. Present weekly CLI commands in a commented fenced
+  code block rather than mixed into an ordered list.
 
 ### HTML & CSS Style in Examples and Solutions
 

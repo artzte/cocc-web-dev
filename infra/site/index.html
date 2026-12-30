@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta
       name="description"
-      content="Central Oregon Community College CIS 295: Web Development II, Winter 2027 — Student Project Directory"
+      content="Central Oregon Community College CIS 295: Web Development II, Winter 2027 — Student Portfolio Directory"
     />
     <title>
       Central Oregon Community College CIS 295: Web Development II, Winter 2027
@@ -94,7 +94,7 @@
         font-size: 1.25rem;
       }
 
-      .project-list {
+      .portfolio-list {
         list-style: none;
         padding: 0;
         margin: 0;
@@ -102,52 +102,23 @@
         gap: 0.75rem;
       }
 
-      .project-card {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.75rem 1rem;
-        padding: 1rem 1.25rem;
+      .portfolio-card {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 0.5rem;
       }
 
-      .project-title {
+      .portfolio-link {
+        display: block;
+        padding: 1rem 1.25rem;
         font-weight: 600;
         color: var(--accent);
         text-decoration: none;
       }
 
-      .project-title:hover {
-        color: var(--accent-hover);
-        text-decoration: underline;
-      }
-
-      .project-links {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.75rem;
-        font-size: 0.875rem;
-      }
-
-      .portfolio-link {
-        color: var(--accent);
-        text-decoration: underline;
-        text-underline-offset: 0.15em;
-      }
-
       .portfolio-link:hover {
         color: var(--accent-hover);
-      }
-
-      .project-slug {
-        font-family:
-          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 0.875rem;
-        color: var(--muted);
+        text-decoration: underline;
       }
 
       footer {
@@ -163,19 +134,19 @@
       <p class="eyebrow">Central Oregon Community College</p>
       <h1>CIS 295: Web Development II — Winter 2027</h1>
       <p class="subtitle">
-        Student Project Preview Directory &middot;
+        Student Portfolio Directory &middot;
         <a href="https://github.com/artzte/cocc-web-dev">Course Repository</a>
       </p>
     </header>
 
     <main>
-      <h2>Final Project &amp; Portfolio Sites</h2>
+      <h2>Student Portfolios</h2>
       <!--
-        Template: deploy-root-index.sh replaces the PROJECTS marker below with one
+        Template: deploy-root-index.sh replaces the PORTFOLIOS marker below with one
         entry per student from infra/students.local.json, sorted by slug.
       -->
-      <ul class="project-list">
-        <!-- PROJECTS -->
+      <ul class="portfolio-list">
+        <!-- PORTFOLIOS -->
       </ul>
     </main>
 
