@@ -107,7 +107,7 @@ clone via HTTPS (no SSH key or WSL setup required), and run `npm install`.
   of the Final Project (Milestone 3).
 - **Your lowest quiz, weekly assignment, and discussion grades will be dropped.** All four final
   project deliverables, however, are required.
-- Late quizzes and assignments are accepted without penalty through Sunday, March 14 (before Finals
+- Late quizzes and assignments are accepted without penalty through Friday, March 12 (before Finals
   Week). Late discussion posts and replies don't earn credit.
 
 ## Final Project

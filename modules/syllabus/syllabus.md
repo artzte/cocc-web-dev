@@ -169,7 +169,7 @@ Week serves as the final assessment.
 
 I am committed to your success in this course. Keep up with the weekly quizzes and assignments and
 reach out whenever you hit a snag. I will accept, and will not penalize, late quizzes and weekly
-assignments through Sunday, March 14 (before Finals Week)—though getting behind makes catching up
+assignments through Friday, March 12 (before Finals Week)—though getting behind makes catching up
 much harder. Discussions are different: late posts and replies don't earn credit.
 
 - **Weekly quizzes (10):** 15%

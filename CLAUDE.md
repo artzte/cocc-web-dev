@@ -226,8 +226,8 @@ examples, docs):
   version of the Final Project (Milestone 3).
 - **Dropped grades:** Each student's lowest quiz, weekly assignment, and discussion grades are
   dropped automatically. All four Final Project milestones are required and never dropped.
-- **Late work:** Quizzes and assignments are accepted without penalty through Week 10 (before Finals
-  Week). Late discussion posts and replies earn no credit.
+- **Late work:** Quizzes and assignments are accepted without penalty through Friday, March 12 (the
+  end of Week 10, before Finals Week). Late discussion posts and replies earn no credit.
 - **Student AI policy:** Students may not use GenAI to produce assignments, quizzes, the final
   project, discussion posts and replies, or answers to pull request questions. Two explicit
   exceptions: (1) troubleshooting local IT/environment setup issues (Git, Node, VS Code), and (2)
@@ -276,8 +276,9 @@ from Kerplunk.
 - Never base a question on an optional reading, and check that the linked reading covers the
   concept.
 - Canvas time limit: 30 minutes. Set the due date to Friday at 11:59 PM, but set **Available Until**
-  to the late-work cutoff (Sunday, March 14 at 11:59 PM). Canvas submits a quiz automatically at
-  Available Until, even if the student has time left.
+  to Saturday, March 13 at 12:30 AM. That's just after the late-work cutoff (Friday, March 12), so a
+  student who starts late that night still gets the full 30 minutes. Canvas submits a quiz
+  automatically at Available Until, even if the student has time left.
 
 ### Discussions
 
