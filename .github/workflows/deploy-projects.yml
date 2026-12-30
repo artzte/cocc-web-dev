@@ -30,7 +30,7 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -70,6 +70,10 @@ jobs:
           if [ "${#PROJECTS[@]}" -eq 0 ]; then
             echo "No deployable projects found under projects/; skipping."
             echo "has_projects=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Nothing was published"
+              echo "This run found no new or changed projects on the \`${GITHUB_REF_NAME}\` branch. If you expected one, check that its folder under \`projects/\` is committed and pushed to this branch."
+            } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "has_projects=true" >> "$GITHUB_OUTPUT"
             echo "projects=${PROJECTS[*]}" >> "$GITHUB_OUTPUT"
@@ -122,7 +126,7 @@ jobs:
 
       - name: Set up Node.js
         if: steps.discover.outputs.has_projects == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -149,7 +153,7 @@ jobs:
 
       - name: Configure AWS credentials
         if: steps.discover.outputs.has_projects == 'true' && env.HAS_AWS_SECRETS == 'true'
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -188,4 +192,8 @@ jobs:
       - name: Notice when AWS secrets are not yet configured
         if: steps.discover.outputs.has_projects == 'true' && env.HAS_AWS_SECRETS != 'true'
         run: |
+          {
+            echo "### Checks passed, but nothing was published"
+            echo "Your deployment credentials haven't been added to this repository yet. Once they are, use **Run workflow** to publish this branch."
+          } >> "$GITHUB_STEP_SUMMARY"
           echo "AWS deployment secrets are not configured on this repository yet; checks and builds passed, skipping S3 upload."
