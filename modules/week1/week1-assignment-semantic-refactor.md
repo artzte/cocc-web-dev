@@ -43,7 +43,7 @@ Copy the starting markup and styles from [`examples/week1/`](../../examples/week
 
 1. **Tooling, Repository & Portfolio Setup**:
    - Install VS Code, Git, and Node.js (LTS), then clone your course repository and try the starter
-     kit (Steps 3–5 of [README Getting Started](../../README.md#getting-started)). On Windows,
+     kit (Steps 3–6 of [README Getting Started](../../README.md#getting-started)). On Windows,
      follow the Windows part of Step 3, including the switch to Git Bash.
    - Scaffold your plain HTML portfolio landing page once with `npm run weekly:create portfolio`,
      replace "Your Name" in `projects/portfolio/index.html` with your own name, and run

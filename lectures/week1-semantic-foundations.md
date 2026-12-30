@@ -49,7 +49,8 @@ Node assumed)
    Assignment 1a, due **Wednesday, January 6**, and it all happens in the browser.
 2. Clone via HTTPS in VS Code's integrated terminal (no SSH key setup needed). Windows students:
    install Git and Node with the two `winget` commands in README Step 3, restart VS Code, and set
-   Git Bash as the default terminal first.
+   Git Bash as the default terminal first. After cloning, everyone opens the repo root in VS Code
+   and installs the recommended Prettier extension (README Step 5).
 3. Run `npm run weekly:create week1` from the repo root. Emphasize: always use
    `npm run weekly:create` rather than copying `starter/` by hand.
 4. `cd projects/week1 && npm install && npm run dev` in Tab 1; open Tab 2 and run
