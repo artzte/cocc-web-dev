@@ -274,12 +274,15 @@ formatter can rewrite files in ways that conflict with `npm run check`.
    [`.vscode/extensions.json`](.vscode/extensions.json)).
 2. If you don't see the prompt (or already dismissed it), open the Extensions panel
    (**Ctrl+Shift+X** on Windows/Linux, **Cmd+Shift+X** on macOS), search for **Prettier - Code
-   formatter** (`esbenp.prettier-vscode`), and click **Install**. On Windows or Linux, you can also
-   install it from VS Code's terminal:
+   formatter** (`esbenp.prettier-vscode`), and click **Install**. You can also install it from VS
+   Code's terminal:
 
    ```bash
    code --install-extension esbenp.prettier-vscode
    ```
+
+   On macOS, set up the `code` command first: press **Cmd+Shift+P**, type `shell command`, and
+   choose the option to install `code` in PATH.
 
 3. Open any file in the repo (such as `starter/index.html`) and check the bottom-right status bar in
    VS Code: you should see **Prettier** and **LF**. From now on, saving a file formats it with the
