@@ -138,7 +138,8 @@ setup steps.
   panel; on Windows/macOS you are also welcome to use
   [GitHub Desktop](https://desktop.github.com/download/) for day-to-day commits and branches if you
   prefer a dedicated GUI)_
-- [Node.js (LTS)](https://nodejs.org/en) _(standard installer for Windows, macOS, or Linux)_
+- [Node.js (LTS)](https://nodejs.org/en) _([Step 3](#step-3-install-git-and-nodejs) has the quickest
+  way to install Git and Node.js on Windows)_
 - Recent versions of **Chrome** (for DevTools and Lighthouse) plus at least one other browser
   (**Firefox** or **Safari**) for cross-browser checks
 
@@ -165,18 +166,56 @@ Requests.
 6. Submit the link to your repository on Canvas. This is
    [Assignment 1a](modules/week1/week1-assignment-1a-create-repo.md), due Wednesday of Week 1.
 
-## Step 3: Clone Your Repository
+## Step 3: Install Git and Node.js
 
-Open Visual Studio Code first. If VS Code shows a **"Sign in to use GitHub Copilot"** popup or
-banner, close or ignore it—you do not need Copilot in your editor for this class, and cloning your
-repository will prompt VS Code for a Git-only GitHub sign-in on its own. _(If you already use
-Copilot in VS Code for other projects, you do not need to sign out: this repository's
-[`.vscode/settings.json`](.vscode/settings.json) disables Copilot Chat and inline AI suggestions
-automatically while you are working in your course folder.)_
+Install [Visual Studio Code](https://code.visualstudio.com/) first and open it. If you see a **"Sign
+in to use GitHub Copilot"** popup or banner, close or ignore it. You don't need Copilot in your
+editor for this class. _(If you already use Copilot for other projects, you don't need to sign out:
+this repository's [`.vscode/settings.json`](.vscode/settings.json) turns off Copilot Chat and inline
+AI suggestions while you're working in your course folder.)_
 
-Open **VS Code's integrated terminal** (**Terminal -> New Terminal**)—use VS Code's terminal rather
-than macOS Terminal or a standalone Linux shell so HTTPS sign-in opens cleanly in your browser
-without SSH keys or personal access tokens:
+### Windows
+
+1. In VS Code, open a terminal (**Terminal -> New Terminal**) and run these one at a time. Answer
+   `Y` if you're asked to accept the source terms, and choose **Yes** when Windows asks for
+   permission to install.
+
+   ```powershell
+   winget install --id Git.Git -e
+   winget install --id OpenJS.NodeJS.LTS -e
+   ```
+
+2. After both finish, close every terminal window and quit VS Code completely. Programs that were
+   already open can't find the new tools until they restart.
+3. Reopen VS Code and make Git Bash your default terminal: press **Ctrl+Shift+P**, run **Terminal:
+   Select Default Profile**, and choose **Git Bash**. The commands in this course are written for
+   Bash, and PowerShell's default security settings can block `npm`.
+4. Open a new terminal. Its label should say **bash**, not **powershell**.
+
+If Windows doesn't recognize `winget`, install
+[App Installer](https://apps.microsoft.com/detail/9nblggh4nns1) from the Microsoft Store and try
+again, or use the regular installers for [Git](https://git-scm.com/downloads) and
+[Node.js (LTS)](https://nodejs.org/en) and accept their default options.
+
+### macOS and Linux
+
+Install [Git](https://git-scm.com/downloads) and [Node.js (LTS)](https://nodejs.org/en), then quit
+and reopen VS Code. Your default terminal already works for this course.
+
+### Check Your Installation
+
+In a new VS Code terminal, each of these should print a version number:
+
+```bash
+git --version
+node --version
+npm --version
+```
+
+## Step 4: Clone Your Repository
+
+Use **VS Code's integrated terminal** (**Terminal -> New Terminal**) rather than a separate terminal
+app so HTTPS sign-in opens cleanly in your browser without SSH keys or personal access tokens:
 
 ```bash
 # Configure your name and COCC email for Git commits (one-time setup)
@@ -192,16 +231,6 @@ trust the authors** when VS Code asks whether you trust the folder so the worksp
 effect. _(If you prefer a GUI client, you can also clone with **Clone Git Repository...** on VS
 Code's Welcome screen / Source Control panel, or with
 [GitHub Desktop](https://desktop.github.com/download/) on Windows or macOS.)_
-
-## Step 4: Install Node.js (LTS)
-
-Download and run the **LTS** installer from [nodejs.org](https://nodejs.org/en). Restart VS Code
-after installing, open VS Code's integrated terminal (**Terminal -> New Terminal**), and verify:
-
-```bash
-node --version
-npm --version
-```
 
 ## Step 5: Run the Starter Kit
 

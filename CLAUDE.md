@@ -175,9 +175,10 @@ examples, docs):
 - Recommended prep is CIS 195 (basic HTML/CSS, folder/file management, publishing pages). Do not
   assume CLI fluency, WSL, `nodenv`, or programming background.
 - **Low-friction Week 1 path:** Use HTTPS Git in VS Code's integrated terminal (browser sign-in, no
-  SSH keys, WSL, or `nodenv` required) and standard cross-platform Node LTS, with VS Code Source
-  Control and GitHub Desktop mentioned as optional GUIs (don't prescribe specific GitHub Desktop
-  menu clicks, since the instructor runs Ubuntu Linux).
+  SSH keys, WSL, or `nodenv` required) and standard cross-platform Node LTS. On Windows, install Git
+  and Node with `winget` and use Git Bash as VS Code's default terminal. VS Code Source Control and
+  GitHub Desktop are mentioned as optional GUIs (don't prescribe specific GitHub Desktop menu
+  clicks, since the instructor runs Ubuntu Linux).
 - **Week 1 has two parts.** Assignment 1a (create the repo, add `artzte`, submit the link; browser
   only, zero points) is due Wednesday, January 6 so the instructor can set up credentials.
   Assignment 1b (tool setup and semantic refactor) is the graded one.
