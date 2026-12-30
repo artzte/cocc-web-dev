@@ -117,8 +117,10 @@ setup steps.
 > - **Clone & identity:** Clone however you prefer (SSH or HTTPS) and set your Git author email to
 >   your COCC address (globally or just for this repo).
 > - **Toolchain & AI guardrails:** Have Node.js LTS, Chrome, and one other browser installed. In VS
->   Code, trust the workspace on open so `.vscode/settings.json` disables Copilot and inline AI in
->   this folder; in any other editor, disable AI completions and agents for coursework.
+>   Code, open the repository root, trust the workspace on open so `.vscode/settings.json` disables
+>   Copilot/inline AI and configures Prettier on save, and install the recommended Prettier
+>   extension (`esbenp.prettier-vscode`). In any other editor, disable AI completions and agents for
+>   coursework and configure it to format with `.prettierrc`.
 > - **Smoke-test the starter kit:** Install dependencies inside `starter` and verify the dev server,
 >   watch-mode tests, and full check script all run cleanly.
 > - **Track course updates:** Add the course template repo as a second remote (keeping `origin` as
@@ -133,7 +135,8 @@ setup steps.
 
 - [GitHub account](https://github.com/signup) (using your COCC email) +
   [GitHub Education benefits](https://github.com/settings/education/benefits)
-- [Visual Studio Code](https://code.visualstudio.com/)
+- [Visual Studio Code](https://code.visualstudio.com/) _(plus the Prettier extension, installed in
+  [Step 5](#step-5-install-the-prettier-extension))_
 - [Git](https://git-scm.com/downloads) _(used from the command line in VS Code's integrated
   terminal; please don't use a separate Git app)_
 - [Node.js (LTS)](https://nodejs.org/en) _([Step 3](#step-3-install-git-and-nodejs) has the quickest
@@ -256,9 +259,33 @@ taskbar.
 
 Then open the cloned folder in Visual Studio Code (**File -> Open Folder...**; look for `cis295` in
 your home folder) and click **Yes, I trust the authors** when VS Code asks whether you trust the
-folder so the workspace settings take effect.
+folder so the workspace settings take effect. Open the repository root (`lastname-cocc-web-dev`),
+not `starter/` on its own, so VS Code loads [`.vscode/settings.json`](.vscode/settings.json).
 
-## Step 5: Run the Starter Kit
+## Step 5: Install the Prettier Extension
+
+This repository formats HTML, CSS, JavaScript, and Markdown with [Prettier](https://prettier.io/)
+using the rules in [`.prettierrc`](.prettierrc) (including Unix `LF` line endings). Without the
+Prettier extension installed, VS Code won't use the class formatting rules—and its built-in HTML
+formatter can rewrite files in ways that conflict with `npm run check`.
+
+1. When you open the repository folder in VS Code, click **Install** on the bottom-right prompt to
+   install the recommended **Prettier - Code formatter** extension (listed in
+   [`.vscode/extensions.json`](.vscode/extensions.json)).
+2. If you don't see the prompt (or already dismissed it), open the Extensions panel
+   (**Ctrl+Shift+X** on Windows/Linux, **Cmd+Shift+X** on macOS), search for **Prettier - Code
+   formatter** (`esbenp.prettier-vscode`), and click **Install**. On Windows or Linux, you can also
+   install it from VS Code's terminal:
+
+   ```bash
+   code --install-extension esbenp.prettier-vscode
+   ```
+
+3. Open any file in the repo (such as `starter/index.html`) and check the bottom-right status bar in
+   VS Code: you should see **Prettier** and **LF**. From now on, saving a file formats it with the
+   class settings automatically.
+
+## Step 6: Run the Starter Kit
 
 From VS Code's terminal inside your cloned repository:
 
