@@ -73,9 +73,9 @@ For how I directed and reviewed that work, and why the rules are different for y
 
 **Allowed:**
 
-- **IT problems on your own computer.** You may use generative AI to solve trouble with Git, GitHub
-  Desktop, Node and npm, VS Code, and other setup and environment issues. Getting your tools working
-  isn't what this course is assessing, so don't stay stuck on it.
+- **IT problems on your own computer.** You may use generative AI to solve trouble with Git, Node
+  and npm, VS Code, and other setup and environment issues. Getting your tools working isn't what
+  this course is assessing, so don't stay stuck on it.
 - **AI code and pull request reviews.** You are permitted—and encouraged—to use any AI agent (such
   as GitHub Copilot, Claude, ChatGPT, or Gemini) to review your code or pull requests before
   submitting. Use its feedback to improve your own code; don't have it write or rewrite the code for
@@ -174,31 +174,42 @@ AI suggestions while you're working in your course folder.)_
 
 ### Windows
 
-1. In VS Code, open a terminal (**Terminal -> New Terminal**) and run these one at a time. Answer
-   `Y` if you're asked to accept the source terms, and choose **Yes** when Windows asks for
-   permission to install.
+1. In VS Code, open a terminal (**Terminal -> New Terminal**) and install Git. Answer `Y` if you're
+   asked to accept any terms, and choose **Yes** when Windows asks for permission to install.
 
    ```powershell
-   winget install --id Git.Git -e
-   winget install --id OpenJS.NodeJS.LTS -e
+   winget install --id Git.Git -e --source winget
    ```
 
-2. After both finish, close every terminal window and quit VS Code completely. Programs that were
-   already open can't find the new tools until they restart.
+   When that finishes, install Node.js:
+
+   ```powershell
+   winget install --id OpenJS.NodeJS.LTS -e --source winget
+   ```
+
+   If Windows doesn't recognize `winget`, use the regular installers for
+   [Git](https://git-scm.com/downloads) and [Node.js (LTS)](https://nodejs.org/en), accept their
+   default options, and then continue with step 2. If you're asked for an administrator password you
+   don't have, as on a borrowed or shared computer, contact me.
+
+2. After both finish, close every terminal with its trash-can icon, then close VS Code with **File
+   -> Exit**. Programs that were already open can't find the new tools until they restart.
 3. Reopen VS Code and make Git Bash your default terminal: press **Ctrl+Shift+P**, run **Terminal:
    Select Default Profile**, and choose **Git Bash**. The commands in this course are written for
    Bash, and PowerShell's default security settings can block `npm`.
-4. Open a new terminal. Its label should say **bash**, not **powershell**.
+4. Open a new terminal (**Terminal -> New Terminal**). Its label should say **bash**. If an old
+   **powershell** terminal is still open, close it with its trash-can icon.
 
-If Windows doesn't recognize `winget`, install
-[App Installer](https://apps.microsoft.com/detail/9nblggh4nns1) from the Microsoft Store and try
-again, or use the regular installers for [Git](https://git-scm.com/downloads) and
-[Node.js (LTS)](https://nodejs.org/en) and accept their default options.
+### macOS
 
-### macOS and Linux
+In VS Code's terminal, run `xcode-select --install` and follow the prompts to install Git. If it
+says the tools are already installed, you have Git. Then install
+[Node.js (LTS)](https://nodejs.org/en), and quit and reopen VS Code.
 
-Install [Git](https://git-scm.com/downloads) and [Node.js (LTS)](https://nodejs.org/en), then quit
-and reopen VS Code. Your default terminal already works for this course.
+### Linux
+
+Install Git with your package manager and [Node.js (LTS)](https://nodejs.org/en), then quit and
+reopen VS Code.
 
 ### Check Your Installation
 
@@ -210,6 +221,14 @@ node --version
 npm --version
 ```
 
+Node.js needs to be v20.11 or higher. If yours is older, install the current LTS version. On
+Windows, two problems are common:
+
+- **"Running scripts is disabled on this system"** means you're still in PowerShell. Repeat steps 3
+  and 4 above.
+- **"Command not found"** means VS Code didn't fully restart. Use **File -> Exit** and reopen it, or
+  restart your computer.
+
 ## Step 4: Clone Your Repository
 
 Use **VS Code's integrated terminal** (**Terminal -> New Terminal**) rather than a separate terminal
@@ -220,13 +239,24 @@ app so HTTPS sign-in opens cleanly in your browser without SSH keys or personal 
 git config --global user.name "Your Name"
 git config --global user.email "your-cocc-email@cocc.edu"
 
-# Clone your personal course repository
+# Make a course folder in your home folder and move into it
+mkdir -p ~/cis295
+cd ~/cis295
+
+# Clone your repository: copy its HTTPS address from the green Code button on GitHub
 git clone https://github.com/<your-gh-handle>/lastname-cocc-web-dev.git
 ```
 
-Then open the cloned folder in Visual Studio Code (**File -> Open Folder...**) and click **Yes, I
-trust the authors** when VS Code asks whether you trust the folder so the workspace settings take
-effect.
+Keep the folder out of OneDrive, which often includes Desktop and Documents on Windows. Syncing can
+interfere with `npm install`.
+
+The first time you clone, Git asks you to sign in to GitHub. On Windows, choose **Sign in with your
+browser**. If the terminal seems stuck, look for the sign-in window behind VS Code or in the
+taskbar.
+
+Then open the cloned folder in Visual Studio Code (**File -> Open Folder...**; look for `cis295` in
+your home folder) and click **Yes, I trust the authors** when VS Code asks whether you trust the
+folder so the workspace settings take effect.
 
 ## Step 5: Run the Starter Kit
 
@@ -305,7 +335,7 @@ these commands in VS Code's integrated terminal to pull them into your repositor
 ```bash
 # One-time setup: add the course template as a remote
 git remote add template https://github.com/artzte/cocc-web-dev.git
-git config set checkout.defaultRemote origin
+git config checkout.defaultRemote origin
 ```
 
 Whenever new course updates are posted:
@@ -319,7 +349,7 @@ git pull
 git fetch template
 
 # 3. Overwrite template files from the repo root (leaves your projects/ folder intact)
-git checkout template/main -- :/
+git checkout template/main -- .
 
 # 4. Commit the template updates as a single commit
 git commit -m "chore: pull updates from course template"
