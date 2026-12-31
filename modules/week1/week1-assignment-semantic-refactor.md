@@ -84,7 +84,10 @@ first few rules in `div-soup.css` clear those defaults for you.
    - Wrap the cafe street address, phone, and email in an `<address>` element, with `tel:` and
      `mailto:` links for the phone and email. My preferred format for the phone link is
      `<a href="tel:+15415550148">(541) 555-0148</a>` (`tel:+1-541-555-0148` is fine too).
-   - Replace generic text `<div>`s inside cards, story blocks, and events with `<p>` elements.
+   - In the Seasonal Roasts section, change the text inside each roast card (`.card-meta`,
+     `.card-body`, and `.card-price`) from `<div>` to `<p>`. Other `<div>`s on the page hold
+     paragraphs too, such as the hero text, the story, and the event descriptions. Converting those
+     is optional.
 5. **Visual Parity & Clean Checks**:
    - Keep the page's original look. At desktop and phone widths, the layout, colors, text sizes, and
      spacing should match the starting page. Differences of a few pixels are fine, and so is the
@@ -153,6 +156,17 @@ describe('Week 1 semantic refactor', () => {
         levels[i] - levels[i - 1],
         `<h${levels[i - 1]}> then <h${levels[i]}> skips a level`,
       ).toBeLessThanOrEqual(1)
+    }
+  })
+
+  it('uses paragraphs in the roast cards', () => {
+    const roasts = [...document.querySelectorAll('#roasts article')]
+    expect(roasts.length, '3 roast <article>s inside id="roasts"').toBeGreaterThanOrEqual(3)
+    for (const roast of roasts) {
+      expect(
+        roast.querySelectorAll('p').length,
+        'each roast card has a <p> for its roast type, description, and price',
+      ).toBeGreaterThanOrEqual(3)
     }
   })
 
