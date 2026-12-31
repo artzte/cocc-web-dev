@@ -1,7 +1,7 @@
 {
   "name": "cis295-portfolio",
   "version": "1.0.0",
-  "description": "Student portfolio starter for CIS 295 --- Web Development II",
+  "description": "Student portfolio starter for CIS 295 - Web Development II",
   "private": true,
   "type": "module",
   "scripts": {
