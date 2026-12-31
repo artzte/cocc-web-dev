@@ -72,8 +72,14 @@ first few rules in `div-soup.css` clear those defaults for you.
 4. **Lists, Dates, and Contact Semantics**:
    - Convert both navigation link groups and the weekly hours rows into `<ul>` / `<li>` lists (a
      `<dl>` is also acceptable for the weekly hours).
-   - Wrap the event dates in `<time datetime="...">` elements (e.g., `datetime="2027-01-17"`). See
-     [MDN: The `<time>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time).
+   - Wrap the event dates in `<time datetime="...">` elements. The visible text stays as it is, but
+     the `datetime` value needs a format that browsers can read:
+     - Date only: year-month-day, with two digits for the month and day, as in
+       `datetime="2027-01-17"`.
+     - Date and time: add a `T` and the time on a 24-hour clock, as in
+       `datetime="2027-01-17T09:00"`. Either form is fine for this assignment.
+     - For more examples, see
+       [MDN: The `<time>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time).
    - Wrap the cafe street address, phone, and email in an `<address>` element, with `tel:` and
      `mailto:` links for the phone and email. My preferred format for the phone link is
      `<a href="tel:+15415550148">(541) 555-0148</a>` (`tel:+1-541-555-0148` is fine too).
