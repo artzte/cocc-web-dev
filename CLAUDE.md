@@ -277,8 +277,8 @@ due dates, course structure, or contact policy change.
 
 ### Page Titles
 
-- In the main title of every page in `modules/`, use initial caps before the colon and sentence case
-  after it: `Week 1 Assignment 1b: Environment setup & semantic refactor`.
+- In the main title of every page in `modules/`, `lectures/`, `weekly-readings/`, and `examples/`,
+  use initial caps after it: `Week 1 Assignment 1b: Environment setup & semantic refactor`.
 - After the colon, capitalize only the first word, plus proper nouns and acronyms (CSS, GitHub,
   Lighthouse). The course name, Web Development II, keeps its capitals.
 - A title with no colon uses initial caps: `Meet Your Instructor`.

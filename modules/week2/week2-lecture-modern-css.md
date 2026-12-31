@@ -98,7 +98,7 @@ use one hands-on: Tailwind CSS, whose documentation suggests you
 ### Resources & References
 
 - **Lecture Guide**:
-  - [Week 2 Lecture Guide: Modern CSS Architecture & Extension Tools](../../lectures/week2-modern-css.md)
+  - [Week 2 Lecture Guide: Modern CSS architecture & extension tools](../../lectures/week2-modern-css.md)
 - **Readings**:
   - [web.dev Learn CSS: The Cascade](https://web.dev/learn/css/the-cascade)
   - [web.dev Learn CSS: Specificity](https://web.dev/learn/css/specificity)

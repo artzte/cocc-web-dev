@@ -69,7 +69,7 @@ By the end of this module you will be able to:
    - Review the [Week 2 Reading Summary](../../weekly-readings/week-02.md).
 2. **Concept Lecture**:
    - [Week 2 Lecture: Modern CSS architecture & extension tools](week2-lecture-modern-css.md)
-   - [Lecture Guide: Modern CSS Architecture & Extension Tools](../../lectures/week2-modern-css.md)
+   - [Lecture Guide: Modern CSS architecture & extension tools](../../lectures/week2-modern-css.md)
 3. **Fixture & DevTools Exploration**:
    - Inspect the [Week 2 Unorganized Stylesheet Fixture](../../examples/week2/README.md)
      ([`index.html`](../../examples/week2/index.html) and

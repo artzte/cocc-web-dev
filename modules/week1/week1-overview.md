@@ -63,7 +63,7 @@ By the end of this module you will be able to:
    - Review the [Week 1 Reading Summary](../../weekly-readings/week-01.md).
 3. **Concept Lecture**:
    - [Week 1 Lecture: Modern dev workflow & semantic foundations](week1-lecture-semantic-foundations.md)
-   - [Lecture Guide: Modern Dev Workflow & Semantic Foundations](../../lectures/week1-semantic-foundations.md)
+   - [Lecture Guide: Modern dev workflow & semantic foundations](../../lectures/week1-semantic-foundations.md)
 4. **Fixture & DevTools Exploration**:
    - Inspect the [Week 1 "Div Soup" Fixture](../../examples/week1/README.md)
      ([`div-soup.html`](../../examples/week1/div-soup.html) and

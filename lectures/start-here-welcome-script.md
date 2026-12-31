@@ -1,4 +1,4 @@
-# Start Here: Welcome Video Script
+# Start Here: Welcome video script
 
 For the introductory video on the [Start Here welcome page](../modules/start-here/00-welcome.md).
 

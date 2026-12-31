@@ -72,7 +72,7 @@ rest of the term.
 ### Resources & References
 
 - **Lecture Guide**:
-  - [Week 1 Lecture Guide: Modern Dev Workflow & Semantic Foundations](../../lectures/week1-semantic-foundations.md)
+  - [Week 1 Lecture Guide: Modern dev workflow & semantic foundations](../../lectures/week1-semantic-foundations.md)
 - **Readings**:
   - [web.dev Learn HTML: Document Structure](https://web.dev/learn/html/document-structure)
   - [web.dev Learn HTML: Semantic HTML](https://web.dev/learn/html/semantic-html)

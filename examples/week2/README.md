@@ -1,4 +1,4 @@
-# Week 2 Fixture: Unorganized Stylesheet Refactor
+# Week 2 Fixture: Unorganized stylesheet refactor
 
 This folder holds the starting HTML and legacy stylesheet for the Week 2 assignment:
 
