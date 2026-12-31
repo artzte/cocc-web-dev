@@ -17,8 +17,17 @@ npm run check       # Run lint + format:check + tests + production build
 npm run build       # Build production files into dist/
 ```
 
+## Styles
+
+`index.html` links two stylesheets, in this order:
+
+- `src/styles/reset.css` clears some of the browser's default styles, such as margins. You don't
+  need to edit it.
+- `src/styles/main.css` is where your own CSS goes.
+
 ## Multi-Page Sites
 
 Add additional `.html` files in the root of your project folder (for example, `about.html` and
-`contact.html`) and link to them with relative paths (`./about.html`). `vite.config.js`
-automatically discovers every root `.html` file when running `npm run build`.
+`contact.html`), link both stylesheets in each one, and link to the pages with relative paths
+(`./about.html`). `vite.config.js` automatically discovers every root `.html` file when running
+`npm run build`.

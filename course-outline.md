@@ -230,6 +230,7 @@ worth zero points. Everything happens in the browser.
 
 - Mastering the cascade: `@layer` (reset, base, layout, components, utilities) and
   `:is()`/`:where()`
+- What a CSS reset is for, and why it goes in the first layer
 - Design tokens with CSS custom properties (color palettes, spacing scales, typography)
 - Native CSS nesting and keeping selectors shallow and maintainable
 - Fluid sizing and modern CSS functions (`clamp()`, `min()`, `max()`, `calc()`)

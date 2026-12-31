@@ -1,23 +1,5 @@
+/* The reset layer is filled by reset.css, which index.html links first */
 @layer reset, tokens, base, layout, components;
-
-@layer reset {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-  }
-
-  img,
-  picture,
-  svg {
-    display: block;
-    max-width: 100%;
-  }
-}
 
 @layer tokens {
   :root {
@@ -41,6 +23,16 @@
     line-height: 1.6;
     color: var(--color-text);
     background-color: var(--color-bg);
+  }
+
+  /* reset.css removes the default margins, so add text spacing back here */
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol {
+    margin-block-end: var(--space-sm);
   }
 
   a {

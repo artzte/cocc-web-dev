@@ -2,8 +2,8 @@
 
 In this assignment, you will set up your tools, clone the course repository you created in
 [Assignment 1a](week1-assignment-1a-create-repo.md), and refactor a visually styled "div soup"
-business homepage—**Deschutes Trail Coffee**—into clean, valid semantic HTML5 without breaking its
-visual layout.
+business homepage—**Deschutes Trail Coffee**—into clean, valid semantic HTML5 while keeping its
+original look.
 
 Before editing anything, open the starting fixture in Chrome DevTools and look at the Accessibility
 Tree. You will see that even though the page looks tidy, it has zero landmarks, zero headings, and
@@ -23,6 +23,10 @@ Copy the starting markup and styles from [`examples/week1/`](../../examples/week
   `projects/week1/index.html`
 - [`examples/week1/div-soup.css`](../../examples/week1/div-soup.css) -> copy into
   `projects/week1/src/styles/main.css`
+
+Browsers give tags like `<h1>`, `<p>`, `<ul>`, and `<address>` their own default styles, which is
+why swapping one in for a `<div>` can change how a page looks. The starter kit's `reset.css` and the
+first few rules in `div-soup.css` clear those defaults for you.
 
 ```html
 <!-- Excerpt from examples/week1/div-soup.html — retrieve the full file linked above -->
@@ -75,17 +79,21 @@ Copy the starting markup and styles from [`examples/week1/`](../../examples/week
      `<a href="tel:+15415550148">(541) 555-0148</a>` (`tel:+1-541-555-0148` is fine too).
    - Replace generic text `<div>`s inside cards, story blocks, and events with `<p>` elements.
 5. **Visual Parity & Clean Checks**:
-   - Adjust selectors in `src/styles/main.css` as needed (for example, resetting default margins on
-     headings/lists or removing `<address>` italics) so the refactored page still looks clean at
-     desktop and mobile widths.
+   - Keep the page's original look. At desktop and phone widths, the layout, colors, text sizes, and
+     spacing should match the starting page. Differences of a few pixels are fine, and so is the
+     link styling on your new phone and email links.
+   - If you remove or rename a class, update its selectors in `src/styles/main.css` to match.
+   - Optional: to check your work,
+     [compare screenshots](../../README.md#compare-screenshots-optional) from before and after. Take
+     the "before" ones before you start editing.
    - `npm run check` passes cleanly (`html-validate`, `stylelint`, `prettier --check`, Vitest, and
      `vite build`).
 6. **Starter Tests (`test/starter.test.js`)**:
    - Replace the contents of `test/starter.test.js` with the tests below. You don't need to edit
      them.
    - Passing these tests is the minimum, not the grade. They read your HTML, but they can't judge
-     whether you picked the right element for each piece of content or whether the page still looks
-     clean.
+     whether you picked the right element for each piece of content or whether the page still
+     matches its original look.
 
 ---
 
@@ -192,6 +200,7 @@ npm install
 npm run dev
 
 # 6. In a second terminal tab inside projects/week1, run live tests while you edit
+#    (if you want to compare screenshots, take the "before" ones first)
 npm run test:watch
 
 # 7. Format, lint, test, and verify the production build before committing

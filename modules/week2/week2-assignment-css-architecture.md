@@ -1,8 +1,8 @@
 ## Week 2 Assignment: Modern CSS architecture refactor
 
 In this assignment, you will refactor a messy legacy stylesheet for **High Desert Bike & Ski Works**
-into a clean, maintainable modern CSS architecture. The HTML is already semantically clean—your
-entire focus this week is `src/styles/main.css`.
+into a clean, maintainable modern CSS architecture. The HTML is already semantically clean, so apart
+from linking one more stylesheet, your entire focus this week is `src/styles/main.css`.
 
 Notice the problems baked into the starting stylesheet (`examples/week2/messy-styles.css`): repeated
 hardcoded hex colors, `#main-content` ID selectors creating specificity fights, `!important` hacks
@@ -45,6 +45,15 @@ Copy the starting HTML and stylesheet from [`examples/week2/`](../../examples/we
 1. **Cascade Layers (`@layer`)**:
    - Declare an explicit layer order at the top of `src/styles/main.css` (for example:
      `@layer reset, tokens, base, layout, components;`) and organize all rules into those layers.
+   - Load the starter kit's CSS reset into your `reset` layer. In `index.html`, add this line just
+     above the `main.css` link:
+
+     ```html
+     <link rel="stylesheet" href="./src/styles/reset.css" />
+     ```
+
+     Its rules are already inside `@layer reset`, so keep `reset` first in your layer order. Then
+     delete the rules in `main.css` that it already covers (`box-sizing` and the `body` margin).
 2. **Eliminate Specificity Fights**:
    - Remove **all** `!important` declarations from `src/styles/main.css`.
    - Remove `#main-content` ID prefixes from your CSS selectors; keep selectors flat and predictable

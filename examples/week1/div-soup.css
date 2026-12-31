@@ -2,14 +2,28 @@
  * on replacing generic <div> tags with semantic HTML5 elements.
  */
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* reset.css already removes the default margins. These rules clear the other
+ * browser styles that come with semantic tags: large bold headings, list
+ * bullets and indents, and italic addresses. The page's own rules are below.
+ */
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+address {
+  font-style: normal;
 }
 
 body {
-  margin: 0;
   font-family:
     system-ui,
     -apple-system,

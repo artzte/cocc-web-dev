@@ -1,0 +1,32 @@
+/* A small CSS reset. Browsers give many tags their own default styles, and
+ * these rules clear the ones that most often get in the way. Everything is in
+ * the "reset" layer, so any rule you write in main.css wins over it.
+ *
+ * Bullets and heading sizes are left alone on purpose.
+ */
+@layer reset {
+  /* Count padding and borders as part of an element's width */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Remove default margins, so the only spacing is what you add */
+  :is(body, h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote) {
+    margin: 0;
+  }
+
+  /* Keep images from overflowing or stretching */
+  img,
+  picture,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+}

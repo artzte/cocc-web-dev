@@ -210,6 +210,9 @@ examples, docs):
   work from their portfolio before Assignment 9 (Week 10).
 - **Tailwind CSS v4** (`@tailwindcss/vite`) introduced in Week 7; pure modern native CSS in Weeks
   1–6
+- **CSS reset:** `starter/src/styles/reset.css` is linked before `main.css`, and its rules sit in
+  `@layer reset` so students' layered CSS can override them. Fixture pages that replace `index.html`
+  need to link it too, except Week 2, where students add the link themselves.
 - Standard scripts from Day 1: `npm run dev`, `npm run test:watch`, `npm test`, `npm run build`,
   `npm run lint`, `npm run format`, `npm run check`
 
