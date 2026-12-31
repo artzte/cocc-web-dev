@@ -1,4 +1,4 @@
-# Week 2 Lecture Guide: Modern CSS Architecture & Extension Tools
+# Week 2 Lecture Guide: Modern CSS architecture & extension tools
 
 **Readings:**
 

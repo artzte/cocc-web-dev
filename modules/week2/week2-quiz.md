@@ -1,4 +1,4 @@
-## Week 2 Quiz: Modern CSS Architecture & Extension Tools
+## Week 2 Quiz: Modern CSS architecture & extension tools
 
 ### Instructions
 

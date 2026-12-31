@@ -1,4 +1,4 @@
-## Week 1 Quiz: Modern Dev Workflow & Semantic Foundations
+## Week 1 Quiz: Modern dev workflow & semantic foundations
 
 ### Instructions
 

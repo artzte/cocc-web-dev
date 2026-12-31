@@ -1,4 +1,4 @@
-# Week 2 Reading Summary: Modern CSS Architecture & Extension Tools
+# Week 2 Reading Summary: Modern CSS architecture & extension tools
 
 **Sources:**
 

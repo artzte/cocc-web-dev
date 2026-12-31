@@ -1,4 +1,4 @@
-# Week 1 Fixture: "Div Soup" Business Homepage
+# Week 1 Fixture: "Div soup" business homepage
 
 This folder holds the starting markup and stylesheet for the Week 1 assignment:
 

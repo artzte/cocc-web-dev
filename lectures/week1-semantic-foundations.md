@@ -1,4 +1,4 @@
-# Week 1 Lecture Guide: Modern Dev Workflow & Semantic Foundations
+# Week 1 Lecture Guide: Modern dev workflow & semantic foundations
 
 **Readings:**
 

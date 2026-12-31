@@ -1,4 +1,4 @@
-## Overview of Week 1: Modern Dev Workflow & Semantic Foundations
+## Overview of Week 1: Modern dev workflow & semantic foundations
 
 Getting your Git, GitHub, and Vite workflow running on day one, and turning visually styled "div
 soup" into clean, meaningful semantic HTML5.
@@ -62,8 +62,8 @@ By the end of this module you will be able to:
    - [web.dev Learn HTML: Headings and Sections](https://web.dev/learn/html/headings-and-sections)
    - Review the [Week 1 Reading Summary](../../weekly-readings/week-01.md).
 3. **Concept Lecture**:
-   - [Week 1 Lecture: Modern Dev Workflow & Semantic Foundations](week1-lecture-semantic-foundations.md)
-   - [Lecture Guide: Modern Dev Workflow & Semantic Foundations](../../lectures/week1-semantic-foundations.md)
+   - [Week 1 Lecture: Modern dev workflow & semantic foundations](week1-lecture-semantic-foundations.md)
+   - [Lecture Guide: Modern dev workflow & semantic foundations](../../lectures/week1-semantic-foundations.md)
 4. **Fixture & DevTools Exploration**:
    - Inspect the [Week 1 "Div Soup" Fixture](../../examples/week1/README.md)
      ([`div-soup.html`](../../examples/week1/div-soup.html) and
@@ -74,7 +74,7 @@ By the end of this module you will be able to:
      **Friday, January 8, 2027 at 11:59 PM**, and your reply to a classmate is due **Monday, January
      11, 2027 at 11:59 PM**.
 6. **Assignment 1b — Setup & Semantic Refactor**:
-   - Complete [Week 1 Assignment 1b: Semantic Refactor](week1-assignment-semantic-refactor.md),
+   - Complete [Week 1 Assignment 1b: Semantic refactor](week1-assignment-semantic-refactor.md),
      verify with `npm run check`, and submit your GitHub PR URL and deployed address on Canvas
      (tagging **artzte** as reviewer). Due **Friday, January 8, 2027 at 11:59 PM**.
 

@@ -1,4 +1,4 @@
-# Week 1 Reading Summary: Modern Dev Workflow & Semantic Foundations
+# Week 1 Reading Summary: Modern dev workflow & semantic foundations
 
 **Sources:**
 

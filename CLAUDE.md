@@ -275,6 +275,16 @@ from Kerplunk.
 in Canvas order. It links to `modules/syllabus/syllabus.md` rather than copying it, so check it when
 due dates, course structure, or contact policy change.
 
+### Page Titles
+
+- In the main title of every page in `modules/`, `lectures/`, `weekly-readings/`, and `examples/`,
+  use initial caps before the colon and sentence case after it:
+  `Week 1 Assignment 1b: Environment setup & semantic refactor`.
+- After the colon, capitalize only the first word, plus proper nouns and acronyms (CSS, GitHub,
+  Lighthouse). The course name, Web Development II, keeps its capitals.
+- A title with no colon uses initial caps: `Meet Your Instructor`.
+- When a link uses a page's title as its text, match that capitalization.
+
 ### Quizzes
 
 - Three short-essay questions, all conceptual and all from that week's required readings. Word them

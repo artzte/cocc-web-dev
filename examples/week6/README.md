@@ -1,4 +1,4 @@
-# Week 6 Fixture: Homepage and Form Confirmation
+# Week 6 Fixture: Homepage and form confirmation
 
 This folder holds the starting files for the Week 6 form assignment:
 

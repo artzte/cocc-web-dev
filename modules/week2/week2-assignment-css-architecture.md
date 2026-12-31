@@ -1,4 +1,4 @@
-## Week 2 Assignment: Modern CSS Architecture Refactor
+## Week 2 Assignment: Modern CSS architecture refactor
 
 In this assignment, you will refactor a messy legacy stylesheet for **High Desert Bike & Ski Works**
 into a clean, maintainable modern CSS architecture. The HTML is already semantically clean—your

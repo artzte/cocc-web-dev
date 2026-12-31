@@ -1,4 +1,4 @@
-## Overview of Week 2: Modern CSS Architecture & Extension Tools
+## Overview of Week 2: Modern CSS architecture & extension tools
 
 Taming the CSS cascade with `@layer`, replacing hardcoded values with CSS custom property design
 tokens, writing cleaner rules with native nesting and fluid functions, and understanding where
@@ -68,8 +68,8 @@ By the end of this module you will be able to:
    - [MDN Glossary: CSS Preprocessor](https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor)
    - Review the [Week 2 Reading Summary](../../weekly-readings/week-02.md).
 2. **Concept Lecture**:
-   - [Week 2 Lecture: Modern CSS Architecture & Extension Tools](week2-lecture-modern-css.md)
-   - [Lecture Guide: Modern CSS Architecture & Extension Tools](../../lectures/week2-modern-css.md)
+   - [Week 2 Lecture: Modern CSS architecture & extension tools](week2-lecture-modern-css.md)
+   - [Lecture Guide: Modern CSS architecture & extension tools](../../lectures/week2-modern-css.md)
 3. **Fixture & DevTools Exploration**:
    - Inspect the [Week 2 Unorganized Stylesheet Fixture](../../examples/week2/README.md)
      ([`index.html`](../../examples/week2/index.html) and
@@ -78,7 +78,7 @@ By the end of this module you will be able to:
    - Complete [Week 2 Quiz](week2-quiz.md) on Canvas. Due **Friday, January 15, 2027 at 11:59 PM**.
 5. **Assignment 2 — Modern CSS Architecture Refactor**:
    - Complete
-     [Week 2 Assignment: Modern CSS Architecture Refactor](week2-assignment-css-architecture.md),
+     [Week 2 Assignment: Modern CSS architecture refactor](week2-assignment-css-architecture.md),
      verify with `npm run check`, and submit your GitHub PR URL and deployed address on Canvas
      (tagging **artzte** as reviewer). Due **Friday, January 15, 2027 at 11:59 PM**.
 
