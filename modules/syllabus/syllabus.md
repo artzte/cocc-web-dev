@@ -4,9 +4,11 @@ This is an online class.
 
 ## Instructor
 
-Eric Artzt  
-Office hours: By appointment (Zoom or Pioneer Hall)  
-Contact: [eartzt2@cocc.edu](mailto:eartzt2@cocc.edu)
+Eric Artzt
+
+- Office hours: Each week @ 8am via [Zoom](https://cocc.zoom.us/j/97969291560), or contact me to
+  schedule time on Teams, Zoom, or in-person at Pioneer Hall.
+- Contact: [eartzt2@cocc.edu](mailto:eartzt2@cocc.edu)
 
 ## Class Information
 
