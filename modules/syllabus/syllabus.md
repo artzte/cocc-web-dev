@@ -21,6 +21,8 @@ Eric Artzt
 - **Class Meeting Times:** Asynchronous/online. Reach out to [Eric](mailto:eartzt2@cocc.edu) to
   schedule 1:1 time.
 - **Class Location:** [COCC Canvas](https://cocc.instructure.com/)
+- **Teams channel:**
+  [Link to Teams channel](https://teams.cloud.microsoft/l/channel/19%3A7iz-RJE861dtHBohCScvZRuWQJJAn8iYAT6GEcus-oI1%40thread.tacv2/General?groupId=a6a4581c-9a5e-419d-9094-ccefbc2c7df6&tenantId=d5f3ed93-593e-45d4-bfae-81d1e66f11a9)
 
 ## Course Description
 
