@@ -13,11 +13,11 @@
   }
 
   /* Remove default margins, so the only spacing is what you add */
-  :is(body, h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote) {
+  :where(body, h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote) {
     margin: 0;
   }
 
-  /* Keep images from overflowing or stretching */
+  /* Keep images and video from overflowing or stretching */
   img,
   picture,
   svg,
@@ -26,7 +26,8 @@
     max-width: 100%;
   }
 
-  img {
+  img,
+  video {
     height: auto;
   }
 }

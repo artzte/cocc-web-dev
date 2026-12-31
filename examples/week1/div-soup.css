@@ -75,7 +75,8 @@ a {
   gap: 1rem;
 }
 
-.brand {
+.brand,
+a.brand {
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -179,6 +180,10 @@ a {
   font-size: 0.9rem;
   color: #525b56;
   margin-bottom: 0.5rem;
+}
+
+.event-date {
+  display: block;
 }
 
 .card-price {
