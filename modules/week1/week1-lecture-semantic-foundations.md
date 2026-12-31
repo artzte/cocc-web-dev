@@ -1,4 +1,4 @@
-## Modern Dev Workflow & Semantic Foundations
+## Week 1 Lecture: Modern dev workflow & semantic foundations
 
 You can build a webpage out of nothing but `<div>` and `<span>` tags, style it with CSS, and make it
 look clean to a sighted visitor on a desktop monitor. The problem is that every other consumer of
@@ -84,5 +84,5 @@ rest of the term.
   - [MDN: The `<time>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time)
 - **Fixture & Assignment**:
   - [Week 1 "Div Soup" Fixture](../../examples/week1/README.md)
-  - [Week 1 Assignment 1a: Create Your Course Repository](week1-assignment-1a-create-repo.md)
-  - [Week 1 Assignment 1b: Semantic Refactor](week1-assignment-semantic-refactor.md)
+  - [Week 1 Assignment 1a: Create your course repository](week1-assignment-1a-create-repo.md)
+  - [Week 1 Assignment 1b: Semantic refactor](week1-assignment-semantic-refactor.md)

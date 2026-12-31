@@ -1,4 +1,4 @@
-## Modern CSS Architecture & Extension Tools
+## Week 2 Lecture: Modern CSS architecture & extension tools
 
 If you have ever added `!important` to a CSS rule just to make a color change stick, you have met a
 specificity war. On a multi-page business site, unstructured CSS turns small design tweaks into a
@@ -119,4 +119,4 @@ use one hands-on: Tailwind CSS, whose documentation suggests you
   - [MDN: `light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark)
 - **Fixture & Assignment**:
   - [Week 2 Unorganized Stylesheet Fixture](../../examples/week2/README.md)
-  - [Week 2 Assignment: Modern CSS Architecture Refactor](week2-assignment-css-architecture.md)
+  - [Week 2 Assignment: Modern CSS architecture refactor](week2-assignment-css-architecture.md)

@@ -1,4 +1,4 @@
-## Week 1 Discussion: Something That Surprised You
+## Week 1 Discussion: Something that surprised you
 
 Each week through Week 9, I'll start a new discussion in our class Teams channel. You'll post about
 one thing from your own work that week, then comment on a classmate's post. Everything happens in

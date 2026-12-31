@@ -1,4 +1,4 @@
-## Week 1 Assignment 1a: Create Your Course Repository
+## Week 1 Assignment 1a: Create your course repository
 
 Your work this term lives in your own private GitHub repository, and your sites deploy from it to a
 live URL. I have to add deployment credentials to each repository myself, so I need your link early

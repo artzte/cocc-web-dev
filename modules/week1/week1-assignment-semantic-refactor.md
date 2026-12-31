@@ -1,4 +1,4 @@
-## Week 1 Assignment 1b: Environment Setup & Semantic Refactor
+## Week 1 Assignment 1b: Environment setup & semantic refactor
 
 In this assignment, you will set up your tools, clone the course repository you created in
 [Assignment 1a](week1-assignment-1a-create-repo.md), and refactor a visually styled "div soup"
