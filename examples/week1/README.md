@@ -5,7 +5,10 @@ This folder holds the starting markup and stylesheet for the Week 1 assignment:
 - [`div-soup.html`](div-soup.html) — A Bend coffee roaster homepage built entirely out of generic
   `<div>` elements.
 - [`div-soup.css`](div-soup.css) — A simple stylesheet that makes the page look finished visually
-  even though its HTML semantics are broken.
+  even though its HTML semantics are broken. Rules at the top clear the browser's default heading,
+  list, and address styles, so they don't change the look when you swap in semantic tags.
+
+The page also links `src/styles/reset.css`, which is already in your project from the starter kit.
 
 ## How to Use This Fixture
 
@@ -17,4 +20,4 @@ This folder holds the starting markup and stylesheet for the Week 1 assignment:
    Accessibility Tree before you change anything. Notice how every region is a generic container
    with no landmarks, no headings, and no lists.
 5. Refactor `index.html` (and adjust selectors in `src/styles/main.css` where needed) into clean
-   semantic HTML5 while keeping the page visually intact.
+   semantic HTML5 while keeping the page's original look.

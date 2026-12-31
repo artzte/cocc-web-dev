@@ -2,8 +2,8 @@
 
 In this assignment, you will set up your tools, clone the course repository you created in
 [Assignment 1a](week1-assignment-1a-create-repo.md), and refactor a visually styled "div soup"
-business homepage—**Deschutes Trail Coffee**—into clean, valid semantic HTML5 without breaking its
-visual layout.
+business homepage—**Deschutes Trail Coffee**—into clean, valid semantic HTML5 while keeping its
+original look.
 
 Before editing anything, open the starting fixture in Chrome DevTools and look at the Accessibility
 Tree. You will see that even though the page looks tidy, it has zero landmarks, zero headings, and
@@ -23,6 +23,10 @@ Copy the starting markup and styles from [`examples/week1/`](../../examples/week
   `projects/week1/index.html`
 - [`examples/week1/div-soup.css`](../../examples/week1/div-soup.css) -> copy into
   `projects/week1/src/styles/main.css`
+
+Browsers give tags like `<h1>`, `<p>`, `<ul>`, and `<address>` their own default styles, which is
+why swapping one in for a `<div>` can change how a page looks. The starter kit's `reset.css` and the
+first few rules in `div-soup.css` clear those defaults for you.
 
 ```html
 <!-- Excerpt from examples/week1/div-soup.html — retrieve the full file linked above -->
@@ -61,31 +65,45 @@ Copy the starting markup and styles from [`examples/week1/`](../../examples/week
    - Use exactly one `<h1>` for the hero title ("Small-Batch Coffee Roasted in Central Oregon").
    - Replace the major content blocks (Seasonal Roasts, How We Roast, Upcoming Cafe Events) with
      `<section>` elements and `<h2>` headings.
-   - Replace each coffee roast card and each upcoming event item with an `<article>` and an `<h3>`
-     heading.
+   - Turn each roast card (`.card`) and each event (`.event-item`) into an `<article>`. Inside each
+     one, turn its title (`.card-heading` or `.event-title`) into an `<h3>`.
    - Replace "Sourcing Standards" and "Weekly Hours" with `<h3>` headings (and "Cafe Hours &
      Location" with an `<h2>`), keeping heading levels strictly sequential with no skipped levels.
 4. **Lists, Dates, and Contact Semantics**:
    - Convert both navigation link groups and the weekly hours rows into `<ul>` / `<li>` lists (a
-     `<dl>` is also acceptable for the weekly hours).
-   - Wrap the event dates in `<time datetime="...">` elements (e.g., `datetime="2027-01-17"`). See
-     [MDN: The `<time>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time).
+     `<dl>` is also acceptable for the weekly hours, but it needs a little extra CSS to keep each
+     day and its hours on one line).
+   - Wrap the event dates in `<time datetime="...">` elements. The visible text stays as it is, but
+     the `datetime` value needs a format that browsers can read:
+     - Date only: year-month-day, with two digits for the month and day, as in
+       `datetime="2027-01-17"`.
+     - Date and time: add a `T` and the time on a 24-hour clock, with two digits for the hour, as in
+       `datetime="2027-01-17T09:00"`. Either form is fine for this assignment.
+     - For more examples, see
+       [MDN: The `<time>` Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time).
    - Wrap the cafe street address, phone, and email in an `<address>` element, with `tel:` and
      `mailto:` links for the phone and email. My preferred format for the phone link is
      `<a href="tel:+15415550148">(541) 555-0148</a>` (`tel:+1-541-555-0148` is fine too).
-   - Replace generic text `<div>`s inside cards, story blocks, and events with `<p>` elements.
+   - In the Seasonal Roasts section, change the text inside each roast card (`.card-meta`,
+     `.card-body`, and `.card-price`) from `<div>` to `<p>`. Other `<div>`s on the page hold
+     paragraphs too, such as the hero text, the story, and the event descriptions. Converting those
+     is optional.
 5. **Visual Parity & Clean Checks**:
-   - Adjust selectors in `src/styles/main.css` as needed (for example, resetting default margins on
-     headings/lists or removing `<address>` italics) so the refactored page still looks clean at
-     desktop and mobile widths.
+   - Keep the page's original look. At desktop and phone widths, the layout, colors, text sizes, and
+     spacing should match the starting page. Differences of a few pixels are fine, and so is the
+     link styling on your new phone and email links.
+   - If you remove or rename a class, update its selectors in `src/styles/main.css` to match.
+   - Optional: to check your work,
+     [compare screenshots](../../README.md#compare-screenshots-optional) from before and after. Take
+     the "before" ones before you start editing.
    - `npm run check` passes cleanly (`html-validate`, `stylelint`, `prettier --check`, Vitest, and
      `vite build`).
 6. **Starter Tests (`test/starter.test.js`)**:
    - Replace the contents of `test/starter.test.js` with the tests below. You don't need to edit
      them.
    - Passing these tests is the minimum, not the grade. They read your HTML, but they can't judge
-     whether you picked the right element for each piece of content or whether the page still looks
-     clean.
+     whether you picked the right element for each piece of content or whether the page still
+     matches its original look.
 
 ---
 
@@ -141,6 +159,17 @@ describe('Week 1 semantic refactor', () => {
     }
   })
 
+  it('uses paragraphs in the roast cards', () => {
+    const roasts = [...document.querySelectorAll('#roasts article')]
+    expect(roasts.length, '3 roast <article>s inside id="roasts"').toBeGreaterThanOrEqual(3)
+    for (const roast of roasts) {
+      expect(
+        roast.querySelectorAll('p').length,
+        'each roast card has a <p> for its roast type, description, and price',
+      ).toBeGreaterThanOrEqual(3)
+    }
+  })
+
   it('uses articles, lists, time, and address elements', () => {
     expect(
       document.querySelectorAll('article').length,
@@ -192,6 +221,7 @@ npm install
 npm run dev
 
 # 6. In a second terminal tab inside projects/week1, run live tests while you edit
+#    (if you want to compare screenshots, take the "before" ones first)
 npm run test:watch
 
 # 7. Format, lint, test, and verify the production build before committing

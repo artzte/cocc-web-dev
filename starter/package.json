@@ -1,7 +1,7 @@
 {
   "name": "cis295-starter",
   "version": "1.0.0",
-  "description": "Starter kit for CIS 295 — Web Development II",
+  "description": "Starter kit for CIS 295 - Web Development II",
   "private": true,
   "type": "module",
   "scripts": {

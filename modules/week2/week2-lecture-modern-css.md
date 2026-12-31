@@ -15,17 +15,19 @@ tools like PostCSS and Sass still fit.
 1. **The Cascade & `@layer`**: Controlling precedence explicitly with
    `@layer reset, tokens, base, layout, components;` so component styles cleanly win over base
    styles without high specificity or `!important`.
-2. **Design Tokens via CSS Custom Properties**: Defining palette, typography, and spacing tokens
+2. **CSS Resets**: Clearing the browser's default styles so you start from a known baseline, and why
+   a reset belongs in the first layer.
+3. **Design Tokens via CSS Custom Properties**: Defining palette, typography, and spacing tokens
    once in `:root`, and overriding them cleanly for dark mode or component variants.
-3. **Native CSS Nesting**: Writing concise, grouped component rules natively without a preprocessor,
+4. **Native CSS Nesting**: Writing concise, grouped component rules natively without a preprocessor,
    while staying shallow (2–3 levels max).
-4. **Fluid Sizing (`clamp()`, `min()`, `max()`)**: Replacing jagged breakpoint font jumps with
+5. **Fluid Sizing (`clamp()`, `min()`, `max()`)**: Replacing jagged breakpoint font jumps with
    smooth fluid scaling.
-5. **Logical Properties**: Using `margin-inline`, `padding-block`, and `border-inline-start` so
+6. **Logical Properties**: Using `margin-inline`, `padding-block`, and `border-inline-start` so
    spacing describes document flow rather than fixed left/right edges.
-6. **Light/Dark Theming**: Supporting `prefers-color-scheme` with `color-scheme: light dark` and
+7. **Light/Dark Theming**: Supporting `prefers-color-scheme` with `color-scheme: light dark` and
    either `light-dark()` or `@media (prefers-color-scheme: dark)`.
-7. **CSS Extension Languages (PostCSS & Sass)**: What PostCSS does and why teams use it, how it
+8. **CSS Extension Languages (PostCSS & Sass)**: What PostCSS does and why teams use it, how it
    differs from a preprocessor like Sass, and which of those jobs native CSS now handles.
 
 ---
@@ -75,6 +77,23 @@ tools like PostCSS and Sass still fit.
   }
 }
 ```
+
+---
+
+### Why Start with a Reset
+
+Every browser has a built-in stylesheet. It's why an `<h1>` is large and bold, a `<p>` has space
+around it, and `<body>` has a margin before you write any CSS. A **CSS reset** is a short set of
+rules that clears the defaults you don't want, so the spacing on your page comes from your own CSS.
+
+Your starter kit has one in `src/styles/reset.css`. It removes default margins, sets `box-sizing`,
+and keeps images from overflowing. It leaves bullets and heading sizes alone, because most pages
+still want those.
+
+The whole file sits inside `@layer reset`, and that matters. Rules in a later layer always beat
+rules in an earlier one, so with `reset` first in your layer order, a plain `p` rule in `base`
+overrides the reset. CSS that isn't in any layer beats all layered CSS, so the same reset without a
+layer would wipe out the margins you set in `base` and `components`.
 
 ---
 

@@ -1,8 +1,8 @@
 ## Week 2 Assignment: Modern CSS architecture refactor
 
 In this assignment, you will refactor a messy legacy stylesheet for **High Desert Bike & Ski Works**
-into a clean, maintainable modern CSS architecture. The HTML is already semantically clean—your
-entire focus this week is `src/styles/main.css`.
+into a clean, maintainable modern CSS architecture. The HTML is already semantically clean, so apart
+from linking one more stylesheet, your entire focus this week is `src/styles/main.css`.
 
 Notice the problems baked into the starting stylesheet (`examples/week2/messy-styles.css`): repeated
 hardcoded hex colors, `#main-content` ID selectors creating specificity fights, `!important` hacks
@@ -45,6 +45,16 @@ Copy the starting HTML and stylesheet from [`examples/week2/`](../../examples/we
 1. **Cascade Layers (`@layer`)**:
    - Declare an explicit layer order at the top of `src/styles/main.css` (for example:
      `@layer reset, tokens, base, layout, components;`) and organize all rules into those layers.
+   - Load the starter kit's CSS reset into your `reset` layer. In `index.html`, add this line just
+     above the `main.css` link:
+
+     ```html
+     <link rel="stylesheet" href="./src/styles/reset.css" />
+     ```
+
+     Its rules are already inside `@layer reset`, so keep `reset` first in your layer order. Then
+     delete what it already covers from `main.css`: the `* { box-sizing: border-box; }` rule and the
+     `margin: 0;` line inside `body`. Keep the rest of the `body` rule.
 2. **Eliminate Specificity Fights**:
    - Remove **all** `!important` declarations from `src/styles/main.css`.
    - Remove `#main-content` ID prefixes from your CSS selectors; keep selectors flat and predictable
@@ -80,8 +90,8 @@ Copy the starting HTML and stylesheet from [`examples/week2/`](../../examples/we
 8. **Starter Tests & Clean Checks**:
    - Replace the contents of `test/starter.test.js` with the tests below. You don't need to edit
      them.
-   - Passing these tests is the minimum, not the grade. They read your stylesheet as text, so they
-     can't see layout, contrast, or whether your tokens and layers are well organized.
+   - Passing these tests is the minimum, not the grade. They read your files as text, so they can't
+     see layout, contrast, or whether your tokens and layers are well organized.
    - Ensure `npm run check` passes cleanly (`html-validate`, `stylelint`, `prettier --check`,
      Vitest, and `vite build`).
 
@@ -94,12 +104,25 @@ Replace everything in `projects/week2/test/starter.test.js` with this:
 ```javascript
 import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
+import indexHtml from '../index.html?raw'
 import '../src/styles/main.css'
 
 // Ignore CSS comments so notes like "removed !important" don't fail a test
 const css = readFileSync('src/styles/main.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
 
 describe('Week 2 CSS architecture refactor', () => {
+  it('links reset.css before main.css', () => {
+    const page = new DOMParser().parseFromString(indexHtml, 'text/html')
+    const files = [...page.querySelectorAll('link[rel="stylesheet"]')].map((link) =>
+      link.getAttribute('href').split('/').pop(),
+    )
+    expect(files, 'index.html links reset.css').toContain('reset.css')
+    expect(
+      files.indexOf('reset.css'),
+      'the reset.css link comes before the main.css link',
+    ).toBeLessThan(files.indexOf('main.css'))
+  })
+
   it('declares explicit cascade layers', () => {
     expect(css, 'declares @layer order').toMatch(/@layer\s+[\w\s,.-]+;/)
     expect(css, 'contains @layer blocks').toMatch(/@layer\s+[\w.-]+\s*\{/)

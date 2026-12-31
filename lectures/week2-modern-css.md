@@ -16,7 +16,7 @@
 
 **Format:** Interactive Lecture & Live Chrome DevTools Refactor
 (`examples/week2/messy-styles.css`)  
-**Duration:** ~20 Minutes  
+**Duration:** ~22 Minutes  
 **Prereq Context:** Week 1 (semantic HTML5, Git/PR workflow, Vite + Vitest starter kit)
 
 ---
@@ -26,11 +26,11 @@
 | Time              | Section                                         | Focus / Live Demo                                                             |
 | :---------------- | :---------------------------------------------- | :---------------------------------------------------------------------------- |
 | **00:00 - 03:30** | **1. Diagnosing a Specificity War**             | Inspect `.featured` and `.shop-notes h2` in `messy-styles.css`                |
-| **03:30 - 07:30** | **2. Cascade Layers (`@layer`)**                | Declare `@layer reset, tokens, base, layout, components;`—delete `!important` |
-| **07:30 - 11:30** | **3. Design Tokens & Dark Mode**                | `:root` custom properties + `light-dark()` / DevTools Rendering toggle        |
-| **11:30 - 15:30** | **4. Native Nesting, `clamp()`, Logical Props** | Clean `.service-card`, fluid `h1`/`h2`, `padding-block`/`margin-inline`       |
-| **15:30 - 18:00** | **5. PostCSS & Sass in Context**                | What PostCSS does, how Sass differs, what native CSS now handles              |
-| **18:00 - 20:00** | **6. Wrap-Up & Week 2 Deliverables**            | `stylelint` + `test:watch`, Friday, Jan 15 deadline                           |
+| **03:30 - 09:30** | **2. Cascade Layers & Resets**                  | Declare `@layer reset, tokens, base, layout, components;`—delete `!important` |
+| **09:30 - 13:30** | **3. Design Tokens & Dark Mode**                | `:root` custom properties + `light-dark()` / DevTools Rendering toggle        |
+| **13:30 - 17:30** | **4. Native Nesting, `clamp()`, Logical Props** | Clean `.service-card`, fluid `h1`/`h2`, `padding-block`/`margin-inline`       |
+| **17:30 - 20:00** | **5. PostCSS & Sass in Context**                | What PostCSS does, how Sass differs, what native CSS now handles              |
+| **20:00 - 22:00** | **6. Wrap-Up & Week 2 Deliverables**            | `stylelint` + `test:watch`, Friday, Jan 15 deadline                           |
 
 ---
 
@@ -48,13 +48,21 @@
 
 ---
 
-## 2. Cascade Layers (`@layer`) (4 mins)
+## 2. Cascade Layers (`@layer`) & Resets (6 mins)
 
 ### Talking Points & Live Demo
 
 - Show the cascade priority order: **Origin & `!important` -> `@layer` -> Specificity -> Source
   order**.
 - Add `@layer reset, tokens, base, layout, components;` at the top of `main.css`.
+- **What a reset is:** browsers style tags by default (show the "user agent stylesheet" rules on an
+  `h1` in the Styles pane). A reset clears the defaults you don't want. Open the starter kit's
+  `reset.css` and point out that everything in it is inside `@layer reset`.
+- Link `reset.css` above `main.css` in `index.html`, then delete the `box-sizing` and `body` margin
+  rules it replaces. The page looks the same.
+- To show why the reset is in a layer, run the plain `starter/` page, where `main.css` adds text
+  spacing back in `@layer base`. Remove the `@layer reset { }` wrapper from `reset.css`: the
+  unlayered reset now wins, and the space under the heading disappears. Put the wrapper back.
 - Move base heading rules into `@layer base` and `.service-card` / `.featured` into
   `@layer components`.
 - Remove `#main-content` and remove `!important` from `.featured`—it immediately works cleanly!

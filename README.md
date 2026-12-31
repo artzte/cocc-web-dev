@@ -357,6 +357,52 @@ is published. Once your project deploys, copy its address from the workflow run'
 and submit it along with your PR URL. Weekly addresses are private, so please don't share them with
 classmates. For details, see [Student Project Hosting and Deployment](infra/README.md).
 
+## Compare Screenshots (Optional)
+
+When a change shouldn't alter how a page looks, you can check that by comparing screenshots from
+before and after. This is most useful in Week 1, but it works for any project.
+
+**One-time setup.** Download the browser that takes the screenshots. If `npx` asks to install a
+package here or in the steps below, answer `y`.
+
+```bash
+npx playwright install chromium
+```
+
+If a later `screenshot` command says the browser is missing, run that install command again. On
+Linux, if the browser won't start, run `npx playwright install-deps chromium`.
+
+**Before you edit**, start `npm run dev`. In a second terminal tab, inside the same project folder,
+take a screenshot at desktop width and one at phone width. If Vite printed an address other than
+`http://localhost:5173`, use that one instead.
+
+```bash
+npx playwright screenshot --full-page --viewport-size="1280,800" http://localhost:5173 before.png
+npx playwright screenshot --full-page --viewport-size="375,800" http://localhost:5173 before-phone.png
+```
+
+**After you edit**, take new screenshots and compare each pair:
+
+```bash
+npx playwright screenshot --full-page --viewport-size="1280,800" http://localhost:5173 after.png
+npx pixelmatch before.png after.png diff.png 0.1
+
+npx playwright screenshot --full-page --viewport-size="375,800" http://localhost:5173 after-phone.png
+npx pixelmatch before-phone.png after-phone.png diff-phone.png 0.1
+```
+
+`pixelmatch` prints how many pixels are different and marks them in red in the `diff` image. Zero
+means the two screenshots match. If you changed something on purpose, the count won't be zero, and
+your terminal may mark the command as failed. That's expected: open the `diff` image and check that
+only the things you meant to change are red. In Week 1, that's the new phone and email links.
+
+If it says **"Image dimensions do not match"**, it can't compare them, because your page got taller
+or shorter. Usually some spacing changed, or a CSS selector no longer matches your HTML. Open the
+two screenshots side by side, start at the top, and find the first spot that moved. Fix that, take
+the "after" screenshot again, and compare again.
+
+Git ignores these screenshots, so they won't end up in your pull request.
+
 ## Receiving Course Updates
 
 I will periodically add new weekly materials and examples to the course template repository. Run

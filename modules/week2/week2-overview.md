@@ -19,6 +19,7 @@ to require a preprocessor like Sass.
 - **Cascade Layers (`@layer`)**: Declaring explicit stylesheet precedence
   (`reset -> tokens -> base -> layout -> components`) so you never reach for `!important` to win a
   specificity fight.
+- **CSS Resets**: What a reset clears, and why it goes in the first layer.
 - **Low-Specificity Selectors**: Keeping selectors flat and using `:is()` / `:where()`
   intentionally.
 - **CSS Custom Properties**: Centralizing colors, spacing, and typography as live runtime design
