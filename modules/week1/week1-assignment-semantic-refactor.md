@@ -65,8 +65,8 @@ first few rules in `div-soup.css` clear those defaults for you.
    - Use exactly one `<h1>` for the hero title ("Small-Batch Coffee Roasted in Central Oregon").
    - Replace the major content blocks (Seasonal Roasts, How We Roast, Upcoming Cafe Events) with
      `<section>` elements and `<h2>` headings.
-   - Replace each coffee roast card and each upcoming event item with an `<article>` and an `<h3>`
-     heading.
+   - Turn each roast card (`.card`) and each event (`.event-item`) into an `<article>`. Inside each
+     one, turn its title (`.card-heading` or `.event-title`) into an `<h3>`.
    - Replace "Sourcing Standards" and "Weekly Hours" with `<h3>` headings (and "Cafe Hours &
      Location" with an `<h2>`), keeping heading levels strictly sequential with no skipped levels.
 4. **Lists, Dates, and Contact Semantics**:
