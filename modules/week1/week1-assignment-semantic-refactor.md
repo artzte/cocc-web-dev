@@ -15,14 +15,17 @@ address of your deployed `week1` page. Tag **artzte** as a reviewer on GitHub.
 
 ---
 
-### Provided Fixture
+### Provided Fixtures
 
-Copy the starting markup and styles from [`examples/week1/`](../../examples/week1/README.md):
+Copy the starting markup and styles from [`examples/week1/`](../../examples/week1/README.md), and
+the tests from this page. You'll do this in step 4, before you start refactoring:
 
 - [`examples/week1/div-soup.html`](../../examples/week1/div-soup.html) -> copy into
   `projects/week1/index.html`
 - [`examples/week1/div-soup.css`](../../examples/week1/div-soup.css) -> copy into
   `projects/week1/src/styles/main.css`
+- The test file printed under [Tests to Copy](#tests-to-copy) -> copy into
+  `projects/week1/test/starter.test.js`
 
 Browsers give tags like `<h1>`, `<p>`, `<ul>`, and `<address>` their own default styles, which is
 why swapping one in for a `<div>` can change how a page looks. The starter kit's `reset.css` and the
@@ -45,16 +48,34 @@ first few rules in `div-soup.css` clear those defaults for you.
 
 ### Requirements
 
-1. **Tooling, Repository & Portfolio Setup**:
-   - Install VS Code, Git, and Node.js (LTS), then clone your course repository and try the starter
-     kit (Steps 3–6 of [README Getting Started](../../README.md#getting-started)). On Windows,
-     follow the Windows part of Step 3, including the switch to Git Bash.
-   - Scaffold your plain HTML portfolio landing page once with `npm run weekly:create portfolio`,
-     replace "Your Name" in `projects/portfolio/index.html` with your own name, and run
-     `npm install` + `npm run check` inside `projects/portfolio` so `/<your-slug>` redirects to your
-     live portfolio as soon as your hosting is set up.
-   - Scaffold `projects/week1` using `npm run weekly:create week1`.
-2. **Page-Level Landmarks**:
+1. **Install Your Tools**:
+   - Follow Steps 3–6 of [README Getting Started](../../README.md#getting-started), which cover each
+     item below.
+   - Install VS Code, Git, and Node.js (LTS). On Windows, follow the Windows part of Step 3,
+     including the switch to Git Bash.
+   - Clone your course repository and open it in VS Code.
+   - Install the recommended Prettier extension.
+   - Try the starter kit.
+2. **Scaffold Your Portfolio Page**:
+   - Create your `week1` branch first, as shown in [Workflow & Submission](#workflow--submission).
+   - From the repository root, run `npm run weekly:create portfolio`. You only do this once.
+   - Replace "Your Name" in `projects/portfolio/index.html` with your own name.
+   - Run `npm install` and `npm run check` inside `projects/portfolio`.
+   - This page will be the home page of your own course website. Once I've set up your hosting,
+     you'll find its web address in the **Summary** tab of the GitHub Actions run that publishes it.
+     [Workflow & Submission](#workflow--submission) explains where to look.
+3. **Scaffold Your Week 1 Project**:
+   - Back in the repository root, run `npm run weekly:create week1`.
+   - Run `npm install` inside `projects/week1`.
+4. **Copy the Provided Files**:
+   - Replace the contents of `projects/week1/index.html` with the contents of
+     [`div-soup.html`](../../examples/week1/div-soup.html).
+   - Replace the contents of `projects/week1/src/styles/main.css` with the contents of
+     [`div-soup.css`](../../examples/week1/div-soup.css).
+   - Replace the contents of `projects/week1/test/starter.test.js` with the
+     [tests below](#tests-to-copy). You don't need to edit them. They will all fail until you
+     refactor the page.
+5. **Page-Level Landmarks**:
    - Put `<header>`, `<main>`, and `<footer>` directly inside `<body>`, not inside another element.
      They replace the three outermost `<div>`s: `.top-bar`, `.page-body`, and `.bottom-bar`.
    - Replace the top bar with a `<header>` containing a `<nav aria-label="Primary">` (or similarly
@@ -63,7 +84,7 @@ first few rules in `div-soup.css` clear those defaults for you.
    - Replace the hours/location sidebar with an `<aside>`.
    - Replace the bottom bar with a `<footer>` containing a labeled `<nav aria-label="Footer">` (or
      equivalent label distinguishing it from the primary nav).
-3. **Sections, Articles, and Headings**:
+6. **Sections, Articles, and Headings**:
    - Use exactly one `<h1>` for the hero title ("Small-Batch Coffee Roasted in Central Oregon").
    - Replace the major content blocks (Seasonal Roasts, How We Roast, Upcoming Cafe Events) with
      `<section>` elements and `<h2>` headings.
@@ -71,7 +92,7 @@ first few rules in `div-soup.css` clear those defaults for you.
      one, turn its title (`.card-heading` or `.event-title`) into an `<h3>`.
    - Replace "Sourcing Standards" and "Weekly Hours" with `<h3>` headings (and "Cafe Hours &
      Location" with an `<h2>`), keeping heading levels strictly sequential with no skipped levels.
-4. **Lists, Dates, and Contact Semantics**:
+7. **Lists, Dates, and Contact Semantics**:
    - Convert both navigation link groups and the weekly hours rows into `<ul>` / `<li>` lists (a
      `<dl>` is also acceptable for the weekly hours, but it needs a little extra CSS to keep each
      day and its hours on one line).
@@ -90,7 +111,7 @@ first few rules in `div-soup.css` clear those defaults for you.
      `.card-body`, and `.card-price`) from `<div>` to `<p>`. Other `<div>`s on the page hold
      paragraphs too, such as the hero text, the story, and the event descriptions. Converting those
      is optional.
-5. **Visual Parity & Clean Checks**:
+8. **Visual Parity & Clean Checks**:
    - Keep the page's original look. At desktop and phone widths, the layout, colors, text sizes, and
      spacing should match the starting page. Differences of a few pixels are fine, and so is the
      link styling on your new phone and email links.
@@ -100,10 +121,7 @@ first few rules in `div-soup.css` clear those defaults for you.
      the "before" ones before you start editing.
    - `npm run check` passes cleanly (`html-validate`, `stylelint`, `prettier --check`, Vitest, and
      `vite build`).
-6. **Starter Tests (`test/starter.test.js`)**:
-   - Replace the contents of `test/starter.test.js` with the tests below. You don't need to edit
-     them.
-   - Passing these tests is the minimum, not the grade. They read your HTML, but they can't judge
+   - Passing the tests is the minimum, not the grade. They read your HTML, but they can't judge
      whether you picked the right element for each piece of content or whether the page still
      matches its original look.
 
@@ -208,33 +226,36 @@ git pull
 # 2. Create your week1 branch
 git checkout -b week1
 
-# 3. Scaffold your plain starter portfolio (one-time) and projects/week1
+# 3. Scaffold your plain starter portfolio (one-time)
 npm run weekly:create portfolio
-npm run weekly:create week1
 
-# 4. Personalize projects/portfolio/index.html with your name and verify it builds
+# 4. Personalize projects/portfolio/index.html with your name, then verify it builds
 cd projects/portfolio
 npm install
 npm run check
 cd ../..
 
-# 5. Paste the tests above into projects/week1/test/starter.test.js.
-#    Copy examples/week1/div-soup.html -> projects/week1/index.html
-#    and examples/week1/div-soup.css -> projects/week1/src/styles/main.css,
-#    then install dependencies and start Vite
+# 5. Scaffold projects/week1 and install its dependencies
+npm run weekly:create week1
 cd projects/week1
 npm install
+
+# 6. Copy the three provided files before you start refactoring:
+#    examples/week1/div-soup.html -> projects/week1/index.html
+#    examples/week1/div-soup.css -> projects/week1/src/styles/main.css
+#    the tests above -> projects/week1/test/starter.test.js
+#    Then start Vite
 npm run dev
 
-# 6. In a second terminal tab inside projects/week1, run live tests while you edit
+# 7. In a second terminal tab inside projects/week1, run live tests while you edit
 #    (if you want to compare screenshots, take the "before" ones first)
 npm run test:watch
 
-# 7. Format, lint, test, and verify the production build before committing
+# 8. Format, lint, test, and verify the production build before committing
 npm run format
 npm run check
 
-# 8. Stage, commit, and push your branch
+# 9. Stage, commit, and push your branch
 git add .
 git commit -m "feat(week1): add starter portfolio and semantic HTML5 refactor"
 git push -u origin week1

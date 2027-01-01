@@ -1,7 +1,7 @@
 # CIS 295 Student Portfolio
 
-This project deploys to `/<your-slug>/portfolio/` (and visiting `/<your-slug>` automatically
-redirects here).
+This page is the home page of your own course website. Once I've set up your hosting, you'll find
+its web address in the **Summary** tab of the GitHub Actions run that publishes it.
 
 It starts intentionally plain and unstyled—just a clean semantic HTML page linking to your final
 project (`../final/`). That link shows a friendly "Not found — coming soon" page until you publish
