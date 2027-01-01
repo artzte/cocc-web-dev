@@ -4,6 +4,9 @@ Each week through Week 9, I'll start a new discussion in our class Teams channel
 one thing from your own work that week, then comment on a classmate's post. Everything happens in
 Teams, so there's nothing to turn in on Canvas.
 
+Here's the link to the Teams channel:
+[CIS-295 General Channel](https://teams.cloud.microsoft/l/channel/19%3A7iz-RJE861dtHBohCScvZRuWQJJAn8iYAT6GEcus-oI1%40thread.tacv2/General?groupId=a6a4581c-9a5e-419d-9094-ccefbc2c7df6&tenantId=d5f3ed93-593e-45d4-bfae-81d1e66f11a9)
+
 ---
 
 ### Your Post (due Friday)
