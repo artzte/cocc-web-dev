@@ -310,6 +310,8 @@ due dates, course structure, or contact policy change.
 - Ask for one thing the student learned, tied to a short snippet or screenshot from their own work
   that week. Suggest a few places to look, drawn from the week's topics.
 - Follow the layout of `modules/week1/week1-discussion.md`, with that week's dates.
+- Every discussion page includes the link to the class Teams channel right after the introduction.
+  Copy that line from `modules/week1/week1-discussion.md`.
 
 ### Assignments
 
