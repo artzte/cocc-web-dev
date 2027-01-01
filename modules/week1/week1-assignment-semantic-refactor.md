@@ -55,9 +55,11 @@ first few rules in `div-soup.css` clear those defaults for you.
      live portfolio as soon as your hosting is set up.
    - Scaffold `projects/week1` using `npm run weekly:create week1`.
 2. **Page-Level Landmarks**:
+   - Put `<header>`, `<main>`, and `<footer>` directly inside `<body>`, not inside another element.
+     They replace the three outermost `<div>`s: `.top-bar`, `.page-body`, and `.bottom-bar`.
    - Replace the top bar with a `<header>` containing a `<nav aria-label="Primary">` (or similarly
      clear label).
-   - Wrap the primary page content in a single `<main>` element.
+   - Replace the page body with a single `<main>` element.
    - Replace the hours/location sidebar with an `<aside>`.
    - Replace the bottom bar with a `<footer>` containing a labeled `<nav aria-label="Footer">` (or
      equivalent label distinguishing it from the primary nav).
@@ -121,10 +123,14 @@ describe('Week 1 semantic refactor', () => {
   })
 
   it('uses core page landmarks', () => {
-    expect(document.querySelector('header'), 'page has a <header>').not.toBeNull()
-    expect(document.querySelector('main'), 'page has a <main>').not.toBeNull()
+    for (const tag of ['header', 'main', 'footer']) {
+      expect(
+        document.querySelectorAll(`body > ${tag}`).length,
+        `one <${tag}> directly inside <body>, not inside another element`,
+      ).toBe(1)
+    }
+    expect(document.querySelectorAll('main').length, 'only one <main> on the page').toBe(1)
     expect(document.querySelector('aside'), 'page has an <aside>').not.toBeNull()
-    expect(document.querySelector('footer'), 'page has a <footer>').not.toBeNull()
   })
 
   it('labels multiple nav landmarks', () => {
