@@ -97,8 +97,7 @@ first few rules in `div-soup.css` clear those defaults for you.
    - If you remove or rename a class, update its selectors in `src/styles/main.css` to match.
    - Optional: to check your work,
      [compare screenshots](../../README.md#compare-screenshots-optional) from before and after. Take
-     the "before" one before you start editing. To check a phone-sized page, change `1280,800` to
-     `375,800` in the commands and use different file names.
+     the "before" ones before you start editing.
    - `npm run check` passes cleanly (`html-validate`, `stylelint`, `prettier --check`, Vitest, and
      `vite build`).
 6. **Starter Tests (`test/starter.test.js`)**:
@@ -228,7 +227,7 @@ npm install
 npm run dev
 
 # 6. In a second terminal tab inside projects/week1, run live tests while you edit
-#    (if you want to compare screenshots, take the "before" one first)
+#    (if you want to compare screenshots, take the "before" ones first)
 npm run test:watch
 
 # 7. Format, lint, test, and verify the production build before committing

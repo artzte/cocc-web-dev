@@ -373,24 +373,28 @@ If a later `screenshot` command says the browser is missing, run that install co
 Linux, if the browser won't start, run `npx playwright install-deps chromium`.
 
 **Before you edit**, start `npm run dev`. In a second terminal tab, inside the same project folder,
-take a screenshot. If Vite printed an address other than `http://localhost:5173`, use that one
-instead.
+take one screenshot at desktop width and one at mobile width. If Vite printed an address other than
+`http://localhost:5173`, use that one instead.
 
 ```bash
 npx playwright screenshot --full-page --viewport-size="1280,800" http://localhost:5173 before.png
+npx playwright screenshot --full-page --viewport-size="375,800" http://localhost:5173 before-mobile.png
 ```
 
-**After you edit**, take a new screenshot and compare the two:
+**After you edit**, take new screenshots and compare each pair:
 
 ```bash
 npx playwright screenshot --full-page --viewport-size="1280,800" http://localhost:5173 after.png
 npx pixelmatch before.png after.png diff.png 0.1
+
+npx playwright screenshot --full-page --viewport-size="375,800" http://localhost:5173 after-mobile.png
+npx pixelmatch before-mobile.png after-mobile.png diff-mobile.png 0.1
 ```
 
-`pixelmatch` prints how many pixels are different and marks them in red in `diff.png`. Zero means
-the two screenshots match. If you changed something on purpose, the count won't be zero, and your
-terminal may mark the command as failed. That's expected: open `diff.png` and check that only the
-things you meant to change are red.
+`pixelmatch` prints how many pixels are different and marks them in red in the `diff` image. Zero
+means the two screenshots match. If you changed something on purpose, the count won't be zero, and
+your terminal may mark the command as failed. That's expected: open the `diff` image and check that
+only the things you meant to change are red.
 
 If it says **"Image dimensions do not match"**, it can't compare them, because your page got taller
 or shorter. Usually some spacing changed, or a CSS selector no longer matches your HTML. Open the
