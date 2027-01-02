@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semantic HTML Example: Saturday bird walk</title>
+    <style>
+      body {
+        max-width: 36rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        font-family: sans-serif;
+        line-height: 1.5;
+      }
+      nav {
+        display: flex;
+        gap: 1rem;
+      }
+      h1 {
+        margin: 1.5rem 0 0.5rem;
+        font-size: 2rem;
+      }
+      h2 {
+        margin: 1.5rem 0 0.5rem;
+        font-size: 1.5rem;
+      }
+      p {
+        margin: 0;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: '\2022  ' inside;
+      }
+      footer {
+        margin-top: 2rem;
+        border-top: 1px solid gray;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#bring">What to bring</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Saturday Bird Walk</h1>
+      <p>Join us for an easy one-hour walk along the river.</p>
+
+      <h2 id="bring">What to Bring</h2>
+      <ul>
+        <li>Binoculars</li>
+        <li>Warm layers</li>
+        <li>Water</li>
+      </ul>
+    </main>
+
+    <footer id="contact">
+      <p>Questions? Call (541) 555-0123.</p>
+    </footer>
+  </body>
+</html>
