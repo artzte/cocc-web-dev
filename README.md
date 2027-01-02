@@ -242,6 +242,9 @@ app so HTTPS sign-in opens cleanly in your browser without SSH keys or personal 
 git config --global user.name "Your Name"
 git config --global user.email "your-cocc-email@cocc.edu"
 
+# Let a plain "git push" work the first time you push a new branch (one-time setup)
+git config --global push.autoSetupRemote true
+
 # Make a course folder in your home folder and move into it
 mkdir -p ~/cis295
 cd ~/cis295
